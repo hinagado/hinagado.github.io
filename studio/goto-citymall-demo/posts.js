@@ -43,7 +43,7 @@
     return li;
   };
   // 2026-11-29 多角点検：通信に失敗した時に「いま求人はありません」と言い切らない。10秒で打ち切る
-  const fail = () => boxes.forEach(box => { const n = box.querySelector("ul .posts-none"); if (n) n.textContent = "いま情報を読み込めませんでした。時間をおいて開き直してください。"; });
+  const fail = () => boxes.forEach(box => { const n = box.querySelector("ul .posts-none") || box.querySelector(".pub-only"); if (n) n.textContent = "いま情報を読み込めませんでした。時間をおいて開き直してください。"; });
   const ac = window.AbortController ? new AbortController() : null; const tm = ac ? setTimeout(() => ac.abort(), 10000) : 0;
   fetch(src, {credentials: "omit", signal: ac ? ac.signal : undefined}).then(r => r.ok ? r.json() : null).then(d => {
     clearTimeout(tm);
@@ -60,7 +60,7 @@
       const mine = items.filter(x => x && x.kind === kind && x.title && (kind !== "求人" || jobOk(x))).slice(0, 30);
       if (!mine.length) return;
       box.querySelector("ul").replaceChildren(...mine.map(x => kind === "求人" ? jobCard(x) : postCard(x)));
-      box.querySelectorAll(".posts-ex").forEach(e => e.hidden = true);
+      box.querySelectorAll(".posts-ex, .posts-none, .pub-only").forEach(e => e.hidden = true); // 2026-11-29 本物が届いたら「ありません」の文を隠す
       box.hidden = false;
       box.classList.add("live");
     });
@@ -73,7 +73,7 @@
       if (pd && tpl && keys.length && pd.querySelector(".un")) pd.replaceChildren(...keys.map(k => tpl.content.querySelector(".pay-" + k).cloneNode(true)));
       const jd = c.querySelector("[data-jobs]");
       const jobs = items.filter(x => x && x.kind === "求人" && x.shop === n && jobOk(x));
-      if (jd && jobs.length) { const a = el("a", "", `求人 ${jobs.length}件を見る`); a.href = "recruit.html#jobs"; jd.replaceChildren(a); }
+      if (jd && jobs.length) { const a = el("a", "", `求人 ${jobs.length}件を見る`); a.href = "recruit.html#jobs"; jd.replaceChildren(a); jd.hidden = false; const h = jd.previousElementSibling; if (h && h.tagName === "DT") h.hidden = false; }
     });
   }).catch(() => { clearTimeout(tm); fail(); });
 })();

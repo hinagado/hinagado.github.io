@@ -500,3 +500,6 @@ input::placeholder{color:#76655a;opacity:1}
 @container (max-width:340px){.jd dl,.sp-info .jd dl{grid-template-columns:1fr;gap:0}.jd dl dd{margin:0 0 6px}}
 /* 2026-11-29 多角点検：説明ページの4つの段取りが、タブレットで4列だと狭い→2列に */
 @media (min-width:561px) and (max-width:1023px){ol.steps.four{display:grid;grid-template-columns:1fr 1fr}}
+
+/* 2026-11-29 3回確認（猪八戒）：container query の無い古い端末（iOS 15 等）でも、タブレット幅の求人の詳細を縦に */
+@supports not (container-type:inline-size){@media (min-width:561px) and (max-width:1100px){.jd dl,.sp-info .jd dl{grid-template-columns:1fr;gap:0}.jd dl dd{margin:0 0 6px}}}
