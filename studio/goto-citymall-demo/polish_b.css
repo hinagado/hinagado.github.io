@@ -463,3 +463,8 @@ html.anim .btn,html.anim .acts a,html.anim .acts button,html.anim #filters butto
 html.anim .btn:active,html.anim .acts a:active,html.anim .acts button:active,html.anim #filters button:active,html.anim .tools button:active,html.anim .quick a:active,html.anim .tabbar a:active{transform:scale(.97)}
 @media (hover:hover){html.anim .shop:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(74,40,14,.35)}html.anim .shop{transition:transform .2s ease,box-shadow .2s ease}}
 @media (prefers-reduced-motion:reduce){.lb,.lb img,details.sd>.sd-in,.filters,.shop,.btn{animation:none!important;transition:none!important}}
+
+/* 2026-11-29 スマホの狭い折り返し：アクセスの飛び先は、狭い画面では1段に2つ（3つだと「モールへの」で3行に割れる） */
+@media (max-width:420px){
+  body.page-access .jump a{flex:1 1 calc(50% - 8px);white-space:normal}
+}

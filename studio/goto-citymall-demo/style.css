@@ -2956,3 +2956,21 @@ main section>a.more{margin-top:24px}
   .hd-lang{padding:0 10px;font-size:13px;gap:4px;margin-right:4px}
 }
 @media (max-width:374px){.hd .logo{font-size:15px}.hd-lang span{display:none}}
+/* 2026-11-29 代表「携帯で開くと文字のレイアウトがおかしい」：スマホで数文字ごとに折り返す所を直す（点検は scratchpad の narrow_wrap.mjs） */
+@media (max-width:720px){
+  .shopquick a,.quick.shopquick a{white-space:normal;border-radius:16px;padding:8px 14px;line-height:1.35}
+  .shopquick .qt,.quick.shopquick .qt{display:block}
+  .shopquick a small,.quick.shopquick a small{display:block;margin-top:1px}
+  .ytbl tr{grid-template-columns:1fr}
+  .ytbl td:first-child{grid-column:auto}
+  .ytbl tbody th{white-space:normal}
+  .tblwrap .cmp,.tblwrap .sheet{min-width:34em}
+  .jump{flex-wrap:wrap}
+  .jump a{flex:1 1 auto;white-space:nowrap}
+  .taxis .tx{flex-wrap:wrap}
+}
+@media (max-width:420px){
+  .jump a{flex:1 1 40%}
+  .jd dl,.sp-info .jd dl,.jobs dl{grid-template-columns:1fr;gap:0}
+  .jd dl dd,.jobs dl dd{margin:0 0 6px}
+}
