@@ -1,4 +1,4 @@
-﻿/* 2026-11-26 仕上げB（お店・お知らせ・アクセス・会社・求人）
+/* 2026-11-26 仕上げB（お店・お知らせ・アクセス・会社・求人）
    ・必ず body.page-xxx で範囲を絞る（共通部品とトップは polish_a.css の担当）
    ・角丸は 12 / 20 / 28（--r-s / --r-m / --r-l）、影は --sh-1 / --sh-2 / --sh-3 の3段だけを使う
    ・ボタンは 主（塗り）／副（白地に細い枠・角丸12）／文字リンク の3種に揃える
@@ -490,6 +490,13 @@ input::placeholder{color:#76655a;opacity:1}
 @media (min-width:561px) and (max-width:899px){.quick:not(.shopquick){grid-template-columns:1fr 1fr}}
 /* 2026-11-29 多角点検（タブレット幅）：路線バスの段は飛び先が2つあり、横に並ぶと本文が幅140（文字大きめで47）に押しつぶされる→飛び先は本文の下へ */
 @media (max-width:1100px){
-  ol.steps li#bus{grid-template-columns:minmax(0,1fr)}
-  ol.steps li#bus>.go,ol.steps li#bus>.go:visited{grid-column:1/-1;grid-row:auto;justify-self:start;margin-top:8px}
+  body.page-access ol.steps li.bus{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px}
+  body.page-access ol.steps li.bus>h3,body.page-access ol.steps li.bus>p,body.page-access ol.steps li.bus>.accph{flex:0 0 100%}
+  body.page-access ol.steps li.bus>br{display:none}
+  body.page-access ol.steps li.bus>.go,body.page-access ol.steps li.bus>.go+br+.go{display:inline-flex;margin:8px 0 0;align-self:center}
 }
+/* 2026-11-29 多角点検：求人カードが狭い時（タブレットで3列など）は、詳細の見出しと中身を縦に（中身が幅64に潰れていた） */
+.jobs>li{container-type:inline-size}
+@container (max-width:340px){.jd dl,.sp-info .jd dl{grid-template-columns:1fr;gap:0}.jd dl dd{margin:0 0 6px}}
+/* 2026-11-29 多角点検：説明ページの4つの段取りが、タブレットで4列だと狭い→2列に */
+@media (min-width:561px) and (max-width:1023px){ol.steps.four{display:grid;grid-template-columns:1fr 1fr}}
