@@ -43,7 +43,8 @@
     return li;
   };
   // 2026-11-29 多角点検：通信に失敗した時に「いま求人はありません」と言い切らない。10秒で打ち切る
-  const fail = () => boxes.forEach(box => { const n = box.querySelector("ul .posts-none") || box.querySelector(".pub-only"); if (n) n.textContent = "いま情報を読み込めませんでした。時間をおいて開き直してください。"; });
+  // 2026-11-29 見直し：ok:false で0件の時も「読み込んでいます…」を残さない（「なし」の文と、読み込み中の文の両方を替える）
+  const fail = () => boxes.forEach(box => { box.querySelectorAll("ul .posts-none, .pub-only").forEach(n => { n.textContent = "いま情報を読み込めませんでした。時間をおいて開き直してください。"; }); });
   const ac = window.AbortController ? new AbortController() : null; const tm = ac ? setTimeout(() => ac.abort(), 10000) : 0;
   fetch(src, {credentials: "omit", signal: ac ? ac.signal : undefined}).then(r => r.ok ? r.json() : null).then(d => {
     clearTimeout(tm);
@@ -58,7 +59,8 @@
     boxes.forEach(box => {
       const kind = box.dataset.posts;
       const mine = items.filter(x => x && x.kind === kind && x.title && (kind !== "求人" || jobOk(x))).slice(0, 30);
-      if (!mine.length) return;
+      // 2026-11-29 多角点検：届くまでは「読み込んでいます」。届いて0件と分かってから「ありません」の文（data-none）に替える
+      if (!mine.length) { if (ok) box.querySelectorAll(".pub-only[data-none]").forEach(p => { p.textContent = p.dataset.none; }); return; }
       box.querySelector("ul").replaceChildren(...mine.map(x => kind === "求人" ? jobCard(x) : postCard(x)));
       box.querySelectorAll(".posts-ex, .posts-none, .pub-only").forEach(e => e.hidden = true); // 2026-11-29 本物が届いたら「ありません」の文を隠す
       box.hidden = false;

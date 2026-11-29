@@ -20,7 +20,7 @@
     cur = k;
     btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
     const words = (q ? q.value : "").toLowerCase().trim().split(/\s+/).filter(Boolean);
-    const ok = s => k === "all" || (k === "souv" ? s.dataset.souv === "1" : k.startsWith("f:") ? s.dataset.f === k.slice(2) : s.dataset.k === k);
+    const ok = s => k === "all" || (k === "souv" ? s.dataset.souv === "1" : k === "daily" ? s.dataset.daily === "1" : k.startsWith("f:") ? s.dataset.f === k.slice(2) : s.dataset.k === k);
     shops.forEach(s => { s.hidden = !(ok(s) && words.every(w => (s.dataset.s || "").includes(w))); });
     const n = shops.filter(s => !s.hidden && !s.dataset.nc).length, cnt = document.getElementById("icount"), clr = document.getElementById("iclear"), sb = document.getElementById("souvback");
     if (cnt) cnt.textContent = cnt.dataset.tpl.replace("{n}", n);
@@ -52,7 +52,7 @@
   const clr = document.getElementById("iclear"); if (clr) clr.addEventListener("click", () => { if (q) q.value = ""; set("all"); });
   let k = "all";
   try { k = new URLSearchParams(location.search).get("k") || "all"; } catch (e) { /* 何もしない */ }
-  if (!btns.some(b => b.dataset.k === k)) k = "all";
+  if (!btns.some(b => b.dataset.k === k) && k !== "daily") k = "all"; // 2026-11-29 daily＝生活用品のカード（つばき屋とダイソー）
   set(k);
   { const m = location.hash.match(/^#(shop-s\d+)$/); if (m) unfoldTo(m[1]); }
   // 館内図の階の切り替え（fmap.js）で高さが変わるので、読み込みが終わってから一覧の見出しへ

@@ -97,6 +97,7 @@
       sp.append(lab, v);
       if (SP[md]) { const a = document.createElement("a"); a.href = "news.html#nenmatsu"; a.textContent = `年末年始の時間 ${o}:00〜${c}:00`; sp.append(a); }
       else if (st === "early") { const s2 = document.createElement("small"); s2.textContent = "つばき屋・ダイソーは開いています"; sp.append(s2); }
+      else if (st === "closed" && hm < 21 * 60) { const s2 = document.createElement("small"); s2.textContent = "BLOSSOM（和食）は21:00まで（不定休）"; sp.append(s2); } // 2026-11-29 多角点検：20時台に開いているお店がある
       hs.prepend(sp);
     }
   };

@@ -503,3 +503,30 @@ input::placeholder{color:#76655a;opacity:1}
 
 /* 2026-11-29 3回確認（猪八戒）：container query の無い古い端末（iOS 15 等）でも、タブレット幅の求人の詳細を縦に */
 @supports not (container-type:inline-size){@media (min-width:561px) and (max-width:1100px){.jd dl,.sp-info .jd dl{grid-template-columns:1fr;gap:0}.jd dl dd{margin:0 0 6px}}}
+
+/* ============================================================
+   2026-11-29 多角エージェント点検（5観点・反証つき）を受けた直し
+   ============================================================ */
+/* 外国語のアクセス：「運転手に見せる」ボタンの行を、説明文の下の3段目に（説明文に重なっていた） */
+@media (min-width:761px){
+  body ol.steps li>p.showrow,body ol.steps li.bus>p.showrow{grid-row:3;grid-column:1/-1;margin-top:10px}
+}
+/* お店の詳細：右が切れない。見出しは「公式サイト」が1行に入る幅 */
+body .sd dl{grid-template-columns:5.5em minmax(0,1fr)}
+body .sd dd{min-width:0;overflow-wrap:anywhere}
+body .sd dd a.ext{white-space:normal;overflow-wrap:anywhere}
+.sd-in>div,.sd-in>dl{min-width:0}
+/* 外国語のお店の一覧（スマホ）：見出しが上に隠れたら、検索欄も一番上へ（62px のすき間が出ていた） */
+@media (max-width:720px){
+  .intl-tools{transition:top .22s ease}
+  html.hdr-up .intl-tools{top:0}
+}
+/* 外国語の「見せる」ボタンと検索欄：サイトの字体・押しやすい高さ */
+.showja{font:inherit;font-weight:700;font-size:14px;min-height:44px}
+.intl-tools input,#iq{font:inherit;font-size:16px;min-height:46px}
+/* 電話番号は途中で折らない */
+a[href^="tel:"]{white-space:nowrap}
+/* お店の名前は、区切りの所で折る（「ヨネザ／ワ」のように1文字だけ落ちない） */
+.shop h3 .nw{display:inline-block}
+/* 外国語版のお店の札：Instagram・ホームページ・LINE */
+.acts a.sns{font-size:14px}

@@ -126,4 +126,13 @@
     if (document.readyState === "complete") requestAnimationFrame(toFirst); else addEventListener("load", () => requestAnimationFrame(toFirst), {once: true});
   }
   if (state.open) addEventListener("load", () => draw(false)); // 営業中の印は opennow.js が後で付けるので、読み込みのあとにもう一度しぼる
+  // 2026-11-29 多角点検：opennow.js が印を付け直すたびに（1分ごと・画面に戻った時）、しぼり直す。印が1つも無い日（祝日の一覧が無い年など）は「営業中」のボタンを隠す
+  const onMarks = () => {
+    const any = cards.some(c => { const b = c.querySelector(".now"); return !!b && !b.hidden; });
+    if (openBtn) openBtn.hidden = !any;
+    if (!any && state.open) { state.open = false; draw(true); return; }
+    if (state.open) draw(false);
+  };
+  document.addEventListener("hina:opennow", onMarks);
+  if (window.hinaOpenNow) onMarks(); // 受け取る用意の前に opennow.js が一度付けていたら、今の状態を反映する（まだ動いていない時は何もしない）
 })();

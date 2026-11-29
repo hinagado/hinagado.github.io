@@ -1,17 +1,19 @@
 /* このファイルは _offline/make_sw.mjs から生成されます。直接編集しないでください。 */
 "use strict";
 
-const CACHE_NAME = "gcm-goto-citymall-demo-134d4135c8dd";
+const CACHE_NAME = "gcm-goto-citymall-demo-b896b3679f9f";
 const CACHE_PREFIX = "gcm-goto-citymall-demo-";
 const FONT_CACHE = "gcm-fonts-v1";
 const PRE = [
   "access.html",
+  "apple-touch-icon.png",
   "company.html",
   "demo.html",
   "en/access.html",
   "en/",
   "en/index.html",
   "en/shops.html",
+  "favicon.png",
   "flyer_view.js",
   "fmap.js",
   "img/access/bus1_s.webp",
@@ -28,6 +30,7 @@ const PRE = [
   "img/access/nursing2.webp",
   "img/access/ramp_s.webp",
   "img/access/ramp.webp",
+  "img/art_cover_s.webp",
   "img/art_cover.jpg",
   "img/art_hero.jpg",
   "img/art_omiyage.jpg",
