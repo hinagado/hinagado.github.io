@@ -65,7 +65,7 @@
       const n = c.dataset.n;
       const keys = Array.isArray(pay[n]) ? PAYS.filter(k => pay[n].includes(k)) : [];
       const pd = c.querySelector("[data-pay]");
-      if (pd && tpl && keys.length) pd.replaceChildren(...keys.map(k => tpl.content.querySelector(".pay-" + k).cloneNode(true)));
+      if (pd && tpl && keys.length && pd.querySelector(".un")) pd.replaceChildren(...keys.map(k => tpl.content.querySelector(".pay-" + k).cloneNode(true)));
       const jd = c.querySelector("[data-jobs]");
       const jobs = items.filter(x => x && x.kind === "求人" && x.shop === n && jobOk(x));
       if (jd && jobs.length) { const a = el("a", "", `求人 ${jobs.length}件を見る`); a.href = "recruit.html#jobs"; jd.replaceChildren(a); }
