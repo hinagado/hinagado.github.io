@@ -483,3 +483,13 @@ html.anim .btn:active,html.anim .acts a:active,html.anim .acts button:active,htm
   .accph.acc-bus{grid-template-columns:1fr;max-width:420px}
 }
 input::placeholder{color:#76655a;opacity:1}
+
+/* 2026-11-29 多角点検（タブレット幅768）：設備の行で説明が幅39に押しつぶされる・近道のボタンが4列で文字と矢印が重なる */
+.facs li{flex-wrap:wrap}
+.facs li>span{min-width:min(11em,100%)}
+@media (min-width:561px) and (max-width:899px){.quick:not(.shopquick){grid-template-columns:1fr 1fr}}
+/* 2026-11-29 多角点検（タブレット幅）：路線バスの段は飛び先が2つあり、横に並ぶと本文が幅140（文字大きめで47）に押しつぶされる→飛び先は本文の下へ */
+@media (max-width:1100px){
+  ol.steps li#bus{grid-template-columns:minmax(0,1fr)}
+  ol.steps li#bus>.go,ol.steps li#bus>.go:visited{grid-column:1/-1;grid-row:auto;justify-self:start;margin-top:8px}
+}
