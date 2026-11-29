@@ -123,7 +123,9 @@
   }
 
   function flRender(flItems) {
-    const flCards = Array.isArray(flItems) ? flItems.map(flCard).filter(Boolean).slice(0, FL_SLOTS) : [];
+    // 2026-11-29 多角点検：9枚以上届いた時、古い順だと新しいチラシが出ない→載せ始めの日が新しい順にしてから8枠に切る
+    const flSorted = Array.isArray(flItems) ? (flDemo ? flItems : flItems.slice().sort(function (flA, flB) { return String((flB && flB.start) || '').localeCompare(String((flA && flA.start) || '')); })) : [];
+    const flCards = flSorted.map(flCard).filter(Boolean).slice(0, FL_SLOTS);
     if (!flCards.length) { flSection.hidden = true; return; }
     flBox.replaceChildren.apply(flBox, flCards);
     flSection.hidden = false;

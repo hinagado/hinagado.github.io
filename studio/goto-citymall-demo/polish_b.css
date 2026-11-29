@@ -468,3 +468,18 @@ html.anim .btn:active,html.anim .acts a:active,html.anim .acts button:active,htm
 @media (max-width:420px){
   body.page-access .jump a{flex:1 1 calc(50% - 8px);white-space:normal}
 }
+
+/* 2026-11-29 多角点検：館内図の「外から入る」の札が狭いマスで「Enter from ou」と切れる→2行に折り返し、マスの下を広げる */
+.fm-b.fm-outside{padding-bottom:38px}
+.fm-outtag{white-space:normal;overflow:visible;text-align:center;line-height:1.15;width:max-content;max-width:calc(100% - 6px);border-radius:8px}
+/* 2026-11-29 多角点検：お店が長い店名・題名（空白なし）を入れても、カードがはみ出さない */
+.post h3,.post-shop,.post-body,.flyer-title,.flyer-shop,.jobs h3,.jrole{min-width:0;overflow-wrap:anywhere}
+.fm-outtag{word-break:keep-all}
+
+/* 2026-11-29 多角点検（猪八戒・画面の目）：スマホではチラシを1列に（2列だと題名が細く何行にも折り返す）・バス停の写真を1列に・検索の例の文字を濃く */
+@media (max-width:560px){
+  body.page-news .fy-grid{grid-template-columns:1fr}
+  body.page-news .fy-grid .flyer-image{max-height:340px}
+  .accph.acc-bus{grid-template-columns:1fr;max-width:420px}
+}
+input::placeholder{color:#76655a;opacity:1}

@@ -42,8 +42,13 @@
     if (meta(x)) li.append(el("p", "post-meta", meta(x)));
     return li;
   };
-  fetch(src, {credentials: "omit"}).then(r => r.ok ? r.json() : null).then(d => {
+  // 2026-11-29 多角点検：通信に失敗した時に「いま求人はありません」と言い切らない。10秒で打ち切る
+  const fail = () => boxes.forEach(box => { const n = box.querySelector("ul .posts-none"); if (n) n.textContent = "いま情報を読み込めませんでした。時間をおいて開き直してください。"; });
+  const ac = window.AbortController ? new AbortController() : null; const tm = ac ? setTimeout(() => ac.abort(), 10000) : 0;
+  fetch(src, {credentials: "omit", signal: ac ? ac.signal : undefined}).then(r => r.ok ? r.json() : null).then(d => {
+    clearTimeout(tm);
     const ok = d && d.ok === true;
+    if (!ok) fail();
     // 2026-11-28 見直し：フォームの店名（短い名前）を、お店のカードの名前に読みかえる。読みかえないと求人・支払いの印が出ない
     const ALIAS = {"ツーピース": "家具プラス ツーピース", "多津屋": "バッグの多津屋 Hanako", "森補正店": "森補正専門店", "Leon": "美髪・髪質改善クリニックLeon", "hair salon Vita": "hair salon VITA", "けいたい相談室": "携帯相談室"};
     const nm = s => Object.prototype.hasOwnProperty.call(ALIAS, s) ? ALIAS[s] : s;
@@ -70,5 +75,5 @@
       const jobs = items.filter(x => x && x.kind === "求人" && x.shop === n && jobOk(x));
       if (jd && jobs.length) { const a = el("a", "", `求人 ${jobs.length}件を見る`); a.href = "recruit.html#jobs"; jd.replaceChildren(a); }
     });
-  }).catch(() => {});
+  }).catch(() => { clearTimeout(tm); fail(); });
 })();

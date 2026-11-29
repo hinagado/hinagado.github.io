@@ -34,7 +34,7 @@
   }
   const mins = s => { const m = s.match(/(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : null; };
   function range(s) {
-    const p = (s || '').split('〜');
+    const p = (s || '').replace(/[～~－\-]/g, '〜').split('〜'); // 2026-11-29 区切りの書き方の違いも読む
     const a = mins(p[0] || ''), b = mins(p[1] || '');
     return a == null || b == null ? null : [a, b];
   }

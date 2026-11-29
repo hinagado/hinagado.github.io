@@ -33,7 +33,9 @@
   // 催事に「開催中」「まもなく」（7日以内）の印
   // ?now=2026-12-08T12:00 で日付を変えて確かめられる（試験用。お店の営業中の表示と同じ書き方）
   let nowQ = null; try { nowQ = new URLSearchParams(location.search).get("now"); } catch (e) { /* 何もしない */ }
-  const today = nowQ && !isNaN(new Date(nowQ).getTime()) ? new Date(nowQ) : new Date(); today.setHours(0, 0, 0, 0);
+  // 2026-11-29 多角点検：海外の端末でも日本の日付で数える（12/1 の催しが、時差で 11/30 のままにならないように）
+  let jstToday = null; if (!nowQ) { try { const s = new Intl.DateTimeFormat("sv-SE", {timeZone: "Asia/Tokyo"}).format(new Date()); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) jstToday = new Date(s + "T00:00:00"); } catch (e) { jstToday = null; } }
+  const today = nowQ && !isNaN(new Date(nowQ).getTime()) ? new Date(nowQ) : (jstToday || new Date()); today.setHours(0, 0, 0, 0);
   document.querySelectorAll("[data-start][data-end]").forEach(li => {
     const st = new Date(li.dataset.start + "T00:00:00"), en = new Date(li.dataset.end + "T23:59:59");
     const lang = document.documentElement.lang;
@@ -70,7 +72,9 @@
   // 2026-11-26 操作性監査「最初の画面に『きょう・いま』が無い。12/31・1/1 でも同じ表示」：
   // トップの帯の先頭に「きょう 11/25（水） いま営業中」。年末年始（お知らせの表と同じ時間）はその日の時間に替える
   const hs = document.documentElement.lang === "ja" && document.querySelector(".hello .hstrip");
-  if (hs) {
+  const hsRun = () => {
+    if (!hs) return;
+    const old = hs.querySelector(".hs-today"); if (old) old.remove();
     let ymd = "", hm = 0;
     try {
       // 試験用の ?now=2026-12-31T14:00 は、端末の時刻帯によらず「日本の時計」として読む
@@ -95,7 +99,10 @@
       else if (st === "early") { const s2 = document.createElement("small"); s2.textContent = "つばき屋・ダイソーは開いています"; sp.append(s2); }
       hs.prepend(sp);
     }
-  }
+  };
+  hsRun();
+  // 2026-11-29 多角点検：開いたまま時間が過ぎても古い表示のままにしない
+  if (hs && !nowQ) { setInterval(hsRun, 60000); document.addEventListener("visibilitychange", () => { if (!document.hidden) hsRun(); }); }
   // 「公開したときの見え方」：見本の説明（.prov）・例（.tag.ex のある物）・制作の説明を隠す。見本なので保存は端末の中だけ
   const pv = document.querySelector(".pubview");
   const setPub = on => { document.documentElement.classList.toggle("public", on); if (pv) pv.setAttribute("aria-pressed", on); try { sessionStorage.setItem("pubview", on ? "1" : ""); } catch (e) { /* 何もしない */ } };
