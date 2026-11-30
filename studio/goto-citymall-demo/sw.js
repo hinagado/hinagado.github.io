@@ -1,7 +1,7 @@
 /* このファイルは _offline/make_sw.mjs から生成されます。直接編集しないでください。 */
 "use strict";
 
-const CACHE_NAME = "gcm-goto-citymall-demo-66b85f84d552";
+const CACHE_NAME = "gcm-goto-citymall-demo-63716b5e13bc";
 const CACHE_PREFIX = "gcm-goto-citymall-demo-";
 const FONT_CACHE = "gcm-fonts-v1";
 const PRE = [
@@ -47,6 +47,8 @@ const PRE = [
   "img/flyer/bonpati_xmas_1.webp",
   "img/flyer/bonpati_xmas_2_s.webp",
   "img/flyer/bonpati_xmas_2.webp",
+  "img/flyer/crusa_xmas_1_s.webp",
+  "img/flyer/crusa_xmas_1.webp",
   "img/flyer/demo1.svg",
   "img/flyer/demo2.svg",
   "img/flyer/demo3.svg",
