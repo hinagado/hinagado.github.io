@@ -1,0 +1,38 @@
+# 2026-12-01 五島シティモールの受け口（お店の投稿・お支払い・チラシ）の見回り。
+# 毎朝9時（日本時間）に受け口を1回だけ読み、正しい形で返事をしなければ失敗にする（失敗すると GitHub から hinagado のメールへ知らせが届く）。
+# 受付を先方名義へ移したら POSTS_URL を新しい住所に替え、チラシを返す版になったら NEED_FLYERS を 1 にする。
+# 公開したら SITE_CHECK を 1 にして、goto-citymall.jp が開けて検索に出せる状態かも見る。
+name: goto-citymall の受け口の見回り
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      POSTS_URL: https://script.google.com/macros/s/AKfycbzkmHtQ-kwSiNkGKTAKBFiYOdrd7oJXfTJCo08LVRfunmNct5YGWffG4JBdZD6i9N8q/exec
+      NEED_FLYERS: '0'
+      SITE_CHECK: '0'
+    steps:
+      - name: 受け口が正しい形で返事をするか
+        run: |
+          set -euo pipefail
+          body=$(curl -sSL --max-time 60 --retry 2 --retry-delay 20 "$POSTS_URL") || { echo "::error::受け口に届きません"; exit 1; }
+          echo "$body" | jq -e '.ok == true and (.items|type=="array") and (.pay|type=="object")' > /dev/null \
+            || { echo "::error::受け口の返事の形が違います（ok・items・pay）"; exit 1; }
+          if [ "$NEED_FLYERS" = "1" ]; then
+            echo "$body" | jq -e '(.flyers|type=="array")' > /dev/null || { echo "::error::チラシ（flyers）が返ってきません"; exit 1; }
+          fi
+          echo "受け口は正常：投稿 $(echo "$body" | jq '.items|length') 件・お支払い $(echo "$body" | jq '.pay|length') 店"
+      - name: 公開したホームページが開けるか（公開後だけ）
+        if: env.SITE_CHECK == '1'
+        run: |
+          set -euo pipefail
+          h=$(curl -sS -o /dev/null -D - --max-time 30 https://goto-citymall.jp/)
+          echo "$h" | head -1 | grep -q ' 200' || { echo "::error::トップページが 200 で開きません"; exit 1; }
+          if echo "$h" | grep -qi '^x-robots-tag:.*noindex'; then echo "::error::検索に出さない印が付いたままです"; exit 1; fi
+          echo "ホームページは正常"
