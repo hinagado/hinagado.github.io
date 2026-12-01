@@ -24,7 +24,7 @@ jobs:
     env:
       POSTS_URL_DEFAULT: https://script.google.com/macros/s/AKfycbzkmHtQ-kwSiNkGKTAKBFiYOdrd7oJXfTJCo08LVRfunmNct5YGWffG4JBdZD6i9N8q/exec
       NEED_FLYERS: '0'
-      SITE_CHECK: '0'
+      SITE_CHECK: '1' # 2026-12-01 22時台に goto-citymall.jp を公開した
       INPUT_URL: ${{ github.event.inputs.url }}
     steps:
       - name: 受け口が正しい形で返事をするか
