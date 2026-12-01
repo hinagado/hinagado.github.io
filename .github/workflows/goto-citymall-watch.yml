@@ -5,7 +5,10 @@
 name: goto-citymall の受け口の見回り
 on:
   schedule:
-    - cron: '0 0 * * *'
+    # 毎時0分は GitHub が混んで飛ばすことがあるので、ずらして 8時17分（日本時間）
+    # 知らせは「この予定（cron）を最後に変えた人」へ届く。ここを変える時は必ず hinagado の鍵で押し上げる
+    # 公開リポジトリは60日動きが無いと予定が止まる（このリポジトリはほぼ毎日更新があるので通常は止まらない）
+    - cron: '17 23 * * *'
   workflow_dispatch:
     inputs:
       url:
@@ -28,7 +31,8 @@ jobs:
         run: |
           set -euo pipefail
           POSTS_URL="${INPUT_URL:-$POSTS_URL_DEFAULT}"
-          body=$(curl -sSL --max-time 60 --retry 2 --retry-delay 20 "$POSTS_URL") || { echo "::error::受け口に届きません"; exit 1; }
+          case "$POSTS_URL" in https://script.google.com/*) ;; *) echo "::error::住所は https://script.google.com/ で始まる物だけ"; exit 1;; esac
+          body=$(curl -sSL --fail-with-body --max-time 60 --retry 2 --retry-delay 20 -- "$POSTS_URL") || { echo "::error::受け口に届きません（または 400・500 番台の返事）"; exit 1; }
           echo "$body" | jq -e '.ok == true and (.items|type=="array") and (.pay|type=="object")' > /dev/null \
             || { echo "::error::受け口の返事の形が違います（ok・items・pay）"; exit 1; }
           if [ "$NEED_FLYERS" = "1" ]; then
@@ -39,7 +43,11 @@ jobs:
         if: env.SITE_CHECK == '1'
         run: |
           set -euo pipefail
-          h=$(curl -sS -o /dev/null -D - --max-time 30 https://goto-citymall.jp/)
-          echo "$h" | head -1 | grep -q ' 200' || { echo "::error::トップページが 200 で開きません"; exit 1; }
-          if echo "$h" | grep -qi '^x-robots-tag:.*noindex'; then echo "::error::検索に出さない印が付いたままです"; exit 1; fi
+          code=$(curl -sSL --max-time 30 -o page.html -D head.txt -w '%{http_code}' https://goto-citymall.jp/) || { echo "::error::トップページに届きません"; exit 1; }
+          [ "$code" = "200" ] || { echo "::error::トップページが $code（200 で開きません）"; exit 1; }
+          grep -q '五島シティモール' page.html || { echo "::error::トップページの中身が違います（別の画面・保守画面かも）"; exit 1; }
+          if grep -qi '^x-robots-tag:.*noindex' head.txt; then echo "::error::検索に出さない印（見出し）が付いたままです"; exit 1; fi
+          if grep -qiE '<meta[^>]+name="robots"[^>]+noindex' page.html; then echo "::error::検索に出さない印（ページの中）が付いたままです"; exit 1; fi
+          curl -sSL --fail --max-time 30 -o robots.txt https://goto-citymall.jp/robots.txt || { echo "::error::robots.txt が開きません"; exit 1; }
+          if grep -qE '^Disallow:[[:space:]]*/[[:space:]]*$' robots.txt; then echo "::error::robots.txt が検索を止めています"; exit 1; fi
           echo "ホームページは正常"
