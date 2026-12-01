@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>お会計についての3つの質問｜五島シティモール</title>
+<style>
+:root{--ink:#1a1a1a;--sub:#5f5a55;--line:#e5e2dc;--bg:#f7f5f1;--red:#c8102e;--ok:#1f6b3a;--okbg:#e9f4ec;--warn:#8a5a00;--warnbg:#fff6e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{padding-top:28px;padding-bottom:22px}
+.kicker{font-size:13px;letter-spacing:.12em;color:var(--sub);margin:0}
+h1{font-size:26px;line-height:1.45;margin:6px 0 0;padding-bottom:12px;background:linear-gradient(var(--red),var(--red)) 0 100%/44px 4px no-repeat}
+.lead{margin:14px 0 0}
+.how{margin:14px 0 0;padding:0;list-style:none;counter-reset:h}
+.how li{position:relative;padding-left:34px;margin:6px 0}
+.how li::before{counter-increment:h;content:counter(h);position:absolute;left:0;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;line-height:24px;text-align:center}
+.prog{position:sticky;top:0;z-index:5;background:rgba(247,245,241,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
+.prog .wrap{padding-top:10px;padding-bottom:10px;padding-bottom:10px;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:10px;background:#e3dfd8;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.prog b{font-size:15px;white-space:nowrap}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ink);padding:14px 16px;margin:22px 0 0}
+.note h2{font-size:16px;margin:0 0 4px}
+.note ul{margin:4px 0 0;padding-left:1.2em}
+.note p{margin:4px 0 0}
+section.grp{margin-top:36px}
+section.grp>h2{font-size:21px;margin:0 0 4px}
+section.grp>p{margin:0 0 10px;color:var(--sub);font-size:15px}
+.q{background:#fff;border:1px solid var(--line);padding:18px 16px 16px;margin-top:12px;position:relative}
+.q.done{border-color:#b9dcc4}
+.q h3{font-size:18px;line-height:1.55;margin:0;padding-right:64px}
+.q .no{display:inline-block;min-width:2.4em;color:var(--sub);font-size:14px;font-weight:500}
+.q .why{margin:6px 0 0;color:var(--sub);font-size:15px}
+.q .now{margin:8px 0 0;font-size:15px;background:var(--bg);padding:10px 12px;white-space:pre-line}
+section.grp>p a{color:var(--ink);font-weight:700;word-break:break-all}
+.st{position:absolute;right:12px;top:16px;font-size:13px;padding:2px 8px;border:1px solid var(--line);color:var(--sub);background:#fff}
+.q.done .st{color:var(--ok);border-color:#b9dcc4;background:var(--okbg)}
+.opts{margin:12px 0 0;display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:11px 12px;min-height:48px;cursor:pointer;background:#fff}
+.opts label:hover{border-color:#bdb7ae}
+.opts input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--ink)}
+.opts label:has(input:checked){border-color:var(--ink);background:#faf9f6}
+.opts small{display:block;color:var(--sub);font-size:14px;line-height:1.6}
+.more{margin-top:10px}
+.more label{display:block;font-size:15px;margin-bottom:4px}
+textarea,input[type=text],input[type=email]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #bdb7ae;background:#fff;color:var(--ink);border-radius:0}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+.send{margin-top:40px;background:#fff;border:1px solid var(--line);padding:20px 16px}
+.send h2{font-size:21px;margin:0 0 8px}
+.send .row{margin-top:12px}
+.send .row label{display:block;font-size:15px;margin-bottom:4px}
+.left{margin:12px 0 0;padding:10px 12px;background:var(--warnbg);color:var(--warn);font-size:15px;display:none}
+.left.on{display:block}
+.left a{color:inherit}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;font:inherit;font-weight:700;font-size:18px;background:var(--ink);color:#fff;border:0;cursor:pointer;min-height:56px}
+.btn[disabled]{opacity:.55;cursor:wait}
+.btn.sub{background:#fff;color:var(--ink);border:1px solid var(--ink);font-weight:500;font-size:16px;min-height:48px;padding:11px}
+.msg{margin-top:12px;padding:12px;display:none}
+.msg.on{display:block}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.msg.ng{background:#fdecee;color:#8f1023}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer{margin-top:40px;color:var(--sub);font-size:14px}
+@media (max-width:480px){body{font-size:16px}h1{font-size:23px}.q h3{font-size:17px}}
+@media print{.prog,.send,.btn{display:none}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<p class="kicker">五島シティモール　パンの注文の仕組み</p>
+<h1>お会計について、3つだけ教えてください</h1>
+<p class="lead">リトル・クルサ様のネット注文とお電話のご予約で、お会計の流れを確かめるための質問です（<span id="nq">3</span>問）。選ぶだけで、1分ほどでお答えいただけます。</p>
+<ol class="how">
+<li>選んだら、一番下の「送る」を押してください。途中で閉じても、同じスマホ・パソコンなら選んだ所は残ります（その端末の中だけに残ります）。</li>
+<li>「一言」の欄は、その選択肢を選んだ時だけお書きください。</li>
+</ol>
+</div></header>
+<div class="prog" aria-live="polite"><div class="wrap"><div class="bar" aria-hidden="true"><i id="barI"></i></div><b id="progT">0 / 0</b></div></div>
+<main class="wrap">
+<div id="groups"></div>
+<section class="send" id="send">
+<h2>送る</h2>
+<p>送ると、書いていただいた内容がひなが堂にメールで届きます。インターネット上に公開されることはありません。</p>
+<div class="left" id="left"></div>
+<div class="row"><label for="nm">お名前</label><input type="text" id="nm" autocomplete="name" maxlength="60"></div>
+<div class="row"><label for="em">返信先のメールアドレス</label><input type="email" id="em" autocomplete="email" maxlength="120" inputmode="email"></div>
+<div class="hp" aria-hidden="true"><label>空けておく欄<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+<button type="button" class="btn" id="go">この内容で送る</button>
+<div class="msg" id="msg" role="status"></div>
+<button type="button" class="btn sub" id="cp">書いた内容をコピーする（送れなかった時に、メールに貼り付けてください）</button>
+</section>
+<footer><p>ご不明な点は、ひなが堂の大久保までメールでお知らせください。</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+var ENDPOINT="https://script.google.com/macros/s/AKfycbyJ1lamVfvlBC97_G04_5WeUxZh8nU57NaOYWyXxNz5H0Ych5pSsCIVGPI2Bi43lU7S/exec";
+var KEY="hinagado-goto-kaikei-v1";
+/* 項目：id・t（質問 40字まで）・w（なぜ要るか）・now（今の状態）・type（one / many / text）・o（選択肢 [文, 補足, 書く欄の見出し]）・opt（答えなくてよい） */
+var GROUPS=[{"t": "お会計とレシート", "p": "パン屋さんのネット注文・お電話のご予約の、お会計の流れを伺います。選ぶだけでお答えいただけます。", "qs": [{"id": "netpay", "t": "ネット払い済みのご注文はレジに打たない形でよいか", "type": "one", "w": "テナントへのご報告は「レジの売上＋その日にお受け取りのネット払い済みの売上」と伺っています。ネット払い済みのご注文をレジにも打つと、売上が二重になってしまうため、お聞きします。", "o": [["はい（レジには打たない）", "", ""], ["いいえ（レシートを出すためなどで、レジにも打ちたい）", "", "理由（一言）"], ["分からない", "", ""]]}, {"id": "receipt", "t": "レシート・領収書を求められた時の今の対応", "type": "many", "w": "当てはまる物をいくつでも選んでください。", "o": [["ペイマルのレシートを出している", "", ""], ["手書きの領収書", "", ""], ["求められることはほとんどない", "", ""], ["その他", "", "どうされているか（一言）"]]}, {"id": "shopPay", "t": "店頭払いのご注文は受け取り時にレジで会計するか", "type": "one", "w": "お店でお支払いのご注文（お電話のご予約を含む）について伺います。", "o": [["はい", "", ""], ["いいえ", "", "どうされているか（一言）"]]}]}];
+var $=function(s){return document.querySelector(s)};
+var st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var ALL=[];
+var h="";
+GROUPS.forEach(function(g,gi){
+  h+='<section class="grp"><h2>'+(gi+1)+'. '+esc(g.t)+'</h2>'+(g.p?'<p>'+esc(g.p)+(g.link?' <a href="'+esc(g.link[1])+'" target="_blank" rel="noopener">'+esc(g.link[0])+'</a>':'')+'</p>':'');
+  g.qs.forEach(function(q,qi){
+    q.no=(gi+1)+"-"+(qi+1);ALL.push(q);
+    h+='<div class="q" id="q_'+q.id+'"><span class="st" id="s_'+q.id+'">'+(q.opt?'任意':'まだ')+'</span><h3><span class="no">'+q.no+'</span>'+esc(q.t)+'</h3>';
+    if(q.w)h+='<p class="why">'+esc(q.w)+'</p>';
+    if(q.now)h+='<p class="now">'+esc(q.now)+'</p>';
+    if(q.type==="text"){
+      h+='<div class="more"><label for="t_'+q.id+'" class="hp">'+esc(q.t)+'</label><textarea id="t_'+q.id+'" data-q="'+q.id+'" data-k="text" maxlength="900" placeholder="'+esc(q.ph||"")+'"></textarea></div>';
+    }else{
+      h+='<div class="opts" role="group" aria-label="'+esc(q.t)+'">';
+      q.o.forEach(function(o,oi){
+        h+='<label><input type="'+(q.type==="many"?"checkbox":"radio")+'" name="r_'+q.id+'" value="'+oi+'" data-q="'+q.id+'"><span>'+esc(o[0])+(o[1]?'<small>'+esc(o[1])+'</small>':'')+'</span></label>';
+      });
+      h+='</div>';
+      q.o.forEach(function(o,oi){
+        if(o[2])h+='<div class="more" id="m_'+q.id+'_'+oi+'" hidden><label for="x_'+q.id+'_'+oi+'">'+esc(o[2])+'</label><textarea id="x_'+q.id+'_'+oi+'" data-q="'+q.id+'" data-k="x'+oi+'" maxlength="900"></textarea></div>';
+      });
+      if(q.note)h+='<div class="more"><label for="n_'+q.id+'">'+esc(q.note)+'（任意）</label><textarea id="n_'+q.id+'" data-q="'+q.id+'" data-k="note" maxlength="900"></textarea></div>';
+    }
+    h+='</div>';
+  });
+  h+='</section>';
+});
+$("#groups").innerHTML=h;
+/* 書いた物を戻す */
+ALL.forEach(function(q){
+  var s=st[q.id]||{};
+  if(q.type!=="text"){(s.sel||[]).forEach(function(v){var el=document.querySelector('input[name="r_'+q.id+'"][value="'+v+'"]');if(el)el.checked=true})}
+  document.querySelectorAll('textarea[data-q="'+q.id+'"]').forEach(function(t){var k=t.getAttribute("data-k");if(s[k])t.value=s[k]});
+});
+if(st._nm)$("#nm").value=st._nm;if(st._em)$("#em").value=st._em;
+function answered(q){
+  var s=st[q.id]||{};
+  if(q.type==="text")return !!(s.text&&s.text.trim());
+  var sel=s.sel||[];if(!sel.length)return false;
+  /* 書く欄のある選択肢を選んだら、その欄まで書いて「済」 */
+  for(var i=0;i<sel.length;i++){var o=q.o[sel[i]];if(o&&o[2]&&!(s["x"+sel[i]]||"").trim())return false}
+  return true;
+}
+function refresh(){
+  var need=0,done=0;
+  ALL.forEach(function(q){
+    var a=answered(q),box=$("#q_"+q.id),s=$("#s_"+q.id);
+    box.classList.toggle("done",a);s.textContent=a?"済":(q.opt?"任意":"まだ");
+    if(q.type!=="text")q.o.forEach(function(o,oi){var m=document.getElementById("m_"+q.id+"_"+oi);if(m)m.hidden=((st[q.id]||{}).sel||[]).indexOf(String(oi))<0});
+    if(!q.opt){need++;if(a)done++}
+  });
+  $("#progT").textContent=done+" / "+need+" 問";
+  $("#barI").style.width=(need?Math.round(done*100/need):0)+"%";
+  var rest=ALL.filter(function(q){return !q.opt&&!answered(q)});
+  var L=$("#left");
+  if(rest.length){L.innerHTML="まだの所が "+rest.length+" 問あります："+rest.map(function(q){return '<a href="#q_'+q.id+'">'+q.no+'</a>'}).join("・")+"。途中のまま送って、残りを後から送っていただいても構いません。";L.classList.add("on")}
+  else{L.textContent="すべて記入済みです。お名前とメールアドレスを入れて、送ってください。";L.classList.add("on")}
+}
+document.addEventListener("change",function(e){
+  var el=e.target,id=el.getAttribute("data-q");if(!id||el.tagName!=="INPUT")return;
+  var s=st[id]=st[id]||{};
+  /* 「特にしない」など、ほかと同時に選べない選択肢（ex）。選んだらほかを外し、ほかを選んだらそれを外す */
+  var q0=ALL.filter(function(x){return x.id===id})[0];
+  if(q0&&q0.type==="many"&&q0.ex!=null&&el.checked){
+    var exv=String(q0.ex);
+    document.querySelectorAll('input[name="r_'+id+'"]').forEach(function(x){if(x!==el&&(el.value===exv||x.value===exv))x.checked=false});
+  }
+  s.sel=Array.prototype.map.call(document.querySelectorAll('input[name="r_'+id+'"]:checked'),function(x){return x.value});
+  save();refresh();
+});
+document.addEventListener("input",function(e){
+  var el=e.target;
+  if(el.id==="nm"){st._nm=el.value;save();return}
+  if(el.id==="em"){st._em=el.value;save();return}
+  var id=el.getAttribute("data-q");if(!id||el.tagName!=="TEXTAREA")return;
+  (st[id]=st[id]||{})[el.getAttribute("data-k")]=el.value;save();refresh();
+});
+function ans(q){
+  var s=st[q.id]||{};
+  if(q.type==="text")return (s.text||"").trim()||"（未記入）";
+  var sel=s.sel||[];if(!sel.length)return "（未記入）";
+  var out=sel.map(function(v){var o=q.o[v];var x=(s["x"+v]||"").trim();return o[0]+(x?"："+x:"")}).join("／");
+  if(s.note&&s.note.trim())out+="（ひとこと："+s.note.trim()+"）";
+  return out;
+}
+function plain(){
+  var L=["【お会計についての3つの質問】五島シティモール（株式会社プレッジ様）",""];
+  GROUPS.forEach(function(g,gi){L.push("■ "+(gi+1)+". "+g.t);g.qs.forEach(function(q){L.push(q.no+" "+q.t+"："+ans(q))});L.push("")});
+  return L.join("\n");
+}
+var sending=false;
+$("#go").addEventListener("click",function(){
+  if(sending)return;
+  var nm=$("#nm").value.trim(),em=$("#em").value.trim(),M=$("#msg");
+  if(!nm||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){M.className="msg ng on";M.textContent="お名前と、返信先のメールアドレスを入れてください。";(nm?$("#em"):$("#nm")).focus();return}
+  var rest=ALL.filter(function(q){return !q.opt&&!answered(q)}).length;
+  if(rest&&!confirm("まだの所が "+rest+" 問あります。このまま送りますか？\n（残りは後から、もう一度送っていただけます）"))return;
+  var payload={website:$("#website").value,name:nm,email:em,agree:true,kind:"hp",
+    gist:"【ヒアリングシートの回答】お会計についての3つの質問（リトル・クルサ様の注文の仕組み）"+(rest?"　途中（まだ "+rest+" 問）":"　すべて記入済み"),
+    unknown:[],quote:{lines:[],notes:[]},
+    sections:GROUPS.map(function(g,gi){return{title:(gi+1)+". "+g.t,items:g.qs.map(function(q){return[(q.no+" "+q.t).slice(0,40),ans(q).slice(0,990)]})}})};
+  sending=true;var b=$("#go");b.disabled=true;b.textContent="送っています…";
+  var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort()},25000);
+  fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),redirect:"follow",credentials:"omit",cache:"no-store",signal:ctl?ctl.signal:undefined})
+  .then(function(r){return r.json()})
+  .then(function(r){
+    if(r&&r.ok===true&&typeof r.receipt==="string"){M.className="msg ok on";M.textContent="送りました。受付番号 "+r.receipt+"。ありがとうございました。書いた内容はこの端末に残っていますので、後から直して送り直すこともできます。"}
+    else throw new Error((r&&r.code)||"ng");
+  })
+  .catch(function(){M.className="msg ng on";M.textContent="送れませんでした。少し時間をおいてもう一度押すか、下の「書いた内容をコピーする」でコピーして、メールに貼り付けてお送りください。"})
+  .then(function(){clearTimeout(timer);sending=false;b.disabled=false;b.textContent="この内容で送る"});
+});
+$("#cp").addEventListener("click",function(){
+  var t=plain(),M=$("#msg");
+  function ok(){M.className="msg ok on";M.textContent="コピーしました。メールに貼り付けてお送りください。"}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+  function fb(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(ta)}
+});
+$("#nq").textContent=ALL.filter(function(q){return !q.opt}).length;
+refresh();
+})();
+</script>
+</body>
+</html>
