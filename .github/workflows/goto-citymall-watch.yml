@@ -53,3 +53,20 @@ jobs:
           curl -sSL --fail --max-time 30 -o robots.txt https://goto-citymall.jp/robots.txt || { echo "::error::robots.txt が開きません"; exit 1; }
           if grep -qE '^Disallow:[[:space:]]*/[[:space:]]*$' robots.txt; then echo "::error::robots.txt が検索を止めています"; exit 1; fi
           echo "ホームページは正常"
+      # 2026-12-06 足した：12/5 から本番のページは中継 /api/feed を読む。壊れてもページは元の受け口へ切り替わるので表示は続くが、気づけるように見る
+      - name: 本番の中継（/api/feed）が正しい形で返事をするか（公開後だけ）
+        if: env.SITE_CHECK == '1'
+        run: |
+          set -euo pipefail
+          read_feed() {
+            code=$(curl -sS --max-time 30 --retry 2 --retry-delay 20 -o feed.json -D feed_head.txt -w '%{http_code}' https://goto-citymall.jp/api/feed) || { echo "::error::中継 /api/feed に届きません"; exit 1; }
+            [ "$code" = "200" ] || { echo "::error::中継 /api/feed が $code（200 で返事をしません）"; exit 1; }
+            state=$(grep -i '^x-feed:' feed_head.txt | tail -n 1 | sed -E 's/^[^:]*:[[:space:]]*//' | tr -d '\r ' || true)
+          }
+          read_feed
+          # stale＝中継が元の受け口を読めず、最後に正しかった控えを返している。一時的な揺れもあるので30秒おいて1回だけ読み直す
+          if [ "$state" = "stale" ]; then sleep 30; read_feed; fi
+          case "$state" in fresh|hit) ;; stale) echo "::error::中継が元の受け口を読めず、古い控えを返し続けています（受け口の停止、または Cloudflare から受け口へ届かない）"; exit 1;; *) echo "::error::中継の印（X-Feed）が無い・違う：'$state'（中継が動かず静的なファイルが返っているかも）"; exit 1;; esac
+          jq -e '.ok == true and (.items|type=="array") and ((has("pay")|not) or (.pay|type=="object"))' feed.json > /dev/null \
+            || { echo "::error::中継の返事の形が違います（ok・items・pay）"; exit 1; }
+          echo "中継は正常（$state）：投稿 $(jq '.items|length' feed.json) 件"
