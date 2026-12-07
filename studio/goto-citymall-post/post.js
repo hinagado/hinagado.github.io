@@ -3,6 +3,8 @@
   var ENDPOINT="https://script.google.com/macros/s/AKfycbxToqVQEdKxT9cMdM1YpEziujtM99mTaIusrJLzWvEOi34N57LHu60N2g2U90DQnzWJ/exec";
   var $=function(id){return document.getElementById(id);},R=PostRules;
   var demo=!ENDPOINT||new URLSearchParams(location.search).get("demo")==="1";
+  // 2026-12-07 練習用は送る・直しとも20回。手引きの写真を撮る時（&shot=1）だけ本物と同じ回数（月8件・直し3回）で表示する
+  var shot=demo&&new URLSearchParams(location.search).get("shot")==="1",TRY=shot?0:20;
   var pass="",photos=[],heroPhoto=0,today=new Date(),viewing={};
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
   function val(name){var c=document.querySelector('input[name="'+name+'"]:checked');return c?c.value:"";}
@@ -10,8 +12,8 @@
 
   var Demo={rows:[{id:"見本-1",shop:"ボンパティ",kind:"予約受付",headline:"クリスマスケーキご予約承り中",wantedDate:R.ymd(R.earliest(today)),when:R.ymd(R.earliest(today)),state:"下書きあり",revisions:0,versions:[{label:"案A",image:"sample_flyer_bonpati.jpg"},{label:"案B",image:"sample_flyer_bonpati_b.jpg"}]}],call:function(action,b){
     var rows=this.rows,find=function(id){return rows.filter(function(x){return x.id===id;})[0];};
-    var DEMO_LIMIT=20; // 2026-12-07 代表：練習用は20回まで試せる（本物の月8件とは別。開き直すと最初に戻る）
-    var mine=function(){return rows.filter(function(x){return x.id!=="見本-1";});}; // 最初から入れてある案の見本は回数に数えない
+    var DEMO_LIMIT=TRY||R.LIMIT; // 2026-12-07 代表：練習用は20回まで試せる（本物の月8件とは別。開き直すと最初に戻る）
+    var mine=function(){return shot?rows:rows.filter(function(x){return x.id!=="見本-1";});}; // 練習用では、最初から入れてある案の見本は回数に数えない
     function quota(){var k=R.monthKey(R.ymd(today));return{month:k,used:R.used(mine(),k),limit:DEMO_LIMIT};}
     if(action==="status")return{ok:true,quota:quota()};
     if(action==="list")return{ok:true,items:rows.slice().reverse(),quota:quota()};
@@ -22,7 +24,7 @@
     }
     var row=find(b.id),err;
     if(action==="approve"){err=R.checkApprove(row,b.version);if(err)return{ok:false,error:err};row.state="承認済み";row.approvedVersion=b.version;return{ok:true};}
-    if(action==="revise"){err=R.checkRevise(row,b.note,20);if(err)return{ok:false,error:err};row.revisions++;var base=row.versions[b.version]||row.versions[0];row.versions.push({label:"修正版"+row.revisions,image:base.image,note:b.note});return{ok:true};}
+    if(action==="revise"){err=R.checkRevise(row,b.note,TRY||undefined);if(err)return{ok:false,error:err};row.revisions++;var base=row.versions[b.version]||row.versions[0];row.versions.push({label:"修正版"+row.revisions,image:base.image,note:b.note});return{ok:true};}
     return{ok:false,error:"できない操作です。"};
   }};
   function api(action,data){data=data||{};if(demo)return Promise.resolve(Demo.call(action,data));data.action=action;data.pass=pass;return fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data),redirect:"follow",credentials:"omit"}).then(function(r){return r.json();}).then(function(r){if(r&&r.auth===false&&!$("app").hidden)lockOut();return r;});}
@@ -63,7 +65,7 @@
   function loadList(){var list=$("list");list.textContent="読み込み中…";api("list").then(function(r){if(!r.ok){list.textContent=r.error;return;}showQuota(r.quota);list.innerHTML="";var wait=r.items.filter(function(x){return x.state==="下書きあり";}).length;$("badge").textContent=wait;$("badge").hidden=!wait;if(!r.items.length){list.append(el("p","lead","まだありません。"));return;}r.items.forEach(function(x){list.append(card(x));});}).catch(function(){list.textContent=NET;});}
   function card(x){var c=el("article","card"),vs=x.versions||[],top=el("div","card-top");top.append(el("span","st"+(x.state==="承認済み"?" ok":x.state==="下書きあり"?" wait":""),STATE[x.state]||x.state),el("span","hint","受け取り希望 "+String(x.wantedDate||x.when||"").replace(/-/g,"/")));c.append(top,el("h2","card-title",x.shop+"　"+(x.headline||x.kind||"")));if(!vs.length){c.append(el("p","memo","案を制作しています。"));return c;}var at=viewing[x.id];if(at===-1)at=vs.length-1;if(at==null||at<0||at>=vs.length)at=0;if(x.state==="承認済み"&&x.approvedVersion!=null)at=x.approvedVersion;
     function draw(){viewing[x.id]=at;var old=c.querySelector(".card-body");if(old)old.remove();c.append(body());}
-    function body(){var b=el("div","card-body"),v=vs[at],sw=el("div","vers"),prev=el("button","vbtn","‹ 前の案"),next=el("button","vbtn","次の案 ›"),label=v.label||("案"+String.fromCharCode(65+at));prev.type=next.type="button";prev.disabled=at===0;next.disabled=at===vs.length-1;prev.onclick=function(){at--;draw();};next.onclick=function(){at++;draw();};sw.append(prev,el("b","vnow",label+"（"+(at+1)+" / "+vs.length+"）"),next);b.append(sw);if(v.note)b.append(el("p","was","この修正で頼んだこと："+v.note));b.append(flyer(v,x.id,at));if(x.state==="承認済み"){b.append(el("p","delivery","✓ この案で決まりました。印刷用PDFと画像（HP用）をお渡しします。"));return b;}if(x.state==="下書きあり"){var ok=el("button","btn wide big","✓ この案で決定する");ok.type="button";ok.onclick=function(){if(confirm(label+"で決定します。よろしいですか？"))act("approve",{id:x.id,version:at});};b.append(ok);var left=(demo?20:R.MAX_REVISIONS)-(+x.revisions||0);if(left>0){var re=el("button","btn line wide","直してほしい所を書く（あと"+left+"回）");re.type="button";re.onclick=function(){re.hidden=true;ok.hidden=true;b.append(reviseForm(x,at,function(){re.hidden=false;ok.hidden=false;}));};b.append(re);}else b.append(el("p","hint center","作り直しは3回まで済みました。続きはメールでご相談ください。"));}return b;}
+    function body(){var b=el("div","card-body"),v=vs[at],sw=el("div","vers"),prev=el("button","vbtn","‹ 前の案"),next=el("button","vbtn","次の案 ›"),label=v.label||("案"+String.fromCharCode(65+at));prev.type=next.type="button";prev.disabled=at===0;next.disabled=at===vs.length-1;prev.onclick=function(){at--;draw();};next.onclick=function(){at++;draw();};sw.append(prev,el("b","vnow",label+"（"+(at+1)+" / "+vs.length+"）"),next);b.append(sw);if(v.note)b.append(el("p","was","この修正で頼んだこと："+v.note));b.append(flyer(v,x.id,at));if(x.state==="承認済み"){b.append(el("p","delivery","✓ この案で決まりました。印刷用PDFと画像（HP用）をお渡しします。"));return b;}if(x.state==="下書きあり"){var ok=el("button","btn wide big","✓ この案で決定する");ok.type="button";ok.onclick=function(){if(confirm(label+"で決定します。よろしいですか？"))act("approve",{id:x.id,version:at});};b.append(ok);var left=(demo&&TRY?TRY:R.MAX_REVISIONS)-(+x.revisions||0);if(left>0){var re=el("button","btn line wide","直してほしい所を書く（あと"+left+"回）");re.type="button";re.onclick=function(){re.hidden=true;ok.hidden=true;b.append(reviseForm(x,at,function(){re.hidden=false;ok.hidden=false;}));};b.append(re);}else b.append(el("p","hint center","作り直しは3回まで済みました。続きはメールでご相談ください。"));}return b;}
     c.append(body());return c;
   }
   function reviseForm(x,at,cancel){var w=el("div","revise"),l=el("label","","直してほしい所"),t=el("textarea"),s=el("button","btn wide","この内容で頼む"),n=el("button","btn line wide","やめる"),id="note-"+x.id;l.htmlFor=id;t.id=id;t.rows=3;t.maxLength=500;t.placeholder="例：見出しを大きく。写真をもう少し明るく。";s.type=n.type="button";s.onclick=function(){viewing[x.id]=-1;act("revise",{id:x.id,note:t.value,version:at});};/* 11/24 頼んだ後は、できた修正版（いちばん後ろ）を見せる */n.onclick=function(){w.remove();cancel();};w.append(l,t,s,n);return w;}
@@ -73,7 +75,7 @@
   $("after").textContent="受付後、2〜3営業日を目安に案A・案Bをお送りします。";setWhen();
   function refreshBadge(){api("list").then(function(r){if(r.ok){var w=r.items.filter(function(x){return x.state==="下書きあり";}).length;$("badge").textContent=w;$("badge").hidden=!w;}});}
   function start(first){$("login").hidden=true;$("app").hidden=false;if(first&&first.ok)showQuota(first.quota);else api("status").then(function(r){if(r.ok)showQuota(r.quota);});if(!demo)rememberUi();if(wantCheck)tab("check");else refreshBadge();}
-  var wantCheck=/(?:^#|&)check(?:&|$)/.test(location.hash);if(demo){$("demoBand").hidden=false;start();return;}
+  var wantCheck=/(?:^#|&)check(?:&|$)/.test(location.hash);if(demo){$("demoBand").hidden=false;if(shot)$("demoBand").textContent="見本です。入力した内容や写真は、どこにも送られません。";start();return;}
   var keyInUrl=/(?:^#|&)k=([^&]*)/.exec(location.hash),fromUrl=false,candidate="";
   if(keyInUrl){try{history.replaceState(null,"",location.pathname+location.search+(wantCheck?"#check":""));}catch(e){}try{candidate=decodeURIComponent(keyInUrl[1]||"");}catch(e){candidate="";}fromUrl=true;}else candidate=savedKey();
   function showLoginError(text){$("login").hidden=false;$("loginErr").textContent=text;$("loginErr").hidden=false;}
