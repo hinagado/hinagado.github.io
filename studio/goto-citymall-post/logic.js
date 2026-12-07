@@ -22,7 +22,7 @@ var PostRules=(function(){
   function plain(v){return!!v&&typeof v==="object"&&!Array.isArray(v);}
   var TAXES=["税込","税込と税抜を併記"],SIDES=["片面","両面","おまかせ"],MAX_PRODUCTS=8; // 11/24 お客様向けは税込の総額（税抜だけは選べない）
   function tx(v){return String(v||"").trim();}
-  function checkSubmit(p,today,rows){
+  function checkSubmit(p,today,rows,limit){var LIM=limit||LIMIT; // 2026-12-07 練習用の画面だけ上限を渡す（本物は渡さない＝LIMIT）
     if(!plain(p))return"内容を読み取れませんでした。";
     // 型と長さ（画面を通さない送信でも、表やメールを壊さないように）
     if(!str(p.kind,20)||!str(p.kindOther,40)||!str(p.shop,100)||!str(p.headline,100)||!str(p.details,200)||!str(p.tax,10)||!str(p.sides,10)||!str(p.backNote,200)||!str(p.time,40)||!str(p.mood,30)||!str(p.season,30)||!str(p.color,60)||!str(p.requiredText,300)||!str(p.bannedText,300)||!str(p.startDate,10)||!str(p.endDate,10)||!str(p.deadline,10)||!str(p.wantedDate,10)||!str(p.when,10))return"入力の形を読み取れませんでした。画面を開き直してください。";
@@ -54,7 +54,7 @@ var PostRules=(function(){
     var wt=p.wantedDate||p.when,w=parseYmd(wt);
     if(!w)return"受け取り希望日を選んでください。";
     if(w<earliest(today))return"受け取り希望日は "+ymd(earliest(today))+" 以降を選んでください。";
-    if(used(rows,monthKey(wt))>=LIMIT)return monthKey(wt).replace("-","年")+"月の枠（"+LIMIT+"回）は埋まっています。別の月を選ぶか、ご相談ください。";
+    if(used(rows,monthKey(wt))>=LIM)return monthKey(wt).replace("-","年")+"月の枠（"+LIM+"回）は埋まっています。別の月を選ぶか、ご相談ください。";
     return null;
   }
   function checkApprove(r,v){if(!r)return"ご依頼が見つかりません。";if(r.state!=="下書きあり")return"今は決定できる状態ではありません。";var n=(r.versions||[]).length;return typeof v!=="number"||v%1!==0||v<0||v>=n?"どの案かを読み取れませんでした。画面を開き直してください。":null;}
