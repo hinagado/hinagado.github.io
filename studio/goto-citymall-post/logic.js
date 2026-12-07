@@ -5,7 +5,7 @@ startDate, endDate, deadline, time, contacts{phone,hours,location}, mood,
 season, color, requiredText, bannedText, wantedDate, when, consentShop,
 consentPeople, consentDetails。whenはwantedDateと同じ値を送る。 */
 var PostRules=(function(){
-  var LIMIT=8,LEAD_DAYS=5,MAX_REVISIONS=3,MAX_PHOTOS=4,DRAFT_DAYS=3;
+  var LIMIT=8,LEAD_DAYS=5,MAX_REVISIONS=3,MAX_PHOTOS=4,DRAFT_DAYS=3,MAX_R=MAX_REVISIONS; // MAX_R：checkRevise が上限を渡されない時（本物）に使う
   var FORMATS=["チラシ（A4縦）","ポスター（A3縦）","両方"];
   var USES=["店頭に貼る","お客様に配る","HPのチラシ欄に載せる"];
   var KINDS=["催事・イベント","セール・お得","新商品・季節の商品","予約受付","求人","その他"];
@@ -58,7 +58,7 @@ var PostRules=(function(){
     return null;
   }
   function checkApprove(r,v){if(!r)return"ご依頼が見つかりません。";if(r.state!=="下書きあり")return"今は決定できる状態ではありません。";var n=(r.versions||[]).length;return typeof v!=="number"||v%1!==0||v<0||v>=n?"どの案かを読み取れませんでした。画面を開き直してください。":null;}
-  function checkRevise(r,n){if(!r)return"ご依頼が見つかりません。";if(r.state!=="下書きあり")return"今は直しを頼める状態ではありません。";if(!tx(n))return"直してほしい所を書いてください。";if(String(n).length>500)return"直してほしい所は500字までにしてください。";return(+r.revisions||0)>=MAX_REVISIONS?"作り直しは"+MAX_REVISIONS+"回までです。続きはメールでご相談ください。":null;}
+  function checkRevise(r,n,max){var MAX_REVISIONS=max||MAX_R;if(!r)return"ご依頼が見つかりません。";if(r.state!=="下書きあり")return"今は直しを頼める状態ではありません。";if(!tx(n))return"直してほしい所を書いてください。";if(String(n).length>500)return"直してほしい所は500字までにしてください。";return(+r.revisions||0)>=MAX_REVISIONS?"作り直しは"+MAX_REVISIONS+"回までです。続きはメールでご相談ください。":null;}
   function safeCell(v){var s=String(v==null?"":v);return/^[\s\u0000-\u001f\u3000]*[=+\-@]/.test(s)||/^[\t\r]/.test(s)?"'"+s:s;}
   return{MAX_PRODUCTS:MAX_PRODUCTS,TAXES:TAXES,SIDES:SIDES,LIMIT:LIMIT,LEAD_DAYS:LEAD_DAYS,MAX_REVISIONS:MAX_REVISIONS,MAX_PHOTOS:MAX_PHOTOS,DRAFT_DAYS:DRAFT_DAYS,FORMATS:FORMATS,USES:USES,KINDS:KINDS,ymd:ymd,parseYmd:parseYmd,earliest:earliest,monthKey:monthKey,used:used,checkSubmit:checkSubmit,checkApprove:checkApprove,checkRevise:checkRevise,safeCell:safeCell};
 })();
