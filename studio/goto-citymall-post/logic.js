@@ -5,7 +5,7 @@ startDate, endDate, deadline, time, contacts{phone,hours,location}, mood,
 season, color, requiredText, bannedText, wantedDate, when, consentShop,
 consentPeople, consentDetails。whenはwantedDateと同じ値を送る。 */
 var PostRules=(function(){
-  var LIMIT=4,LEAD_DAYS=5,MAX_REVISIONS=3,MAX_PHOTOS=4,DRAFT_DAYS=3;
+  var LIMIT=8,LEAD_DAYS=5,MAX_REVISIONS=3,MAX_PHOTOS=4,DRAFT_DAYS=3;
   var FORMATS=["チラシ（A4縦）","ポスター（A3縦）","両方"];
   var USES=["店頭に貼る","お客様に配る","HPのチラシ欄に載せる"];
   var KINDS=["催事・イベント","セール・お得","新商品・季節の商品","予約受付","求人","その他"];

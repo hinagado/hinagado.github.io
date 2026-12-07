@@ -32,7 +32,7 @@
   function rememberUi(){var on=!!savedKey();$("keepBox").hidden=false;$("keepOn").hidden=on;$("keepOff").hidden=!on;$("keepNote").textContent=on?"このスマホは、90日間このページを開くだけで箱が開きます。":"家族と共用のスマホ・パソコンでは押さないでください。";}
   $("keepOn").onclick=function(){if(pass){saveKey(pass);rememberUi();}};$("keepOff").onclick=function(){forgetKey();rememberUi();};
 
-  function showQuota(q){if(!q)return;var left=Math.max(0,q.limit-q.used);$("quota").innerHTML="";$("quota").append(el("span","","今月あと"),el("b","",left),el("span","","回"),el("small","","月4回まで"));$("ring").setAttribute("stroke-dasharray",(left/q.limit*100)+" 100");}
+  function showQuota(q){if(!q)return;var left=Math.max(0,q.limit-q.used);$("quota").innerHTML="";$("quota").append(el("span","","今月あと"),el("b","",left),el("span","","回"),el("small","","月"+q.limit+"回まで"));$("ring").setAttribute("stroke-dasharray",(left/q.limit*100)+" 100");}
   function tab(name){var box=name==="box";$("box").hidden=!box;$("check").hidden=box;$("tBox").setAttribute("aria-selected",box);$("tCheck").setAttribute("aria-selected",!box);if(!box)loadList();scrollTo({top:0,behavior:"instant"});}
   $("tBox").onclick=function(){tab("box");};$("tCheck").onclick=function(){tab("check");};
 
