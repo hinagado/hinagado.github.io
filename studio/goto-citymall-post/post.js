@@ -8,7 +8,7 @@
   function val(name){var c=document.querySelector('input[name="'+name+'"]:checked');return c?c.value:"";}
   function vals(name){return[].slice.call(document.querySelectorAll('input[name="'+name+'"]:checked')).map(function(x){return x.value;});}
 
-  var Demo={rows:[{id:"見本-1",shop:"ボンパティ",kind:"予約受付",headline:"クリスマスケーキご予約承り中",wantedDate:R.ymd(R.earliest(today)),when:R.ymd(R.earliest(today)),state:"下書きあり",revisions:0,versions:[{label:"案A",image:"sample_flyer_bonpati.jpg"},{label:"案B",image:"sample_flyer_bonpati.jpg"}]}],call:function(action,b){
+  var Demo={rows:[{id:"見本-1",shop:"ボンパティ",kind:"予約受付",headline:"クリスマスケーキご予約承り中",wantedDate:R.ymd(R.earliest(today)),when:R.ymd(R.earliest(today)),state:"下書きあり",revisions:0,versions:[{label:"案A",image:"sample_flyer_bonpati.jpg"},{label:"案B",image:"sample_flyer_bonpati_b.jpg"}]}],call:function(action,b){
     var rows=this.rows,find=function(id){return rows.filter(function(x){return x.id===id;})[0];};
     var DEMO_LIMIT=20; // 2026-12-07 代表：練習用は20回まで試せる（本物の月8件とは別。開き直すと最初に戻る）
     var mine=function(){return rows.filter(function(x){return x.id!=="見本-1";});}; // 最初から入れてある案の見本は回数に数えない
@@ -18,7 +18,7 @@
     if(action==="image")return{ok:true,image:"sample_flyer_bonpati.jpg"};
     if(action==="submit"){
       var bad=R.checkSubmit(b,today,mine(),DEMO_LIMIT);if(bad)return{ok:false,error:bad};
-      var id="見本-"+(rows.length+1);rows.push({id:id,shop:b.shop,kind:b.kind,headline:b.headline,wantedDate:b.wantedDate,when:b.when,state:"下書きあり",revisions:0,versions:[{label:"案A",image:"sample_flyer_bonpati.jpg"},{label:"案B",image:"sample_flyer_bonpati.jpg"}]});return{ok:true,id:id,quota:quota()};
+      var id="見本-"+(rows.length+1);rows.push({id:id,shop:b.shop,kind:b.kind,headline:b.headline,wantedDate:b.wantedDate,when:b.when,state:"下書きあり",revisions:0,versions:[{label:"案A",image:"sample_flyer_bonpati.jpg"},{label:"案B",image:"sample_flyer_bonpati_b.jpg"}]});return{ok:true,id:id,quota:quota()};
     }
     var row=find(b.id),err;
     if(action==="approve"){err=R.checkApprove(row,b.version);if(err)return{ok:false,error:err};row.state="承認済み";row.approvedVersion=b.version;return{ok:true};}
@@ -31,7 +31,7 @@
   function savedKey(){try{var v=JSON.parse(localStorage.getItem(KEY_STORE)||"null");if(v&&KEY_RE.test(v.k)&&+v.until>Date.now())return v.k;localStorage.removeItem(KEY_STORE);}catch(e){try{localStorage.removeItem(KEY_STORE);}catch(e2){}}return"";}
   function saveKey(k){try{localStorage.setItem(KEY_STORE,JSON.stringify({k:k,until:Date.now()+KEEP_DAYS*864e5}));}catch(e){}}
   function forgetKey(){try{localStorage.removeItem(KEY_STORE);}catch(e){}}
-  function rememberUi(){var on=!!savedKey();$("keepBox").hidden=false;$("keepOn").hidden=on;$("keepOff").hidden=!on;$("keepNote").textContent=on?"このスマホは、90日間このページを開くだけで箱が開きます。":"家族と共用のスマホ・パソコンでは押さないでください。";}
+  function rememberUi(){var on=!!savedKey();$("keepBox").hidden=false;$("keepOn").hidden=on;$("keepOff").hidden=!on;$("keepNote").textContent=on?"この端末は、90日間このページを開くだけで箱が開きます。":"家族や職場で共用のスマホ・パソコンでは押さないでください。";}
   $("keepOn").onclick=function(){if(pass){saveKey(pass);rememberUi();}};$("keepOff").onclick=function(){forgetKey();rememberUi();};
 
   function showQuota(q){if(!q)return;var left=Math.max(0,q.limit-q.used);$("quota").innerHTML="";$("quota").append(el("span","","今月あと"),el("b","",left),el("span","","回"),el("small","","月"+q.limit+"回まで"));$("ring").setAttribute("stroke-dasharray",(left/q.limit*100)+" 100");}
