@@ -11,12 +11,13 @@
   var Demo={rows:[{id:"見本-1",shop:"ボンパティ",kind:"予約受付",headline:"クリスマスケーキご予約承り中",wantedDate:R.ymd(R.earliest(today)),when:R.ymd(R.earliest(today)),state:"下書きあり",revisions:0,versions:[{label:"案A",image:"sample_flyer_bonpati.jpg"},{label:"案B",image:"sample_flyer_bonpati.jpg"}]}],call:function(action,b){
     var rows=this.rows,find=function(id){return rows.filter(function(x){return x.id===id;})[0];};
     var DEMO_LIMIT=20; // 2026-12-07 代表：練習用は20回まで試せる（本物の月8件とは別。開き直すと最初に戻る）
-    function quota(){var k=R.monthKey(R.ymd(today));return{month:k,used:R.used(rows,k),limit:DEMO_LIMIT};}
+    var mine=function(){return rows.filter(function(x){return x.id!=="見本-1";});}; // 最初から入れてある案の見本は回数に数えない
+    function quota(){var k=R.monthKey(R.ymd(today));return{month:k,used:R.used(mine(),k),limit:DEMO_LIMIT};}
     if(action==="status")return{ok:true,quota:quota()};
     if(action==="list")return{ok:true,items:rows.slice().reverse(),quota:quota()};
     if(action==="image")return{ok:true,image:"sample_flyer_bonpati.jpg"};
     if(action==="submit"){
-      var bad=R.checkSubmit(b,today,rows,DEMO_LIMIT);if(bad)return{ok:false,error:bad};
+      var bad=R.checkSubmit(b,today,mine(),DEMO_LIMIT);if(bad)return{ok:false,error:bad};
       var id="見本-"+(rows.length+1);rows.push({id:id,shop:b.shop,kind:b.kind,headline:b.headline,wantedDate:b.wantedDate,when:b.when,state:"下書きあり",revisions:0,versions:[{label:"案A",image:"sample_flyer_bonpati.jpg"},{label:"案B",image:"sample_flyer_bonpati.jpg"}]});return{ok:true,id:id,quota:quota()};
     }
     var row=find(b.id),err;
