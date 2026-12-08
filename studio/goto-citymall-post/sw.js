@@ -1,7 +1,7 @@
 /* このファイルは _offline/make_sw.mjs から生成されます。直接編集しないでください。 */
 "use strict";
 
-const CACHE_NAME = "gcm-goto-citymall-post-5aad0f3fcf41";
+const CACHE_NAME = "gcm-goto-citymall-post-4a19f0e8bbee";
 const CACHE_PREFIX = "gcm-goto-citymall-post-";
 const FONT_CACHE = "gcm-fonts-v1";
 const PRE = [
@@ -43,6 +43,7 @@ const PRE = [
   "post.html",
   "post.js",
   "sample_blossom.jpg",
+  "sample_flyer_bonpati_b.jpg",
   "sample_flyer_bonpati.jpg",
   "shot_box.png",
   "shot_check.png",

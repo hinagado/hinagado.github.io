@@ -31,7 +31,7 @@
 
 <fieldset class="step"><legend><b>9</b>注意書き</legend><p class="step-help">小さくても必ず載せる言葉を教えてください。</p><p class="example">例：写真はイメージです。なくなり次第終了。</p><label for="requiredText">必ず入れる言葉・注意書き <small>任意</small></label><textarea id="requiredText" rows="3" maxlength="300"></textarea><label for="bannedText">使ってはいけない言葉 <small>任意</small></label><textarea id="bannedText" rows="2" maxlength="200" placeholder="例：「激安」は使わない"></textarea></fieldset>
 
-<fieldset class="step"><legend><b>10</b>受け取り希望日</legend><p class="step-help">仕上がった案を受け取りたい日です。</p><p class="example">案A・案Bは、受付から2〜3営業日を目安にお送りします。</p><label for="wantedDate">いつまでに欲しいですか</label><input id="wantedDate" type="date"><p class="hint" id="whenHelp"></p></fieldset>
+<fieldset class="step"><legend><b>10</b>受け取り希望日</legend><p class="step-help">仕上がった案を受け取りたい日です。</p><p class="example">案A・案Bは、受付から2〜3営業日を目安にお送りします。仕上がったデータの受け取りは、案を選んで仕上げるまでを含めて、受付から5営業日あと以降の日を選べます。</p><label for="wantedDate">いつまでに欲しいですか</label><input id="wantedDate" type="date"><p class="hint" id="whenHelp"></p></fieldset>
 
 <div class="agreements"><label class="agree"><input id="consentShop" type="checkbox"><span>お店（催事の時は主催の方）から、この内容をチラシ・ポスターに載せる了承を取りました。</span></label><label class="agree"><input id="consentPeople" type="checkbox"><span>写真に人が写っていないこと、または写っている方の了承を取ったことを確認しました。</span></label><label class="agree"><input id="consentDetails" type="checkbox"><span>値段・日にちなど、書いた内容に間違いがないことを確認しました。</span></label></div><p class="err" id="formErr" role="alert" hidden></p><p class="hint center" id="after"></p><button class="btn wide big" id="send">この材料で制作を頼む</button>
 </form><div class="done" id="done" role="status" hidden></div></section>

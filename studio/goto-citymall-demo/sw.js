@@ -1,7 +1,7 @@
 /* このファイルは _offline/make_sw.mjs から生成されます。直接編集しないでください。 */
 "use strict";
 
-const CACHE_NAME = "gcm-goto-citymall-demo-63716b5e13bc";
+const CACHE_NAME = "gcm-goto-citymall-demo-ba4f698fea8b";
 const CACHE_PREFIX = "gcm-goto-citymall-demo-";
 const FONT_CACHE = "gcm-fonts-v1";
 const PRE = [
@@ -13,7 +13,9 @@ const PRE = [
   "en/",
   "en/index.html",
   "en/shops.html",
+  "favicon.ico",
   "favicon.png",
+  "flyer_demo.js",
   "flyer_view.js",
   "fmap.js",
   "img/access/bus1_s.webp",
@@ -49,6 +51,8 @@ const PRE = [
   "img/flyer/bonpati_xmas_2.webp",
   "img/flyer/crusa_xmas_1_s.webp",
   "img/flyer/crusa_xmas_1.webp",
+  "img/flyer/crusa_xmas_2_s.webp",
+  "img/flyer/crusa_xmas_2.webp",
   "img/flyer/demo1.svg",
   "img/flyer/demo2.svg",
   "img/flyer/demo3.svg",
@@ -162,6 +166,13 @@ const PRE = [
   "img/qr-1f-info.png",
   "img/qr-2f-esc.png",
   "img/qr-3f-south.png",
+  "img/qr-q1.png",
+  "img/qr-q11.png",
+  "img/qr-q3.png",
+  "img/qr-q4.png",
+  "img/qr-q6.png",
+  "img/qr-q8.png",
+  "img/qr-q9.png",
   "img/service.jpg",
   "img/shii_front.webp",
   "img/shii_wink.webp",
@@ -678,6 +689,7 @@ const PRE = [
   "news.html",
   "opennow.js",
   "posts.js",
+  "privacy.html",
   "recruit.html",
   "search.js",
   "sheet.js",
