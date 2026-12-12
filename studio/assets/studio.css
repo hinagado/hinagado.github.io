@@ -523,3 +523,10 @@ strong{font-weight:700}
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   .rv-wait{opacity:1;transform:none}
 }
+
+/* 2026-12-12 制作の実績の欄・早見表 */
+.jisseki-dl{margin:10px 0 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;line-height:1.7}
+.jisseki-dl dt{font-weight:700;color:var(--sumi);white-space:nowrap}
+.jisseki-dl dd{margin:0}
+@media (max-width:480px){.jisseki-dl{grid-template-columns:1fr}.jisseki-dl dd{margin-bottom:6px}}
+.t-hayami td:first-child{font-weight:700;white-space:nowrap}
