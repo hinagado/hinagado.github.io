@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>お知らせをホームページに出す（御社用の入口）｜五島シティモール様</title>
+<style>
+:root{--c:#1b6b4a;--c2:#134d35;--soft:#f7f2eb;--ink:#292423;--muted:#5e5652;--line:#ded4ca;--ok:#276749;--warn:#fdf0d5}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"BIZ UDPGothic","Hiragino Sans","Meiryo",sans-serif;color:var(--ink);background:#fbf8f4;font-size:17px;line-height:1.8;overflow-wrap:anywhere}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+header{background:var(--c);color:#fff;padding:28px 16px 26px}
+header .in{max-width:760px;margin:0 auto}
+header small{display:block;font-size:15px;opacity:.9}
+header h1{font-size:27px;line-height:1.4;margin:4px 0 8px}
+header p{font-size:16px;opacity:.95}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:20px 0 8px}
+nav.toc b{font-size:15px;color:var(--muted)}
+nav.toc ol{margin:4px 0 0 1.4em;padding:0}
+nav.toc a{color:var(--c);font-weight:700}
+h2{font-size:23px;line-height:1.45;color:var(--c);margin:36px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--c)}
+h3{font-size:19px;margin:0 0 4px}
+p+p{margin-top:8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.keys div{background:#fff;border:2px solid var(--c);border-radius:14px;padding:12px 14px}
+.keys b{display:block;font-size:20px;color:var(--c)}
+.keys span{font-size:15px;color:var(--muted)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;display:grid;grid-template-columns:44px 1fr;gap:4px 12px}
+ol.steps>li::before{content:counter(s);grid-row:span 3;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+ol.steps>li .fig{grid-column:1/-1}
+.shot{display:block;width:100%;max-width:390px;height:auto;margin:10px auto 0;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.ba{display:grid;grid-template-columns:1fr auto 1fr 1fr;gap:10px;align-items:center;margin-top:10px}
+.ba figure{margin:0;text-align:center}
+.ba img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.ba figcaption{font-size:14px;color:var(--muted);line-height:1.5;margin-top:4px}
+.ba .arr{font-size:28px;color:var(--c);font-weight:700}
+@media (max-width:560px){.ba{grid-template-columns:1fr}.ba .arr{text-align:center;transform:rotate(90deg)}.ba figure:first-child{max-width:260px;margin:0 auto}}
+.chk{list-style:none;padding:0;margin:6px 0 0}
+.chk li{position:relative;padding-left:32px;margin:6px 0}
+.chk li::before{content:"✓";position:absolute;left:2px;top:0;color:var(--c);font-weight:700;font-size:19px}
+ul.dot{margin:6px 0 0 1.2em;padding:0}
+ul.dot li{margin:4px 0}
+.note{background:var(--warn);border-radius:14px;padding:14px 16px;margin:14px 0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 18px;border-radius:14px;background:var(--c);color:#fff;font-weight:700;text-decoration:none;margin:12px 0;text-align:center}
+.btn.line{background:#fff;color:var(--c);border:2px solid var(--c)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;margin-top:10px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+th.ed,td.ed{background:#e7f3ea}
+.tblw{overflow-x:auto}
+.who{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:2px 12px;margin-bottom:6px}
+.flow{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.flow li{background:#fff;border:2px solid var(--c);border-radius:16px;padding:14px 16px 14px 70px;position:relative;min-height:64px}
+.flow li b{display:block;font-size:20px;line-height:1.4;color:var(--c)}
+.flow li span{font-size:15px;color:var(--muted)}
+.flow li i{font-style:normal;position:absolute;left:14px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.flow li+li::before{content:"▼";position:absolute;top:-17px;left:27px;font-size:14px;color:var(--c)}
+.who2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.who2 a{display:flex;flex-direction:column;justify-content:center;min-height:88px;border-radius:16px;background:var(--c);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:12px 14px;line-height:1.4}
+.who2 a small{font-size:14px;font-weight:400;opacity:.92;margin-top:4px}
+.who2 a.alt{background:#fff;color:var(--c);border:2px solid var(--c)}
+.do{font-weight:700}
+.tip{font-size:15px;color:var(--muted);margin-top:6px}
+.tip::before{content:"ポイント　";color:var(--c);font-weight:700}
+.shot.wide{max-width:100%}
+.qa dt{font-weight:700;margin-top:12px}
+.qa dt::before{content:"Q　";color:var(--c)}
+.qa dd{margin:2px 0 0;padding-left:1.4em}
+.top{display:inline-block;margin-top:6px;font-size:15px}
+footer{max-width:760px;margin:0 auto;padding:16px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+a{color:var(--c)}
+:focus-visible{outline:3px solid #1769aa;outline-offset:2px;border-radius:4px}
+</style></head><body>
+<header><div class="in"><small>五島シティモール様　手引き（2026年12月12日）</small>
+<h1>お知らせをホームページに出す<br>（御社用の入口）</h1>
+<p>ホームページの「お知らせ」に、御社から直接お知らせを出す手順です。チラシと同じ入口から出せます。画面の写真は実際の入口で撮ったもので、入力の中身は見本です。</p></div></header>
+<div class="wrap">
+<nav class="toc"><b>もくじ</b><ol>
+<li><a href="#s1">どこに載るか</a></li>
+<li><a href="#s2">出し方（7つの手順）</a></li>
+<li><a href="#s3">こんな時は</a></li>
+</ol></nav>
+
+<h2 id="s1">1. どこに載るか</h2>
+<div class="keys">
+<div><b>トップページ</b><span>「お知らせ」の欄に、新しいものから3件まで出ます。いちばん上の帯の「お知らせ」も、新しいものに替わります。</span></div>
+<div><b>お知らせのページ</b><span>「お知らせ」の一覧に、日付の新しい順で出ます。</span></div>
+<div><b>載る日付</b><span>「載せ始め」の日が、お知らせの日付として出ます。</span></div>
+</div>
+<div class="note"><b>入口のアドレスは、御社の中だけでお使いください。</b><br>チラシと同じく、このアドレスを知っている人は誰でもお知らせを出せます。外へ出さないようお願いします。</div>
+
+<h2 id="s2">2. 出し方（7つの手順）</h2>
+<ol class="steps">
+<li><h3>入口を開き「お知らせを出す」を押す</h3><p>チラシと同じ入口のアドレスを開きます。いちばん上に「チラシを送る」「お知らせを出す」の2つのボタンがあるので、「お知らせを出す」を押します。</p><div class="fig"><a class="zoom" href="np_n1_open.webp" target="_blank" rel="noopener" aria-label="入口を開き「お知らせを出す」を押すを大きく見る"><img class="shot" src="np_n1_open.webp" alt="入口を開き「お知らせを出す」を押す" loading="lazy" width="390"></a></div></li>
+<li><h3>お知らせの画面に変わる</h3><p>「運営のお知らせを出す」の画面になります。チラシの画面に戻る時は「チラシを送る」を押します。</p><div class="fig"><a class="zoom" href="np_n2_news_top.webp" target="_blank" rel="noopener" aria-label="お知らせの画面に変わるを大きく見る"><img class="shot" src="np_n2_news_top.webp" alt="お知らせの画面に変わる" loading="lazy" width="390"></a></div></li>
+<li><h3>種類を選び、見出しと本文を入れる</h3><p>「種類」を、お知らせ・お店・営業時間・イベント・サービスから選びます。<br>「見出し」は40字まで、「本文」は400字・10行までです。本文は改行できます。写真は付けられません。</p><div class="fig"><a class="zoom" href="np_n3_fill.webp" target="_blank" rel="noopener" aria-label="種類を選び、見出しと本文を入れるを大きく見る"><img class="shot" src="np_n3_fill.webp" alt="種類を選び、見出しと本文を入れる" loading="lazy" width="390"></a></div></li>
+<li><h3>載せる期間を入れる</h3><p>「載せ始め」は、今日から60日以内で選べます。先の日にすると、その日から載ります。<br>「載せ終わり」は空のままでかまいません。空の時は、取り下げるまで載り続けます。日を入れると、その日を過ぎて自動で外れます。</p><div class="fig"><a class="zoom" href="np_n4_period.webp" target="_blank" rel="noopener" aria-label="載せる期間を入れるを大きく見る"><img class="shot" src="np_n4_period.webp" alt="載せる期間を入れる" loading="lazy" width="390"></a></div></li>
+<li><h3>「こう載ります」を確かめて「載せる」</h3><p>下の「こう載ります」に、ホームページでの見え方が出ます。字の間違いがないか確かめてから、「内容を確かめました。」にチェックを入れ、「載せる」を押します。<br>「受け付けました」と出るまで、画面を閉じずにお待ちください（ふだんは数秒です）。</p><div class="fig"><a class="zoom" href="np_n5_preview_send.webp" target="_blank" rel="noopener" aria-label="「こう載ります」を確かめて「載せる」を大きく見る"><img class="shot" src="np_n5_preview_send.webp" alt="「こう載ります」を確かめて「載せる」" loading="lazy" width="390"></a></div></li>
+<li><h3>「受け付けました」と出たら完了</h3><p>この画面が出たら受付は終わりです。数分でホームページに載ります。載せ始めを先の日にした時は「○月○日からホームページに載ります」と出ます。<br>続けて出す時は「もう1件出す」を押します。</p><div class="fig"><a class="zoom" href="np_n6_done.webp" target="_blank" rel="noopener" aria-label="「受け付けました」と出たら完了を大きく見る"><img class="shot" src="np_n6_done.webp" alt="「受け付けました」と出たら完了" loading="lazy" width="390"></a></div></li>
+<li><h3>取り下げる時</h3><p>画面の下の「いま出している運営のお知らせ」に、出したお知らせが並びます。下ろしたいお知らせの「取り下げる」を押し、「本当に取り下げますか」で、もう一度「取り下げる」を押します。数分でホームページから外れます。</p><div class="fig"><a class="zoom" href="np_n7_list_hide.webp" target="_blank" rel="noopener" aria-label="取り下げる時を大きく見る"><img class="shot" src="np_n7_list_hide.webp" alt="取り下げる時" loading="lazy" width="390"></a></div></li>
+</ol>
+
+<h2 id="s3">3. こんな時は</h2>
+<div class="card"><h3>出したお知らせを直したい</h3><p>直す機能はありません。「取り下げる」で下ろしてから、正しい内容でもう一度出してください。</p></div>
+<div class="card"><h3>前からホームページに載っているお知らせを直したい・下ろしたい</h3><p>入口から出したもの以外（年末年始の営業時間など、前から載っているもの）は、入口の一覧に出ません。今までどおり、ひなが堂へご連絡ください。</p></div>
+<div class="card"><h3>「受け付けました」が出ない・もう一度押してしまった</h3><p>同じ画面で「載せる」を押し直しても、二重には載りません。画面を閉じてしまって載ったか分からない時は、入口を開き直して、下の一覧に出ているか確かめてください。</p></div>
+<div class="card"><h3>出せる数</h3><p>1日20件まで、10分の間に5件までです。超えた時は、少し待ってからお試しください。</p></div>
+<div class="card"><h3>アドレスが外へ出てしまったかもしれない</h3><p>すぐにひなが堂へご連絡ください。今のアドレスを使えなくして新しいアドレスを作り、お送りします。必要な時は、入口から出たお知らせをまとめて下ろすこともできます。</p></div>
+<div class="card"><h3>ご連絡先</h3><p>ひなが堂　大久保 嘉成<br>hinagado.official@gmail.com</p></div>
+</div></body></html>
