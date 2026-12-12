@@ -45,6 +45,8 @@ document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new 
       if (hit) { n++; c.classList.add('in'); }
     });
     secs.forEach((s) => { s.hidden = !s.querySelector('.item-card:not([hidden])'); });
+    // 2026-12-12 分類の中の「準備中の商品」の段も、出すカードが無ければ見出しごと隠す
+    document.querySelectorAll('.item-group').forEach((g) => { g.hidden = !g.querySelector('.item-card:not([hidden])'); });
     if (chips) chips.hidden = words.length > 0;
     count.textContent = !words.length ? '' : n ? n + ' 点あります' : '見つかりませんでした';  // 0件も読み上げる
     none.hidden = !(words.length && n === 0);

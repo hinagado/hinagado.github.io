@@ -395,3 +395,42 @@ h1,h2,h3,.sec-title,.card-title,.game-catch,.book-sub{text-wrap:balance}
 .kumi-name{display:block;font-weight:700;text-decoration:none;line-height:1.6}
 .kumi-name:hover{text-decoration:underline}
 .kumi-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:14.5px;font-weight:700}
+
+/* 2026-12-12 商品一覧: 用途（見出し）・版（有料／無料／無料お試し版）・状態（販売中／準備中）を別々の札で出す */
+.card-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px}
+.han{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 9px;line-height:1.7;white-space:nowrap;background:var(--ai-soft);color:var(--ai-deep)}
+.han-free{background:#e7f0e2;color:#2f5a2a}
+.han-lite{background:#fff1c9;color:#6b4e00}
+.item-count{margin:10px 0 0;font-weight:700;color:var(--ai-deep);font-size:15px}
+.item-group{margin-top:40px;padding-top:22px;border-top:1px dashed #b9ae99}
+.item-group[hidden]{display:none}
+.item-sub{margin:0;font-size:19px;color:var(--muted)}
+.item-sub-note{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
+.is-pending .card-foot .badge,.badge-soon{color:#6e675c;border-color:#b9ae99;border-style:dashed}
+.is-pending{background:#f1ebde}
+.item-legend{list-style:none;margin:16px 0 0;padding:14px 18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;max-width:760px;font-size:14.5px;line-height:2;color:var(--muted)}
+.item-legend b{display:inline-block;min-width:3em;color:var(--ai-deep);font-family:var(--round)}
+.item-legend .han,.item-legend .badge{margin-right:6px}
+/* 商品ページ: 無料お試し版と全部入り版のちがい・ページの中の近道 */
+.item-versions{background:var(--paper);border:2px solid var(--ai);border-radius:var(--radius);padding:26px 28px;margin:0 0 40px;max-width:860px}
+.item-versions h2{font-size:21px;margin:0 0 6px}
+.item-versions>p{margin:0 0 10px}
+.ver-table tbody th{background:var(--kinari);font-weight:700;color:var(--ai-deep);width:30%}
+.table-wrap .ver-table{min-width:0;overflow-wrap:anywhere}
+@media (max-width:600px){.ver-table{font-size:13.5px}.ver-table th,.ver-table td{padding:6px 7px}.ver-table tbody th{width:26%}}
+.item-toc{margin:0 0 32px}
+.tokushu-yomi{font-weight:700}
+.item-toc a{font-size:14px;padding:4px 14px}
+.item-facts{grid-template-columns:repeat(4,auto)}
+.item-contact{margin-top:28px}
+#who,#can,#inside,#env,#note,#mihon,#versions,#start,#tsumazuki{scroll-margin-top:90px}
+@media (max-width:600px){.item-versions{padding:20px 16px}.item-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 2026-12-12 「動きを減らす」設定: それまでの .reveal だけの指定は、.js .reveal（詳しさが上）に負けて効いていなかった。
+   ふわっと出す動き・浮き上がり・なめらかなスクロールを、設定している人には全部止める */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .js .reveal,.js .reveal.in{opacity:1!important;transform:none!important;transition:none!important}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+  .btn:hover,.card:hover,.game-card:hover,.vcard:hover .vthumb,.btn:hover .arrow{transform:none!important}
+}
