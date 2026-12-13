@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word の縦書きで、ルビを振った行だけ行間が広がるときの直し方：小説本の本文づくり｜ひなが堂</title>
+<meta name="description" content="Word で小説の本文を縦書きにすると、ルビを振った行だけ行と行の間が広がることがあります。起きる理由と、行間を「固定値」にする直し方、値の決め方、貼り付けで書式がくずれないようにするコツ、入稿の前の点検をまとめました。">
+<meta property="og:title" content="Word の縦書きで、ルビを振った行だけ行間が広がるときの直し方：小説本の本文づくり｜ひなが堂">
+<meta property="og:description" content="Word で小説の本文を縦書きにすると、ルビを振った行だけ行と行の間が広がることがあります。起きる理由と、行間を「固定値」にする直し方、値の決め方、貼り付けで書式がくずれないようにするコツ、入稿の前の点検をまとめました。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hinagado.github.io/assets/img/yomimono.webp">
+<meta property="og:site_name" content="ひなが堂">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://hinagado.github.io/articles/word-tategaki-ruby-gyokan.html">
+<meta property="og:url" content="https://hinagado.github.io/articles/word-tategaki-ruby-gyokan.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Word の縦書きで、ルビを振った行だけ行間が広がるときの直し方：小説本の本文づくり", "description": "Word で小説の本文を縦書きにすると、ルビを振った行だけ行と行の間が広がることがあります。起きる理由と、行間を「固定値」にする直し方、値の決め方、貼り付けで書式がくずれないようにするコツ、入稿の前の点検をまとめました。", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "ja", "author": {"@type": "Organization", "name": "ひなが堂", "url": "https://hinagado.github.io/about.html"}, "publisher": {"@type": "Organization", "@id": "https://hinagado.github.io/#org", "name": "ひなが堂", "alternateName": "HINAGADO", "url": "https://hinagado.github.io/", "logo": "https://hinagado.github.io/assets/img/logo_512.png"}, "image": "https://hinagado.github.io/assets/img/yomimono.webp", "mainEntityOfPage": "https://hinagado.github.io/articles/word-tategaki-ruby-gyokan.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://hinagado.github.io/"}, {"@type": "ListItem", "position": 2, "name": "読みもの", "item": "https://hinagado.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "本づくり"}]}</script>
+<meta name="theme-color" content="#24466b">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../assets/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="ひなが堂">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,500;1,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt=""><span><b>ひなが堂</b><small>HINAGADO — くらしと仕事のひな形屋</small></span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="gnav">メニュー</button>
+    <nav class="gnav" id="gnav">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../books/index.html">本</a>
+      <a href="../goods/index.html">グッズ</a>
+      <a href="../articles/index.html" aria-current="page">読みもの</a>
+      <a href="../about.html">このお店</a>
+      <a href="../contact.html">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="grid-bg">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../index.html">ホーム</a><span>›</span><a href="index.html">読みもの</a><span>›</span><b>本づくり</b></nav>
+    <div class="page-head art-head"><p class="eyebrow">本づくり</p><h1>Word の縦書きで、ルビを振った行だけ行間が広がるときの直し方：小説本の本文づくり</h1><p class="art-meta">公開 2026-12-13　・　約5分で読めます</p></div>
+    <article class="prose article">
+      <img class="art-hero" src="../assets/img/yomimono.webp" alt="" width="1536" height="1024">
+      <p class="art-lead">Word で小説の本文を縦書きにして、名前にルビを振ったら、その行だけ隣の行との間が広がってしまった。ページによって行の数が変わり、見開きで行の位置がそろわない。小説本を Word で作るときに、起こりやすい困りごとです。この記事では、どうしてそうなるのかと、行間を「固定値」にして直す手順を、順番にまとめます。</p>
+      <aside class="art-quick" aria-label="この記事に関係する商品">
+        <p class="quick-head">この記事の内容を、そのまま使える表があります</p>
+        <div class="quick-row"><p><a href="../items/shosetsu-honbun.html">小説同人誌 本文テンプレート</a></p><div class="quick-btns"><a class="btn btn-sub" href="https://hinagado.booth.pm/items/9170381" rel="noopener" target="_blank">無料のお試し版を受け取る <span class="arrow">→</span></a><a class="btn btn-main" href="https://hinagado.booth.pm/items/9170383" rel="noopener" target="_blank">BOOTHで見る（300円） <span class="arrow">→</span></a></div></div>
+      </aside>
+<h2>どうして、ルビの行だけ広がるのか</h2>
+<p>Word の行間が「1行」「倍数」などの設定のときは、行の中身に合わせて、行の幅が自動で決まります。ルビを振ると、ルビを収めるための場所が行に足されるので、その行だけ幅が大きいと見なされて、隣の行との間が広がることがあります。</p>
+<p>ページ設定で行数を決めていて、「行グリッド線に合わせる」設定が入っているときは、行の位置や行送りが思ったのと変わり、1ページの行数がずれることもあります。</p>
+
+<h2>直し方：行間を「固定値」にする</h2>
+<p>行の幅を、中身に関係なく決まった値にしてしまうのが、代表的な直し方です。</p>
+<ol>
+  <li>本文の段落をすべて選びます（本文だけの文書なら Ctrl＋A）</li>
+  <li>ホーム タブの「段落」の右下の小さな矢印を押して、段落の設定を開きます</li>
+  <li>「インデントと行間隔」タブの「行間」を<b>「固定値」</b>にして、「間隔」に値を入れます</li>
+  <li>OK を押して、ルビのある行とない行で、行の間が同じになったかを見ます</li>
+</ol>
+<p>行グリッドのずれが残るときは、同じ画面の「1 ページの行数を指定時に文字を行グリッド線に合わせる」のチェックを外すと、そろうことがあります。</p>
+
+<h2>「固定値」の値の決め方</h2>
+<ul>
+  <li><b>小さすぎると、ルビや字が欠ける</b>…固定値は、決めた幅に収まらない分が切れて見える設定です。値が小さいと、ルビの上側や、大きめの記号が途中で切れて見えます</li>
+  <li><b>試して決める</b>…ルビの大きさや位置は設定によってちがうので、決まった計算はありません。本文の字の大きさより余裕のある値から試し、ルビや記号の多いページを PDF にして、欠けていないか拡大して見ながら決めます</li>
+  <li><b>1ページの行数との関係</b>…行送りを広げると、1ページに入る行数は減ります。縦書きなら、おおよそ「版面（字の入る範囲）の左右の幅 ÷ 行送り」が1ページの行数になるので、何行にしたいかから逆に決めることもできます</li>
+</ul>
+<p>見出しや扉など、字の大きさがちがう段落は、本文と同じ固定値だと字が切れることがあります。スタイルを本文と分けて、それぞれに値を決めておくと安心です。</p>
+
+<h2>直したのに、また広がるとき</h2>
+<p>よくあるのが、ほかのソフトや投稿サイトから原稿を貼り付けたときに、元の書式（字の大きさや行間）がいっしょに持ちこまれる場合です。</p>
+<ul>
+  <li><b>貼るときは「テキストのみ保持」</b>…右クリック →「貼り付けのオプション」→「テキストのみ保持」で貼ると、元の書式や画像は落とされ、貼った先の段落のスタイルや書式が使われます</li>
+  <li><b>スタイルで管理する</b>…本文の段落を「標準」や本文用のスタイルにまとめておけば、行間を直すときもスタイルを1か所直すだけで済みます</li>
+  <li><b>ルビは貼ったあとに振る</b>…投稿サイトのルビの記号（「|漢字《かんじ》」など）は、Word ではそのまま字として入ります。Word の「ルビ」の機能で振り直します</li>
+</ul>
+
+<h2>入稿の前の点検</h2>
+<ul>
+  <li>PDF に書き出して、ルビの多いページと少ないページで、行の位置が同じか（見開きで並べると分かりやすい）</li>
+  <li>ルビや記号が欠けていないか（拡大して見る）</li>
+  <li>章の始まりや、場面の区切りのあとで、行の数がずれていないか</li>
+  <li>ページの大きさ・余白・ノンブルが、印刷所の原稿の決まりと合っているか</li>
+</ul>
+
+<h2>ひなが堂の「小説同人誌 本文テンプレート」：まずは無料のお試し版で</h2>
+<p>ここまでの設定を、はじめから入れてある Word のテンプレートを、BOOTH でお分けしています。行送りは固定値で、入っている書式のままなら、ルビを振った行も行送りは変わりません。縦書き・右とじで、ノンブル・柱・扉・目次・奥付の見本ページもついています。</p>
+<ul>
+  <li><b>無料のお試し版</b>…文庫（A6）1段のファイルが1つ（9pt・38字×16行）。全部入り版の文庫1段の「見本入り」と中身は同じで、機能の制限やすかしの字はありません（<a href="https://hinagado.booth.pm/items/9170381" rel="noopener" target="_blank">BOOTH のお試し版のページ</a>）</li>
+  <li><b>全部入り版（300円）</b>…文庫・新書・B6・A5 の4判型、2段組みやノド広めをふくむ8レイアウト。どのレイアウトにも、見本の話が入っていない「書き出し用」のファイルがつきます（<a href="https://hinagado.booth.pm/items/9170383" rel="noopener" target="_blank">BOOTH の全部入り版のページ</a>）</li>
+</ul>
+<p>確かめた環境は、Windows 11 のパソコンの Word（バージョン 16.0）です。Mac の Word、Word のウェブ版・スマホ版、Google ドキュメントなどでは確かめていません。余白・字数・行数は一般的な目安としてひなが堂が決めた値で、特定の印刷所の決まりに合わせたものではありません。入稿の前に、印刷所の原稿の決まりを確かめてください。</p>
+
+<h2>よくある質問</h2>
+<h3 class="faq-q">固定値にすると、何か困ることはありますか？</h3>
+<p>値が小さいと、ルビや大きめの字が切れることがあります。また、字の大きさを途中で変えても行の幅は変わらないので、見出しなど字の大きい段落は、別のスタイルで値を決めておきます。</p>
+<h3 class="faq-q">Mac の Word でも同じ直し方でできますか？</h3>
+<p>Mac の Word にも段落の行間の設定はありますが、画面の名前や場所がちがうことがあります。ひなが堂では Mac の Word を確かめていないため、ここでは Windows の画面の名前で書いています。</p>
+<h3 class="faq-q">テンプレートで作った本を、売ってもいいですか？</h3>
+<p>はい。ひなが堂の本文テンプレートで作った本は、自由に頒布・販売できます（クレジットの表記はいりません）。テンプレートのファイルそのものの再配布・転売はご遠慮ください。</p>
+
+<h2>まとめ</h2>
+<p>ルビの行だけ行間が広がるのは、行の幅が中身に合わせて自動で決まるためです。本文の段落の行間を「固定値」にし、ルビが欠けない値を選び、原稿は「テキストのみ保持」で貼る。最後に PDF で行の位置と欠けを確かめると、見開きで行の位置がそろった本文に近づけます。</p>
+      <section class="art-related">
+        <h2>この記事に関係する ひなが堂の商品</h2>
+        <p>この記事の考え方をそのまま使える、ひなが堂の表やツールです。</p>
+        <div class="rel-cards">
+        <div class="rel-card">
+          <span class="card-en">Word</span>
+          <h3><a class="card-title" href="../items/shosetsu-honbun.html">小説同人誌 本文テンプレート</a></h3>
+          <p>縦書き・右とじの本文テンプレート。文庫・新書・B6・A5 の4判型・8レイアウト。行送りは固定値で、入っている書式のままならルビを振った行も行送りは変わりません。</p>
+          <div class="card-foot"><span><a href="https://hinagado.booth.pm/items/9170383" rel="noopener" target="_blank">売り場：BOOTH</a></span><span class="badge">販売中</span></div>
+        </div>
+        </div>
+      </section>
+      <section class="art-sources">
+        <h2>出典・確認日</h2>
+        <p>この記事は、一般的な考え方や手順をまとめたものです。法律・制度や公的機関の数字は使っていません（確認日：2026-12-13）。今後の制度変更などで目安が変わることがあります。最新の情報は、お住まいの市区町村や各機関のホームページでご確認ください。</p>
+      </section>
+      <section class="art-more">
+        <h2>ほかの読みもの</h2>
+        <ul>
+          <li><a href="goshugi-okaeshi.html">ご祝儀・香典のお返し、だれにいくら返したか忘れないための記録のつけ方</a></li>
+          <li><a href="subsc-minaoshi.html">サブスクの見直し方：毎月いくら払っているかを1枚にまとめる手順</a></li>
+          <li><a href="hikkoshi-tetsuzuki.html">引っ越しの手続き、いつまでに何をする？期限の目安を時期ごとに</a></li>
+        </ul>
+        <p><a class="btn btn-sub" href="index.html">読みものの一覧へ <span class="arrow">→</span></a></p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt=""><span><b>ひなが堂</b><small>HINAGADO</small></span></a>
+      <p>くらしと仕事を少しラクにする「ひな形」と、<br>ちょっと楽しいデジタルの小物をつくる小さなお店です。</p>
+    </div>
+    <nav class="fnav">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../books/index.html">本</a>
+      <a href="../goods/index.html">グッズ・LINE スタンプ</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../keisan/index.html">計算の道具</a>
+      <a href="../kurashi/index.html">くらしのアプリ</a>
+      <a href="../play/index.html">無料ゲーム</a>
+      <a href="../about.html">このお店について</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../studio/index.html">ホームページ制作（制作室）</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+    <div class="copy">© <span data-year>2026</span> HINAGADO</div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+<!-- hinagado-count --><script>(function(){try{var n=navigator;if(location.hostname!=='hinagado.github.io'||n.webdriver||n.doNotTrack==='1'||n.globalPrivacyControl)return;var r='';try{if(document.referrer){var h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h;}}catch(e){}fetch('https://script.google.com/macros/s/AKfycbwpjqQ1_9-8B6BsPATjMock46vFV-kEBeAFLwIxgC08nu0j3bL2VAwZVcjbeewVziDgoA/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:"/articles/word-tategaki-ruby-gyokan.html",r:r})}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>
