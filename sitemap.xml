@@ -186,6 +186,7 @@
   <url><loc>https://hinagado.github.io/items/haishin-odai.html</loc></url>
   <url><loc>https://hinagado.github.io/items/set-event-table.html</loc></url>
   <url><loc>https://hinagado.github.io/items/set-tsukurite.html</loc></url>
+  <url><loc>https://hinagado.github.io/items/kensetsu-chobo.html</loc></url>
   <url><loc>https://hinagado.github.io/items/kuichigai-map.html</loc></url>
   <url><loc>https://hinagado.github.io/items/shosetsu-kazari.html</loc></url>
   <url><loc>https://hinagado.github.io/items/shosetsu-hoshizora.html</loc></url>
@@ -202,6 +203,8 @@
   <url><loc>https://hinagado.github.io/items/set-nenmatsu.html</loc></url>
   <url><loc>https://hinagado.github.io/items/set-hitori-shigoto.html</loc></url>
   <url><loc>https://hinagado.github.io/items/set-kurashi-kiroku.html</loc></url>
+  <url><loc>https://hinagado.github.io/items/set-kodomo-nenchou.html</loc></url>
+  <url><loc>https://hinagado.github.io/items/set-shinseikatsu.html</loc></url>
   <url><loc>https://hinagado.github.io/items/set-kazoku-sonae.html</loc></url>
   <url><loc>https://hinagado.github.io/items/nengajo-2027.html</loc></url>
   <url><loc>https://hinagado.github.io/items/kodomo-fuyuyasumi.html</loc></url>
@@ -215,6 +218,9 @@
   <url><loc>https://hinagado.github.io/items/kodomo-tokei.html</loc></url>
   <url><loc>https://hinagado.github.io/items/kodomo-katakana.html</loc></url>
   <url><loc>https://hinagado.github.io/items/kodomo-tashizan.html</loc></url>
+  <url><loc>https://hinagado.github.io/items/kodomo-kotoba.html</loc></url>
+  <url><loc>https://hinagado.github.io/items/kodomo-kazu100.html</loc></url>
+  <url><loc>https://hinagado.github.io/items/kodomo-okane.html</loc></url>
   <url><loc>https://hinagado.github.io/items/subsc-lite.html</loc></url>
   <url><loc>https://hinagado.github.io/items/goshugi-lite.html</loc></url>
   <url><loc>https://hinagado.github.io/items/kigen-lite.html</loc></url>
@@ -264,6 +270,10 @@
   <url><loc>https://hinagado.github.io/items/kodomo-tokei-lite.html</loc></url>
   <url><loc>https://hinagado.github.io/items/kodomo-katakana-lite.html</loc></url>
   <url><loc>https://hinagado.github.io/items/kodomo-tashizan-lite.html</loc></url>
+  <url><loc>https://hinagado.github.io/items/kodomo-kotoba-lite.html</loc></url>
+  <url><loc>https://hinagado.github.io/items/kodomo-kazu100-lite.html</loc></url>
+  <url><loc>https://hinagado.github.io/items/kodomo-okane-lite.html</loc></url>
+  <url><loc>https://hinagado.github.io/items/kensetsu-chobo-lite.html</loc></url>
   <url><loc>https://hinagado.github.io/items/calendar-2027-lite.html</loc></url>
   <url><loc>https://hinagado.github.io/items/digital-techo-2027-lite.html</loc></url>
   <url><loc>https://hinagado.github.io/items/digital-gakushu-2027-lite.html</loc></url>
