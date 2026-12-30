@@ -147,9 +147,19 @@ main{padding-bottom:80px}
 .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px;color:#9fb0c2;font-family:var(--en)}
 @media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
 @media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
-textarea.t{width:100%;font:inherit;font-size:17px;line-height:1.8;padding:12px 14px;border:2px solid #c9bda6;border-radius:12px;background:#fff;color:var(--ink);min-height:180px;resize:vertical}textarea.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}#rb-o{background:#f7f4ec}
+textarea.t{min-height:180px}#rb-o{background:#f7f4ec}
 .ck{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:16.5px}.ck input{width:22px;height:22px;margin:3px 0 0;flex:none}.warn{margin:12px 0 0;padding:10px 12px;background:#fff6dc;border-radius:10px;font-size:15.5px;overflow-wrap:anywhere}
 .prose .table-wrap table{width:100%;border-collapse:collapse;min-width:560px}.prose .table-wrap th,.prose .table-wrap td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:15.5px;vertical-align:top}.prose code{font-family:inherit;background:#f4eee0;padding:1px 5px;border-radius:5px}
+.prose .jb{margin-top:30px}.jb ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}.jb li{display:flex;min-width:0}
+.jb li>*{flex:1;min-width:0;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;min-height:56px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;line-height:1.45}
+.jb i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ai-soft);color:var(--ai-deep);font-weight:700;font-size:16px}.jb li b{color:var(--ai-deep);font-size:17px;margin-right:8px}.jb small{display:block;font-size:14px;color:var(--muted)}.jb em{font-style:normal;font-size:14px;font-weight:700;display:inline-block;white-space:nowrap}
+.jb a:hover{border-color:var(--ai)}.jb a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}.jb .now>*{border-style:dashed;border-color:var(--ai);background:var(--ai-soft)}.jb .now i{background:#fff}
+.jb .next>*{background:var(--ai);border-color:var(--ai)}.jb .next b,.jb .next small,.jb .next em{color:#fff}.jb .next a:hover{background:var(--ai-deep)}.jb-n{margin:12px 0 0}
+html{scroll-padding-top:100px}.t[aria-invalid]{border-color:var(--warn)}.eyebrow{color:#ac3f25}
+textarea.t{display:block;width:100%;font:inherit;font-size:18px;line-height:1.8;padding:12px 14px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);resize:vertical}textarea.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.more{gap:2px}.more a{display:flex;align-items:center;min-height:44px}.ck{padding:7px 0;margin:6px 0 0}.lk{min-height:44px}.how.t2{margin:8px 0 0}
+.tsugi{margin:18px 0 0;max-width:860px}.tsugi a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 18px;border-radius:999px;background:var(--ai);color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.5}.tsugi a:hover{background:var(--ai-deep)}.tsugi a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}
+@media print{.jb,.tsugi{display:none}}
 </style>
 </head>
 <body>
@@ -188,6 +198,7 @@ textarea.t{width:100%;font:inherit;font-size:17px;line-height:1.8;padding:12px 1
         <div class="btns"><button class="btn" type="button" id="rb-cp">変換した文をコピー</button></div>
       </section>
     </div>
+    <p class="tsugi"><a href="page-su.html">次は ④ ページ数 →</a></p>
     <div class="prose">
       <h2>サイトごとの書き方</h2>
       <div class="table-wrap" tabindex="0" role="region" aria-label="ルビと傍点の書き方の表"><table><thead><tr><th>変える先</th><th>ルビ</th><th>傍点</th></tr></thead><tbody>
@@ -207,6 +218,7 @@ textarea.t{width:100%;font:inherit;font-size:17px;line-height:1.8;padding:12px 1
         <li><b>投稿する前に、必ずプレビューで見る</b>：書き方は、サイトの変更で変わることがあります。</li>
       </ul>
       <p class="note">小説家になろう（<a href="https://syosetu.com/helpcenter/helppage/helppageid/42" rel="noopener">ルビの挿入</a>）、カクヨム（<a href="https://kakuyomu.jp/help/entry/notation" rel="noopener">記法の案内</a>）、青空文庫（<a href="https://www.aozora.gr.jp/annotation/etc.html" rel="noopener">注記一覧</a>）、でんでんマークダウン（<a href="https://conv.denshochan.com/markdown" rel="noopener">書き方</a>）は、2026年12月30日に公式の案内を読んで確かめました。pixiv の案内は開けず、公式の文では確かめられていません。このページは、どのサイトの運営とも関係ありません。</p>
+      <nav class="jb" aria-labelledby="h-jb"><h2 id="h-jb">本づくりの順番</h2><p>小説を1冊の本にする時に、道具を使う順番です。要る所だけ使ってもかまいません。</p><ol><li><a href="shimekiri.html"><i>1</i><span><b>執筆ペース</b><small>締切から、1日に書く字数</small></span></a></li><li><a href="suikou-check.html"><i>2</i><span><b>推敲</b><small>表記ゆれや、長い文</small></span></a></li><li class="now"><span aria-current="page"><i>3</i><span><b>ルビ</b><em>いまここ</em><small>ルビの印を外す・変える</small></span></span></li><li class="next"><a href="page-su.html"><i>4</i><span><b>ページ数</b><em>次はこれ →</em><small>本にすると何ページか</small></span></a></li><li><a href="page-wari.html"><i>5</i><span><b>ページ割り（台割）</b><small>章の始まりと、白ページ</small></span></a></li><li><a href="hyoshi-size.html"><i>6</i><span><b>表紙</b><small>背幅から、原稿の大きさ</small></span></a></li><li><a href="hanpu-kakaku.html"><i>7</i><span><b>値段</b><small>値段と部数の決め方</small></span></a></li></ol><p class="jb-n">表紙の前に、印刷所の計算ページや表で「背幅」を調べます。<b>本文の紙・ページ数・判型・表紙の紙</b>をメモして持って行くと、迷わず入れられます。</p></nav>
       <h2>Word で本にする時は</h2>
       <p>Word に《》の印を貼っても、ルビにはなりません。「かっこ書き」か「ルビと傍点を外す」に変えてから流し、付けたい所だけ Word の「ルビ」で付けると、印の消し忘れを防げます。</p>
       <div class="rel-cards">
@@ -296,7 +308,7 @@ return{text:x,ruby:c.r,bou:c.b,long:long,left:(P.filter(function(p){return p[0]=
 var $=function(i){return document.getElementById(i)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function go(){var b=$('rb-r'),s=$('rb-i').value,k=$('rb-k').value;b.textContent='';if(!s){$('rb-o').value='';b.appendChild(el('p','sub','ここに、見つけたルビと傍点の数が出ます。'));return}
-var o=conv(s,k,$('rb-p').checked,$('rb-d').checked);$('rb-o').value=o.text;b.appendChild(el('p','big','ルビ '+o.ruby.toLocaleString('ja-JP')+'か所・傍点 '+o.bou.toLocaleString('ja-JP')+'か所'));b.appendChild(el('p','sub',OUT[k].n+'の書き方にしました。'));
+var o=conv(s,k,$('rb-p').checked,$('rb-d').checked);$('rb-o').value=o.text;b.appendChild(el('p','big','ルビ '+o.ruby.toLocaleString('ja-JP')+'か所・傍点 '+o.bou.toLocaleString('ja-JP')+'か所'));b.appendChild(el('p','sub',k==='none'?'ルビと傍点を外しました。':OUT[k].n+'の書き方にしました。'));
 if(o.long.length)b.appendChild(el('p','warn',OUT[k].n+'の字数の上限（もとの字 '+OUT[k].max[0]+'字・よみ '+OUT[k].max[1]+'字）をこえた所が '+o.long.length+'か所あります：'+o.long.slice(0,5).join('、')+(o.long.length>5?' ほか':'')));
 if(o.left)b.appendChild(el('p','warn','読み取れずに残した印が '+o.left+'か所あります。ひらがなやカタカナのルビは、もとの字の前に ｜ を足してください。'))}
 var tm;$('rb-i').addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(go,200)});$('rb-k').addEventListener('input',go);$('rb-p').addEventListener('change',go);$('rb-d').addEventListener('change',go);

@@ -148,10 +148,20 @@ main{padding-bottom:80px}
 @media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
 @media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
 .warn{margin:12px 0 0;padding:10px 12px;background:#fff6dc;border-radius:10px;font-size:15.5px}
-textarea.t{width:100%;font:inherit;font-size:17px;line-height:1.8;padding:12px 14px;border:2px solid #c9bda6;border-radius:12px;background:#fff;color:var(--ink);min-height:200px;resize:vertical}textarea.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+#ps-tx{min-height:200px}.pt tr.on th,.pt tr.on td{background:#fff6dc}@media(max-width:480px){.result .pt{font-size:15.5px}.result .pt th,.result .pt td{padding:9px 2px}.result .pt td b{font-size:19px}}.nx{margin:12px 0 0;padding:10px 12px;background:var(--ai-soft);border-radius:10px;font-weight:700;font-size:16.5px}.src{margin:8px 0 0;font-size:15.5px;color:var(--muted)}.src .btn{margin:6px 0 0;display:block}[hidden]{display:none!important}
 .ck{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:16.5px}.ck input{width:22px;height:22px;margin:3px 0 0;flex:none}
 .pt{width:100%;border-collapse:collapse;margin:10px 0 0}.pt th,.pt td{white-space:nowrap;padding:9px 6px;border-bottom:1px dashed var(--line);text-align:right;font-weight:400}.pt th:first-child{text-align:left;font-weight:700}.pt thead th{color:var(--muted);font-size:14px}.pt td b{font-size:21px;color:var(--ai-deep)}
 .prose table{width:100%;border-collapse:collapse;min-width:520px}.prose .table-wrap th,.prose .table-wrap td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:15.5px;white-space:nowrap}.prose .table-wrap th:first-child,.prose .table-wrap td:first-child{text-align:left}
+.prose .jb{margin-top:30px}.jb ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}.jb li{display:flex;min-width:0}
+.jb li>*{flex:1;min-width:0;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;min-height:56px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;line-height:1.45}
+.jb i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ai-soft);color:var(--ai-deep);font-weight:700;font-size:16px}.jb li b{color:var(--ai-deep);font-size:17px;margin-right:8px}.jb small{display:block;font-size:14px;color:var(--muted)}.jb em{font-style:normal;font-size:14px;font-weight:700;display:inline-block;white-space:nowrap}
+.jb a:hover{border-color:var(--ai)}.jb a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}.jb .now>*{border-style:dashed;border-color:var(--ai);background:var(--ai-soft)}.jb .now i{background:#fff}
+.jb .next>*{background:var(--ai);border-color:var(--ai)}.jb .next b,.jb .next small,.jb .next em{color:#fff}.jb .next a:hover{background:var(--ai-deep)}.jb-n{margin:12px 0 0}
+html{scroll-padding-top:100px}.t[aria-invalid]{border-color:var(--warn)}.eyebrow{color:#ac3f25}
+textarea.t{display:block;width:100%;font:inherit;font-size:18px;line-height:1.8;padding:12px 14px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);resize:vertical}textarea.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.more{gap:2px}.more a{display:flex;align-items:center;min-height:44px}.ck{padding:7px 0;margin:6px 0 0}.lk{min-height:44px}.how.t2{margin:8px 0 0}
+.tsugi{margin:18px 0 0;max-width:860px}.tsugi a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 18px;border-radius:999px;background:var(--ai);color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.5}.tsugi a:hover{background:var(--ai-deep)}.tsugi a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}
+@media print{.jb,.tsugi{display:none}}
 </style>
 </head>
 <body>
@@ -176,6 +186,11 @@ textarea.t{width:100%;font:inherit;font-size:17px;line-height:1.8;padding:12px 1
     <div class="page-head"><p class="eyebrow">Pages</p><h1>小説の文字数・ページ数の計算（文庫・新書・B6・A5）</h1>
       <p class="lead">書いた小説は、本にすると何ページ？ 本文を貼ると、段落や会話でできるすきまも入れて数えます。貼った文は、保存も送信もしません。</p></div>
     <div class="tools">
+      <section class="tool" aria-labelledby="h-ps0">
+        <h2 id="h-ps0">作る判型を選ぶ</h2>
+        <p class="how">判型（はんけい）は、本の大きさのことです。ここで選ぶと、下の4つの答えが、その判型の数になります。</p>
+        <label class="f" for="ps-fm">作る判型</label><select class="t" id="ps-fm"><option value="bunko" selected>文庫（A6）</option><option value="shinsho">新書</option><option value="b6">B6</option><option value="a5">A5 1段</option><option value="a52">A5 2段</option></select>
+      </section>
       <section class="tool" aria-labelledby="h-ps1">
         <h2 id="h-ps1">本文を貼って数える</h2>
         <p class="how">1話分でも、1冊分でもかまいません。ルビ（｜漢字《かんじ》・漢字《かんじ》など）と、《《傍点》》の印は、外して数えます。</p>
@@ -189,48 +204,51 @@ textarea.t{width:100%;font:inherit;font-size:17px;line-height:1.8;padding:12px 1
         <p class="how">まだ書いている途中の時に。1段落の平均の長さで、すきまの量が変わります。</p>
         <div class="row">
           <div class="cell"><label class="f" for="ps-ch">字数（空白を入れない）</label><input class="t" type="text" id="ps-ch" inputmode="numeric" autocomplete="off" value="100000"></div>
-          <div class="cell"><label class="f" for="ps-av">1段落の平均</label><select class="t" id="ps-av"><option value="0">60字前後（会話や改行が多い）</option><option value="1" selected>80〜90字</option><option value="2">120字前後</option><option value="3">180字以上（段落が長い）</option></select></div>
+          <div class="cell"><label class="f" for="ps-av">1段落の平均</label><select class="t" id="ps-av"><option value="4">40字前後（会話がとても多い）</option><option value="0">60字前後（会話や改行が多い）</option><option value="1" selected>80〜90字</option><option value="2">120字前後</option><option value="3">180字以上（段落が長い）</option></select></div>
         </div>
         <div class="result" id="ps-out2" aria-live="polite"></div>
       </section>
       <section class="tool" aria-labelledby="h-ps3">
         <h2 id="h-ps3">本1冊のページ数にする</h2>
-        <p class="how">本文のページに、扉・目次・あとがき・奥付などを足して、きりのよい数にそろえます。</p>
+        <p class="how">小説の中身のページに、扉・目次・あとがき・奥付などを足して、きりのよい数にそろえます。「ほかのページ」のはじめの6は、扉1・目次2・あとがき2・奥付1の例です。</p>
         <div class="row">
-          <div class="cell"><label class="f" for="ps-p">本文のページ数</label><input class="t" type="text" id="ps-p" inputmode="numeric" autocomplete="off" value="161"></div>
-          <div class="cell"><label class="f" for="ps-ot">本文のほかのページ</label><input class="t" type="text" id="ps-ot" inputmode="numeric" autocomplete="off" value="6"></div>
+          <div class="cell"><label class="f" for="ps-p">小説の中身のページ数</label><input class="t" type="text" id="ps-p" inputmode="numeric" autocomplete="off" aria-describedby="ps-src" value=""></div>
+          <div class="cell"><label class="f" for="ps-ot">ほかのページ（扉・目次・奥付など）</label><input class="t" type="text" id="ps-ot" inputmode="numeric" autocomplete="off" value="6"></div>
         </div>
+        <div class="src"><span id="ps-src"></span><button class="btn" type="button" id="ps-use" hidden>上の答えの数にもどす</button></div>
         <label class="f" for="ps-m">そろえる数（印刷所の案内で確かめる）</label>
-        <select class="t" id="ps-m"><option value="2">2の倍数</option><option value="4" selected>4の倍数</option><option value="8">8の倍数</option><option value="16">16の倍数</option></select>
+        <select class="t" id="ps-m"><option value="1">決まりなし</option><option value="2">2の倍数</option><option value="4" selected>4の倍数</option><option value="8">8の倍数</option><option value="16">16の倍数</option></select>
         <div class="result" id="ps-out3" aria-live="polite"></div>
+        <p class="how t2">章をいつも同じ側のページから始める時は、間に白いページが入って、もう少し増えます。<a href="page-wari.html">ページ割り（台割）の計算</a>で確かめられます。</p>
       </section>
       <section class="tool" aria-labelledby="h-ps4">
         <h2 id="h-ps4">作りたいページ数から、字数を出す</h2>
         <p class="how">「文庫で100ページの本にしたい」時に、何字くらい書けばよいか。</p>
         <div class="row">
-          <div class="cell"><label class="f" for="ps-rp">本全体のページ数</label><input class="t" type="text" id="ps-rp" inputmode="numeric" autocomplete="off" value="100"></div>
-          <div class="cell"><label class="f" for="ps-ro">本文のほかのページ</label><input class="t" type="text" id="ps-ro" inputmode="numeric" autocomplete="off" value="6"></div>
+          <div class="cell"><label class="f" for="ps-rp">本1冊のページ数（表紙は別）</label><input class="t" type="text" id="ps-rp" inputmode="numeric" autocomplete="off" value="100"></div>
+          <div class="cell"><label class="f" for="ps-ro">ほかのページ（扉・目次・奥付など）</label><input class="t" type="text" id="ps-ro" inputmode="numeric" autocomplete="off" value="6"></div>
         </div>
         <div class="row">
           <div class="cell"><label class="f" for="ps-rk">判型</label><select class="t" id="ps-rk"><option value="bunko" selected>文庫（A6）</option><option value="shinsho">新書</option><option value="b6">B6</option><option value="a5">A5 1段</option><option value="a52">A5 2段</option></select></div>
-          <div class="cell"><label class="f" for="ps-ra">1段落の平均</label><select class="t" id="ps-ra"><option value="0">60字前後（会話や改行が多い）</option><option value="1" selected>80〜90字</option><option value="2">120字前後</option><option value="3">180字以上（段落が長い）</option></select></div>
+          <div class="cell"><label class="f" for="ps-ra">1段落の平均</label><select class="t" id="ps-ra"><option value="4">40字前後（会話がとても多い）</option><option value="0">60字前後（会話や改行が多い）</option><option value="1" selected>80〜90字</option><option value="2">120字前後</option><option value="3">180字以上（段落が長い）</option></select></div>
         </div>
         <div class="result" id="ps-out4" aria-live="polite"></div>
       </section>
     </div>
+    <p class="tsugi"><a href="page-wari.html">次は ⑤ ページ割り（台割） →</a></p>
     <div class="prose">
       <h2>どのくらい合う？</h2>
       <p>著作権の切れた小説11編を、ひなが堂の本文テンプレート（Word）に実際に流したページ数と、「本文を貼って数える」の答えを比べました。5つの形で55通りのうち、44通りは同じページ数、残りの11通りは1ページ多く出ました（2026年12月30日に確認）。</p>
-      <p>「字数だけで見積もる」は、この11編から決めた割合を使う目安です。作品によって、もっと大きくずれることがあります。原稿があれば、貼って数えるほうを使ってください。</p>
+      <p>「字数だけで見積もる」は、おもにこの11編から決めた割合を使う目安です。作品によって、もっと大きくずれることがあります。原稿があれば、貼って数えるほうを使ってください。</p>
       <p>手で計算するなら、文庫は「字数÷608＋段落の数÷32」が近い数になります。11編のうち7編で同じページ数、残りの4編も1〜2ページの違いでした。わけは<a href="../articles/shosetsu-jisuu-page-meyasu.html">小説の文字数とページ数の目安</a>に書いています。</p>
       <h2>計算のきまり（このページの場合）</h2>
       <ul>
-        <li><b>1ページの字詰め</b>：文庫 38字×16行、新書 44字×16行、B6 42字×17行、A5 1段 46字×17行、A5 2段 27字×22行×2段。ひなが堂の本文テンプレートの字詰めです。売っている本や、ほかのテンプレートとは変わります。</li>
+        <li><b>1ページの字詰め</b>：字詰め（じづめ）は、1行に入る字の数と、1ページに入る行の数のことです。文庫 38字×16行、新書 44字×16行、B6 42字×17行、A5 1段 46字×17行、A5 2段 27字×22行×2段。ひなが堂の本文テンプレートの字詰めです。売っている本や、ほかのテンプレートとは変わります。</li>
         <li><b>段落の頭</b>：1字下げます。「『（〈《【 で始まる段落は下げません。</li>
         <li><b>段落の終わり</b>：行の残りは空けたまま、次の行へ進みます。会話が多いとページが増えるのは、このためです。</li>
         <li><b>段落の終わりの「。」「、」</b>：1字分だけあふれた時は、行の外にぶら下げて、行を増やしません（本文テンプレートの設定と同じ）。</li>
         <li><b>題</b>：はじめに4行分を取ります。章を新しいページから始める時は、章ごとに0〜1ページほど増えます。その分は入っていません。</li>
-        <li><b>字の割合</b>：ページのますのうち、字でうまる分です。残りは、行の下や章のはじめにできるすきまです。字数だけの見積もりでは、段落の平均が短いほうから順に、文庫なら75・80・85・90％がうまると見ています（判型で少し変わります）。</li>
+        <li><b>字の割合</b>：ページのますのうち、字でうまる分です。残りは、行の下や章のはじめにできるすきまです。字数だけの見積もりでは、段落の平均が短いほうから順に、文庫なら68・75・80・85・90％がうまると見ています（判型で変わります）。「40字前後」の割合だけは、11編のうちの1編（平均35字）と、会話の多い試しの文を数えて決めました。</li>
         <li><b>半角の英数字と記号</b>：0.5字分の幅で数えます。「○字」の表示は、半角も1字です。</li>
       </ul>
       <h2>名作を文庫の形に流すと</h2>
@@ -238,7 +256,8 @@ textarea.t{width:100%;font:inherit;font-size:17px;line-height:1.8;padding:12px 1
       <div class="table-wrap" tabindex="0" role="region" aria-label="名作の字数とページ数"><table><thead><tr><th>作品</th><th>字数</th><th>文庫</th><th>新書</th><th>B6</th><th>A5 1段</th><th>A5 2段</th></tr></thead><tbody><tr><td>女生徒</td><td>31,090</td><td>55</td><td>48</td><td>47</td><td>43</td><td>28</td></tr><tr><td>坊っちゃん</td><td>88,272</td><td>161</td><td>141</td><td>139</td><td>127</td><td>80</td></tr><tr><td>山月記</td><td>5,780</td><td>11</td><td>10</td><td>9</td><td>9</td><td>6</td></tr><tr><td>こころ</td><td>160,234</td><td>308</td><td>272</td><td>267</td><td>246</td><td>150</td></tr><tr><td>走れメロス</td><td>9,806</td><td>19</td><td>17</td><td>17</td><td>15</td><td>10</td></tr><tr><td>銀河鉄道の夜</td><td>38,284</td><td>77</td><td>69</td><td>67</td><td>62</td><td>37</td></tr><tr><td>人間失格</td><td>72,495</td><td>147</td><td>131</td><td>128</td><td>119</td><td>71</td></tr><tr><td>怪人二十面相</td><td>108,587</td><td>229</td><td>205</td><td>200</td><td>188</td><td>110</td></tr></tbody></table></div>
       <p class="note">本文は青空文庫から。ルビと注記を外して数えました。11編すべての表は、<a href="../articles/shosetsu-jisuu-page-meyasu.html">小説の文字数から本のページ数を出す目安</a>にあります。</p>
       <h2>ページ数が決まったら</h2>
-      <p>背幅は、ページ数と本文の紙で変わります。使う印刷所の計算表で確かめてください。このページでは計算しません。くわしくは<a href="../articles/doujinshi-sebaba-hyoshi.html">表紙の背幅と塗り足し</a>へ。</p>
+      <p>背幅は、ページ数と本文の紙で変わります。使う印刷所の計算ページや表で確かめてください。このページでは計算しません。くわしくは<a href="../articles/doujinshi-sebaba-hyoshi.html">表紙の背幅と塗り足し</a>へ。</p>
+      <nav class="jb" aria-labelledby="h-jb"><h2 id="h-jb">本づくりの順番</h2><p>小説を1冊の本にする時に、道具を使う順番です。要る所だけ使ってもかまいません。</p><ol><li><a href="shimekiri.html"><i>1</i><span><b>執筆ペース</b><small>締切から、1日に書く字数</small></span></a></li><li><a href="suikou-check.html"><i>2</i><span><b>推敲</b><small>表記ゆれや、長い文</small></span></a></li><li><a href="ruby-henkan.html"><i>3</i><span><b>ルビ</b><small>ルビの印を外す・変える</small></span></a></li><li class="now"><span aria-current="page"><i>4</i><span><b>ページ数</b><em>いまここ</em><small>本にすると何ページか</small></span></span></li><li class="next"><a href="page-wari.html"><i>5</i><span><b>ページ割り（台割）</b><em>次はこれ →</em><small>章の始まりと、白ページ</small></span></a></li><li><a href="hyoshi-size.html"><i>6</i><span><b>表紙</b><small>背幅から、原稿の大きさ</small></span></a></li><li><a href="hanpu-kakaku.html"><i>7</i><span><b>値段</b><small>値段と部数の決め方</small></span></a></li></ol><p class="jb-n">表紙の前に、印刷所の計算ページや表で「背幅」を調べます。<b>本文の紙・ページ数・判型・表紙の紙</b>をメモして持って行くと、迷わず入れられます。</p></nav>
       <h2>本にする時に使うもの</h2>
       <div class="rel-cards">
         <div class="rel-card"><h3><a href="../items/shosetsu-honbun-lite.html">【無料お試し版】小説同人誌 本文テンプレート（Word）</a></h3><p>まず流してみて、本当のページ数を確かめられます</p></div>
@@ -279,7 +298,15 @@ document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new D
 </script>
 <script>
 (function(){'use strict';
-var G={bunko:['文庫（A6）',38,16,1,[75,80,85,90]],shinsho:['新書',44,16,1,[73,78,83,88]],b6:['B6',42,17,1,[74,79,83,89]],a5:['A5 1段',46,17,1,[73,78,83,88]],a52:['A5 2段',27,22,2,[80,85,88,92]]};
+var WHY={};
+function yomu(id,o){var x=document.getElementById(id);x.removeAttribute('aria-invalid');var s=x.value.normalize('NFKC').trim().replace(/^¥\s*/,'').replace(o.u||/(?!)/,'').trim(),c=function(n){return n.toLocaleString('ja-JP')},p=o.n+'を、'+c(o.a)+'〜'+c(o.b)+'の数字で入れてください'+(o.z||'')+'。';WHY[id]='';
+if(o.k!==0&&/^\d{1,3}([, ]\d{3})+(\.\d+)?$/.test(s))s=s.replace(/[, ]/g,'');
+if((o.d?new RegExp('^\\d+(\\.\\d{1,'+o.d+'})?$'):/^\d+$/).test(s)&&+s>=o.a&&+s<=o.b)return +s;
+x.setAttribute('aria-invalid','true');WHY[id]=!s?o.n+'を入れてください'+(o.z||'')+'。':/[万千億]/.test(s)?o.n+'に「万」や「千」は使えません。60000 のように、数字だけで入れてください。':/^\d+[,、]\d+$/.test(s)?(o.d?o.n+'に「,」は使えません。小数は 7.2 のように、点「.」で入れてください。':o.n+'の「,」の場所が、3けたごとになっていません。'+p):/^\d+\.\d+$/.test(s)&&+s>=o.a&&+s<=o.b?(o.d?o.n+'の小数は、'+o.d+'けたまでにしてください。':o.n+'に小数は使えません。'+p):p;return NaN}
+// 表紙を数えるかの説明（ページ数とページ割りで同じ文）
+function hyo(n){return '表紙の4ページ（表と裏、それぞれの内側）は、入れていない数です。印刷所で「本文のページ数」を聞かれたらこの数を、「表紙こみ」で聞かれたら表紙の4ページを足して '+(n+4).toLocaleString('ja-JP')+'ページと考えます。数え方は印刷所で分かれるので、入れる欄の説明も見てください。'}
+// 最後の数の並び=字の割合(%)。順に 60字前後・80〜90字・120字前後・180字以上・40字前後（後から足したので最後）
+var G={bunko:['文庫（A6）',38,16,1,[75,80,85,90,68]],shinsho:['新書',44,16,1,[73,78,83,88,62]],b6:['B6',42,17,1,[74,79,83,89,63]],a5:['A5 1段',46,17,1,[73,78,83,88,60]],a52:['A5 2段',27,22,2,[80,85,88,92,75]]};
 function cap(k){var g=G[k];return g[1]*g[2]*g[3]}
 // 書き方の印を外す: 青空文庫の注記、ルビ、傍点
 function clean(s){return s.replace(/\r\n?/g,'\n').replace(/<rp>[^<]*<\/rp>|<rt>[^<]*<\/rt>|<\/?(?:ruby|rb)>/gi,'').replace(/\[\[rb:\s*([^\]>\n]+?)\s*>[^\]\n]*\]\]/g,'$1').replace(/[｜|]([^｜|《》（）()\n]{1,20})[（(][ぁ-ゖァ-ヺー・\s]+[）)]/g,'$1').replace(/［＃[^］\n]*］/g,'').replace(/《《([^》\n]*)》》/g,'$1').replace(/[｜|]([^｜|《\n]+)《[^》\n]*》/g,'$1').replace(/([\u3400-\u9fff々〆ヶ])《[ぁ-ゖァ-ヺー・\s]+》/g,'$1')}
@@ -295,22 +322,30 @@ function roundUp(p,m){return Math.ceil(p/m)*m}
 var $=function(i){return document.getElementById(i)},K=Object.keys(G);
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function f(n){return n.toLocaleString('ja-JP')}
-function num(id){var s=$(id).value.normalize('NFKC').replace(/[,\s]/g,'');return /^\d{1,8}$/.test(s)?+s:NaN}
+var num=function(id,n,a,z){return yomu(id,{n:n,a:a,b:99999999,z:z,u:/(字|ページ)$/})};
+function nm(k){return G[k][0].replace(/（.*/,'')}
+function fm(){return $('ps-fm').value}
 function err(b,m){b.textContent='';b.appendChild(el('p','err',m))}
 function big(b,x,s){var p=el('p','big',x);if(s)p.appendChild(el('small','',s));b.appendChild(p)}
 function table(b,pg,wd){var t=el('table','pt'),h=el('tr'),hd=el('thead'),bd=el('tbody');['形','ページ数','字の割合'].forEach(function(x){var e=el('th','',x);e.scope='col';h.appendChild(e)});hd.appendChild(h);t.appendChild(hd);
-K.forEach(function(k){var r=el('tr'),a=el('th','',G[k][0]),c=el('td'),q=pg[k];a.scope='row';r.appendChild(a);c.appendChild(el('b','',f(q)));c.appendChild(document.createTextNode(' ページ'));r.appendChild(c);r.appendChild(el('td','','約'+Math.round(wd/q/cap(k)*100)+'%'));bd.appendChild(r)});t.appendChild(bd);b.appendChild(t)}
-function one(){var b=$('ps-out'),o=analyze($('ps-tx').value,$('ps-bl').checked);b.textContent='';if(!o.paras){b.appendChild(el('p','sub','ここに、判型ごとのページ数が出ます。'));return}
-big(b,'文庫で '+f(o.pages.bunko)+'ページ','　はじめの題（4行分）をふくむ');b.appendChild(el('p','sub',f(o.chars)+'字・'+f(o.paras)+'段落・1段落の平均 '+Math.round(o.avg)+'字'+(o.blank?'・空の行 '+f(o.blank)+($('ps-bl').checked?'（数えた）':'（詰めた）'):'')));table(b,o.pages,o.wid);if(o.paras>=10&&o.cut/o.paras>.4)b.appendChild(el('p','warn','文の途中で改行した行が多いようです。1行を1つの段落として数えるので、実際よりページが増えます。段落の終わりだけで改行した文で数えてください。'));if(o.left)b.appendChild(el('p','warn','外しきれなかった《》などの印が残っています。その分も字として数えています。'));
-$('ps-p').value=o.pages.bunko;three()}
-function two(){var b=$('ps-out2'),c=num('ps-ch'),i=+$('ps-av').value,p={};if(!(c>0))return err(b,'字数を、1以上の数字で入れてください。');b.textContent='';K.forEach(function(k){p[k]=guess(c,i,k)});big(b,'文庫で '+f(p.bunko)+'ページくらい','　はじめの題をふくむ目安');b.appendChild(el('p','sub','すきまが1つもない計算なら '+f(Math.ceil(c/cap('bunko')))+'ページです。'));table(b,p,c)}
-function three(){var b=$('ps-out3'),p=num('ps-p'),o=num('ps-ot'),m=+$('ps-m').value;if(!(p>0)||!(o>=0))return err(b,'ページ数を数字で入れてください。');b.textContent='';var t=roundUp(p+o,m);big(b,f(t)+'ページの本');b.appendChild(el('p','sub','本文 '+f(p)+' ＋ ほか '+f(o)+' ＝ '+f(p+o)+'ページ。'+(t>p+o?m+'の倍数にそろえるので、あと '+(t-p-o)+'ページ分のおまけや白いページが入ります。':m+'の倍数に、ちょうど合います。')))}
-function four(){var b=$('ps-out4'),p=num('ps-rp'),o=num('ps-ro'),k=$('ps-rk').value;if(!(p>0)||!(o>=0))return err(b,'ページ数を数字で入れてください。');if(p<=o)return err(b,'本全体のページ数を、本文のほかのページより多くしてください。');b.textContent='';big(b,'約 '+f(reverse(p,o,+$('ps-ra').value,k))+'字');b.appendChild(el('p','sub',G[k][0]+'・本文 '+f(p-o)+'ページ分の目安です。ぴったりには収まらないことがあるので、少し短めに見ておくと安心です。'))}
+K.forEach(function(k){var on=k===fm(),r=el('tr',on?'on':''),a=el('th','',(on?'✓ ':'')+G[k][0]),c=el('td'),q=pg[k];a.scope='row';r.appendChild(a);c.appendChild(el('b','',f(q)));c.appendChild(document.createTextNode(' ページ'));r.appendChild(c);r.appendChild(el('td','','約'+Math.round(wd/q/cap(k)*100)+'%'));bd.appendChild(r)});t.appendChild(bd);b.appendChild(t)}
+// 3つ目の欄: hand=人が書き換えた。その後は、だまって上書きしない
+var paste=null,est=null,auto=null,hand=false,rkHand=false;
+function one(){var b=$('ps-out'),o=analyze($('ps-tx').value,$('ps-bl').checked),k=fm();b.textContent='';paste=o.paras?o.pages:null;fill();if(!o.paras){b.appendChild(el('p','sub','ここに、判型ごとのページ数が出ます。'));return}
+big(b,nm(k)+'で '+f(o.pages[k])+'ページ','　はじめの題（4行分）をふくむ');b.appendChild(el('p','sub',f(o.chars)+'字・'+f(o.paras)+'段落・1段落の平均 '+Math.round(o.avg)+'字'+(o.blank?'・空の行 '+f(o.blank)+($('ps-bl').checked?'（数えた）':'（詰めた）'):'')));table(b,o.pages,o.wid);if(o.paras>=10&&o.cut/o.paras>.4)b.appendChild(el('p','warn','文の途中で改行した行が多いようです。1行を1つの段落として数えるので、実際よりページが増えます。段落の終わりだけで改行した文で数えてください。'));if(o.left)b.appendChild(el('p','warn','外しきれなかった《》などの印が残っています。その分も字として数えています。'));
+}
+function fill(){var s=paste||est,k=fm();auto=s?{v:s[k],t:(paste?'「本文を貼って数える」':'「字数だけで見積もる」')+'で出た、'+nm(k)+'の '+f(s[k])+'ページ'}:null;if(!hand)$('ps-p').value=auto?auto.v:'';three()}
+function from(p){$('ps-use').hidden=!(hand&&auto&&auto.v!==p);$('ps-src').textContent=hand?'中身のページ数は、自分で入れた数を使っています。上の答えが変わっても、書き換えません。'+(auto&&auto.v!==p?'上の答えは、'+auto.t+'です。':''):auto?'中身のページ数に、'+auto.t+'を入れました。上の答えが変わると、この数も変わります。自分で書き換えてもかまいません。':'上の字数を直すか、本文を貼ると、ここに数が入ります。'}
+function two(){var b=$('ps-out2'),c=num('ps-ch','字数',1),i=+$('ps-av').value,p={},q=fm();if(isNaN(c)){est=null;fill();return err(b,WHY['ps-ch'])}b.textContent='';K.forEach(function(k){p[k]=guess(c,i,k)});est=p;fill();big(b,nm(q)+'で '+f(p[q])+'ページくらい','　はじめの題をふくむ目安');b.appendChild(el('p','sub','すきまが1つもない計算なら '+f(Math.ceil(c/cap(q)))+'ページです。'));table(b,p,c)}
+function three(){var b=$('ps-out3'),p=num('ps-p','小説の中身のページ数',1),o=num('ps-ot','ほかのページ',0,'（ないなら0）'),m=+$('ps-m').value;from(p);if(isNaN(p)||isNaN(o))return err(b,WHY['ps-p']||WHY['ps-ot']);b.textContent='';var t=roundUp(p+o,m);big(b,f(t)+'ページの本');b.appendChild(el('p','sub','小説の中身 '+f(p)+' ＋ ほか '+f(o)+' ＝ '+f(p+o)+'ページ。'+(m===1?'':t>p+o?m+'の倍数にそろえるので、あと '+(t-p-o)+'ページ分のおまけや白いページが入ります。':m+'の倍数に、ちょうど合います。')));b.appendChild(el('p','sub','これは本文の紙のページ数です（扉・目次・奥付もふくむ）。'+hyo(t)));b.appendChild(el('p','nx','次へ持って行く数：判型 '+nm(fm())+'・本文の紙 '+f(t)+'ページ'))}
+function four(){var b=$('ps-out4'),p=num('ps-rp','本1冊のページ数',1),o=num('ps-ro','ほかのページ',0,'（ないなら0）'),k=$('ps-rk').value;if(isNaN(p)||isNaN(o))return err(b,WHY['ps-rp']||WHY['ps-ro']);if(p<=o)return err(b,'本1冊のページ数を、ほかのページより多くしてください。');b.textContent='';big(b,'約 '+f(reverse(p,o,+$('ps-ra').value,k))+'字');b.appendChild(el('p','sub',G[k][0]+'・小説の中身 '+f(p-o)+'ページ分の目安です。'+(k!==fm()?'（いちばん上で選んだ判型は '+nm(fm())+' です）':'')+'ぴったりには収まらないことがあるので、少し短めに見ておくと安心です。'))}
 var tm;$('ps-tx').addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(one,200)});$('ps-bl').addEventListener('change',one);
-[['ps-ch',two],['ps-av',two],['ps-p',three],['ps-ot',three],['ps-m',three],['ps-rp',four],['ps-ro',four],['ps-rk',four],['ps-ra',four]].forEach(function(x){$(x[0]).addEventListener('input',x[1])});
+$('ps-fm').addEventListener('input',function(){if(!rkHand)$('ps-rk').value=fm();one();two();four()});$('ps-rk').addEventListener('input',function(){rkHand=this.value!==fm()});
+$('ps-p').addEventListener('input',function(){hand=true;three()});$('ps-use').addEventListener('click',function(){hand=false;fill();$('ps-p').focus()});
+[['ps-ch',two],['ps-av',two],['ps-ot',three],['ps-m',three],['ps-rp',four],['ps-ro',four],['ps-rk',four],['ps-ra',four]].forEach(function(x){$(x[0]).addEventListener('input',x[1])});
 $('ps-cl').addEventListener('click',function(){$('ps-tx').value='';one();$('ps-tx').focus()});
 $('ps-ex').addEventListener('click',function(){if($('ps-tx').value.trim()&&!confirm('いまの文を、例の文に入れかえますか？'))return;$('ps-tx').value='　終電の一本前に、わたしは傘を持って店を出た。柄のところに、知らない名前が書いてあった。\n「それ、ぼくの傘です」\n「お名前、書いてありますね」\n　骨は八本とも、まっすぐだった。わたしのは一本曲《ま》がっていて、開くたびに少しだけ左が下がる。この傘の人は今ごろ、左の肩をぬらしている。';one()});
-one();two();three();four();})();
+$('ps-rk').value=fm();one();two();four();})();
 </script>
 <!-- hinagado-count --><script>(function(){try{var n=navigator;if(location.hostname!=='hinagado.github.io'||n.webdriver||n.doNotTrack==='1'||n.globalPrivacyControl)return;var r='';try{if(document.referrer){var h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h;}}catch(e){}fetch('https://script.google.com/macros/s/AKfycbwpjqQ1_9-8B6BsPATjMock46vFV-kEBeAFLwIxgC08nu0j3bL2VAwZVcjbeewVziDgoA/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:"/keisan/page-su.html",r:r})}).catch(function(){});}catch(e){}})();</script>
 </body>

@@ -147,9 +147,19 @@ main{padding-bottom:80px}
 .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px;color:#9fb0c2;font-family:var(--en)}
 @media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
 @media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
-textarea.t{min-height:250px;line-height:1.7;resize:vertical;width:100%}.pt{width:100%;border-collapse:collapse;margin:10px 0 0;table-layout:fixed}.pt caption{text-align:left;font-weight:700;color:var(--ai-deep);padding:6px 0}.pt th,.pt td{padding:9px 4px;border-bottom:1px dashed var(--line);text-align:right;font-weight:400;overflow-wrap:anywhere}.pt thead th{white-space:nowrap;font-size:15px}.pt th:first-child{text-align:left;width:40%}.big small{white-space:nowrap}.pt tr.w th,.pt tr.w td{background:#fff6dc}
+textarea.t{min-height:270px}.pt{width:100%;border-collapse:collapse;margin:10px 0 0;table-layout:fixed}.pt caption{text-align:left;font-weight:700;color:var(--ai-deep);padding:6px 0}.pt th,.pt td{padding:9px 4px;border-bottom:1px dashed var(--line);text-align:right;font-weight:400;overflow-wrap:anywhere}.pt thead th{white-space:nowrap;font-size:15px}.pt th:first-child{text-align:left;width:auto}.pt th:not(:first-child){width:56px}@media(max-width:480px){.pt tbody th{font-size:16px;line-height:1.55}.pt th,.pt td{padding:9px 2px}.pt th:not(:first-child){width:51px}}.big small{white-space:nowrap}.pt tr.w th,.pt tr.w td{background:#fff6dc}
 .sp{display:flex;flex-wrap:wrap;gap:12px 14px;margin:12px 0 0;padding:0;list-style:none}.sp li{display:flex}.sp div{width:62px;height:88px;border:1px solid var(--line);background:#fff;padding:5px 4px;font-size:12px;line-height:1.35;overflow:hidden;overflow-wrap:anywhere}.sp div+div{border-left:2px solid var(--ai-deep)}.sp div b{display:block;font-size:14px;color:var(--ai-deep)}.sp div.s{background:#e6eef6}.sp div.w{background:#fff6dc}.sp div.x{background:transparent;border-style:dashed}
 .warn{margin:12px 0 0;padding:10px 12px;background:#fff6dc;border-radius:10px;font-size:15.5px}.cp{margin-top:14px}.lk{background:none;border:0;padding:6px 0;font:inherit;color:var(--ai);text-decoration:underline;cursor:pointer}
+.prose .jb{margin-top:30px}.jb ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}.jb li{display:flex;min-width:0}
+.jb li>*{flex:1;min-width:0;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;min-height:56px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;line-height:1.45}
+.jb i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ai-soft);color:var(--ai-deep);font-weight:700;font-size:16px}.jb li b{color:var(--ai-deep);font-size:17px;margin-right:8px}.jb small{display:block;font-size:14px;color:var(--muted)}.jb em{font-style:normal;font-size:14px;font-weight:700;display:inline-block;white-space:nowrap}
+.jb a:hover{border-color:var(--ai)}.jb a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}.jb .now>*{border-style:dashed;border-color:var(--ai);background:var(--ai-soft)}.jb .now i{background:#fff}
+.jb .next>*{background:var(--ai);border-color:var(--ai)}.jb .next b,.jb .next small,.jb .next em{color:#fff}.jb .next a:hover{background:var(--ai-deep)}.jb-n{margin:12px 0 0}
+html{scroll-padding-top:100px}.t[aria-invalid]{border-color:var(--warn)}.eyebrow{color:#ac3f25}
+textarea.t{display:block;width:100%;font:inherit;font-size:18px;line-height:1.8;padding:12px 14px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);resize:vertical}textarea.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.more{gap:2px}.more a{display:flex;align-items:center;min-height:44px}.ck{padding:7px 0;margin:6px 0 0}.lk{min-height:44px}.how.t2{margin:8px 0 0}
+.tsugi{margin:18px 0 0;max-width:860px}.tsugi a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 18px;border-radius:999px;background:var(--ai);color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.5}.tsugi a:hover{background:var(--ai-deep)}.tsugi a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}
+@media print{.jb,.tsugi{display:none}}
 </style>
 </head>
 <body>
@@ -176,9 +186,9 @@ textarea.t{min-height:250px;line-height:1.7;resize:vertical;width:100%}.pt{width
     <div class="tools">
       <section class="tool" aria-labelledby="h-pw1">
         <h2 id="h-pw1">本の中身を、上から順に書く</h2>
-        <p class="how" id="pw-h">1行に1つ、「名前 ページ数」の形で書きます。表紙は入れません。<b>奇数ページから始めたい物は、頭に「＊」</b>を付けてください（章の頭を、見開きのいつも同じ側にそろえる時に使います）。</p>
+        <p class="how" id="pw-h">1行に1つ、「名前 ページ数」の形で書きます。表紙は入れません。<b>奇数ページから始めたい物は、頭に「＊」</b>を付けてください（章の頭を、見開きのいつも同じ側にそろえる時に使います）。台割（だいわり）は、どのページに何を置くかの割りふりのことです。</p>
         <label class="f" for="pw-t">本の中身</label><textarea class="t" id="pw-t" spellcheck="false" aria-describedby="pw-h">＊扉 1
-＊目次 1
+＊目次 2
 ＊第一章 24
 ＊第二章 31
 ＊第三章 28
@@ -186,7 +196,7 @@ textarea.t{min-height:250px;line-height:1.7;resize:vertical;width:100%}.pt{width
 奥付 1</textarea>
         <p class="how">入っているのは例です。<button type="button" class="lk" id="pw-x">例を消して書き始める</button></p>
         <div class="row"><div class="cell"><label class="f" for="pw-d">文字の向き</label><select class="t" id="pw-d"><option value="v" selected>縦書き（右とじ）</option><option value="h">横書き（左とじ）</option></select></div><div class="cell"><label class="f" for="pw-o">奇数ページから始める物</label><select class="t" id="pw-o"><option value="mark" selected>「＊」を付けた行だけ</option><option value="all">全部</option><option value="none">なし（続けて入れる）</option></select></div></div>
-        <div class="row"><div class="cell"><label class="f" for="pw-m">本文の紙の総ページ数（表紙は別）</label><select class="t" id="pw-m"><option value="1">決まりなし</option><option value="2">2の倍数</option><option value="4" selected>4の倍数</option><option value="8">8の倍数</option></select></div><div class="cell"><label class="f" for="pw-s">はじめのページの番号</label><select class="t" id="pw-s"><option value="1" selected>1（本文の紙の1枚目から）</option><option value="3">3（表紙を1・2と数える）</option></select></div></div>
+        <div class="row"><div class="cell"><label class="f" for="pw-m">本文の紙の総ページ数（表紙は別）</label><select class="t" id="pw-m"><option value="1">決まりなし</option><option value="2">2の倍数</option><option value="4" selected>4の倍数</option><option value="8">8の倍数</option><option value="16">16の倍数</option></select></div><div class="cell"><label class="f" for="pw-s">はじめのページの番号</label><select class="t" id="pw-s"><option value="1" selected>1（本文の紙の1枚目から）</option><option value="3">3（表紙を1・2と数える）</option></select></div></div>
         <div class="row"><div class="cell"><label class="f" for="pw-l">最後の行（奥付など）</label><select class="t" id="pw-l"><option value="1" selected>いちばん最後のページに置く</option><option value="0">前の物に続けて置く</option></select></div></div>
       </section>
       <section class="tool" aria-labelledby="h-pw2">
@@ -201,6 +211,7 @@ textarea.t{min-height:250px;line-height:1.7;resize:vertical;width:100%}.pt{width
         <ul class="sp" id="pw-v"></ul>
       </section>
     </div>
+    <p class="tsugi"><a href="hyoshi-size.html">次は ⑥ 表紙 →</a></p>
     <div class="prose">
       <h2>右ページと左ページの決まり方</h2>
       <p>ここでいう1ページ目は、表紙を開いて最初に出てくる、本文の紙の1枚目の表です。</p>
@@ -223,6 +234,7 @@ textarea.t{min-height:250px;line-height:1.7;resize:vertical;width:100%}.pt{width
         <li><b>番号を見せないページも数える</b>：扉や白ページに番号を印刷しなくても、ページとしては数えます。</li>
       </ul>
       <p>まだ章のページ数が分からない時は、<a href="page-su.html">小説の文字数・ページ数の計算</a>で、字数から見積もれます。奥付に書くことは<a href="../articles/doujinshi-okuzuke-kakikata.html">同人誌の奥付の書き方</a>にまとめています。</p>
+      <nav class="jb" aria-labelledby="h-jb"><h2 id="h-jb">本づくりの順番</h2><p>小説を1冊の本にする時に、道具を使う順番です。要る所だけ使ってもかまいません。</p><ol><li><a href="shimekiri.html"><i>1</i><span><b>執筆ペース</b><small>締切から、1日に書く字数</small></span></a></li><li><a href="suikou-check.html"><i>2</i><span><b>推敲</b><small>表記ゆれや、長い文</small></span></a></li><li><a href="ruby-henkan.html"><i>3</i><span><b>ルビ</b><small>ルビの印を外す・変える</small></span></a></li><li><a href="page-su.html"><i>4</i><span><b>ページ数</b><small>本にすると何ページか</small></span></a></li><li class="now"><span aria-current="page"><i>5</i><span><b>ページ割り（台割）</b><em>いまここ</em><small>章の始まりと、白ページ</small></span></span></li><li class="next"><a href="hyoshi-size.html"><i>6</i><span><b>表紙</b><em>次はこれ →</em><small>背幅から、原稿の大きさ</small></span></a></li><li><a href="hanpu-kakaku.html"><i>7</i><span><b>値段</b><small>値段と部数の決め方</small></span></a></li></ol><p class="jb-n">表紙の前に、印刷所の計算ページや表で「背幅」を調べます。<b>本文の紙・ページ数・判型・表紙の紙</b>をメモして持って行くと、迷わず入れられます。</p></nav>
       <h2>本文を作る時に使うもの</h2>
       <div class="rel-cards">
         <div class="rel-card"><h3><a href="../items/shosetsu-honbun-lite.html">【無料お試し版】小説同人誌 本文テンプレート（Word）</a></h3><p>文庫サイズの縦書き。余白・ページ番号・章の見出しを決めてあります</p></div>
@@ -264,24 +276,29 @@ document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new D
 <script>
 (function(){'use strict';
 // 1行＝「＊名前 ページ数」。＊は奇数ページから始める印。戻り {items:[{name,pages,odd}],bad:[行番号]}
-function readRows(t){var o={items:[],bad:[]};t.replace(/\r\n?/g,'\n').split('\n').forEach(function(l,i){var s=l.trim();if(!s)return;var m=/^([＊*]?)\s*(.*?)[\s,，、:：…]*([0-9０-９]{1,4})\s*(?:ページ|頁|[pPｐＰ])?$/.exec(s),n=m?+m[3].normalize('NFKC'):0;if(!m||!m[2]||/[0-9０-９]$/.test(m[2])&&!/[\s,，、:：…]/.test(s.slice(s.indexOf(m[2],m[1].length)+m[2].length).charAt(0))||n<1)o.bad.push(i+1);else o.items.push({name:m[2],pages:n,odd:!!m[1]})});return o}
+// 小数・マイナス・範囲（2.5 -3 10〜20 第一章 2,5）は、別の数に読みちがえるので読めない行にする
+var NG=/(?:[.．\-−－‐–]|[0-9０-９]\s*[〜～~]\s*|[0-9０-９][\/／+＋]|\s[0-9０-９]+\s*[,，.．\-−－‐–]\s*)[0-9０-９]+\s*(?:ページ|頁|[pPｐＰ])?$/;
+function readRows(t){var o={items:[],bad:[]};t.replace(/\r\n?/g,'\n').split('\n').forEach(function(l,i){var s=l.trim();if(!s)return;if(NG.test(s)){o.bad.push(i+1);return}var m=/^([＊*]?)\s*(.*?)[\s,，、:：…]*([0-9０-９]{1,4})\s*(?:ページ|頁|[pPｐＰ])?$/.exec(s),n=m?+m[3].normalize('NFKC'):0;if(!m||!m[2]||/[0-9０-９]$/.test(m[2])&&!/[\s,，、:：…]/.test(s.slice(s.indexOf(m[2],m[1].length)+m[2].length).charAt(0))||n<1)o.bad.push(i+1);else o.items.push({name:m[2],pages:n,odd:!!m[1]})});return o}
 // mode: mark=＊の行だけ奇数ページから all=全部 none=続ける。mult=総ページの倍数。last=最後の行をいちばん最後のページに（奇数の決まりより先）。start=最初のページの番号（1か3）
 function plan(items,mode,mult,last,start){var p=[],pos=0;function blank(n,why){if(n>0){p.push({name:'白ページ',from:pos,pages:n,blank:why});pos+=n}}
 items.forEach(function(it,i){var end=last&&i===items.length-1;if(end)blank(Math.ceil((pos+it.pages)/mult)*mult-it.pages-pos,'end');else if(mode==='all'||mode==='mark'&&it.odd)blank(pos%2,'odd');p.push({name:it.name,from:pos,pages:it.pages});pos+=it.pages});
 blank(Math.ceil(pos/mult)*mult-pos,'end');
 return{rows:p.map(function(r){return{name:r.name,a:r.from+start,b:r.from+r.pages-1+start,n:r.pages,blank:r.blank||''}}),total:pos,white:p.reduce(function(s,r){return s+(r.blank?r.pages:0)},0)}}
+// 表紙を数えるかの説明（ページ数とページ割りで同じ文）
+function hyo(n){return '表紙の4ページ（表と裏、それぞれの内側）は、入れていない数です。印刷所で「本文のページ数」を聞かれたらこの数を、「表紙こみ」で聞かれたら表紙の4ページを足して '+(n+4).toLocaleString('ja-JP')+'ページと考えます。数え方は印刷所で分かれるので、入れる欄の説明も見てください。'}
 var $=function(i){return document.getElementById(i)},copy='';
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function run(){var b=$('pw-out'),q=$('pw-tb'),v=$('pw-v'),ta=$('pw-t');b.textContent=q.textContent=v.textContent=$('pw-cm').textContent=$('pw-vh').textContent='';copy='';$('pw-c').hidden=true;
 var R=readRows(ta.value),L=R.items,bad=R.bad;if(bad.length)ta.setAttribute('aria-invalid','true');else ta.removeAttribute('aria-invalid');
-if(bad.length)b.appendChild(el('p','err',bad.slice(0,5).join('・')+'行目'+(bad.length>5?'ほか':'')+'が読めません。「名前 ページ数」の形で、ページ数は1以上にしてください。直るまで、その行は数えていません（表を写すボタンも出ません）。'));
+if(bad.length)b.appendChild(el('p','err',bad.slice(0,5).join('・')+'行目'+(bad.length>5?'ほか':'')+'が読めません。「名前 ページ数」の形で、ページ数は1以上の整数にしてください（2.5 や -3、10-20 のような書き方は読めません）。直るまで、その行は数えていません（表を写すボタンも出ません）。'));
 if(!L.length){if(!bad.length)b.appendChild(el('p','err','本の中身を、1行に1つ書いてください。'));return}
 if(L.length>300){b.appendChild(el('p','err','300行までにしてください。'));return}
 var V=$('pw-d').value==='v',st=+$('pw-s').value,P=plan(L,$('pw-o').value,+$('pw-m').value,$('pw-l').value==='1',st),side=function(n){return (n%2===1)===V?'左':'右'};
 var B=el('p','big','ぜんぶで '+P.total.toLocaleString('ja-JP')+'ページ');B.appendChild(el('small','',P.white?'（うち白ページ '+P.white+'）':'（白ページなし）'));b.appendChild(B);
-if(st===3)b.appendChild(el('p','sub','本文の紙だけのページ数です。番号は3から始まるので、最後のページの番号は '+(P.total+2)+' です。表紙（表・裏と、その内側で4ページ）は、この数に入っていません。'));
+if(st===3)b.appendChild(el('p','sub','番号は3から始まるので、最後のページの番号は '+(P.total+2)+' です。'));
 var w=P.rows.filter(function(r){return r.blank});if(w.length)b.appendChild(el('p','sub','白ページは '+w.map(function(r){return r.n>1?r.a+'〜'+r.b:r.a}).join('・')+' ページ目です。'));
 var t=el('table','pt'),h=el('tr'),th=el('thead'),tb=el('tbody');t.appendChild(el('caption','','始まるページと、左右'));['名前','始まり','終わり','頭は'].forEach(function(x){var e=el('th','',x);e.scope='col';h.appendChild(e)});th.appendChild(h);t.appendChild(th);
+b.appendChild(el('p','sub','これは本文の紙のページ数です（扉・目次・奥付もふくむ）。'+hyo(P.total)));
 P.rows.forEach(function(r){var e=el('tr',r.blank?'w':''),d=el('th','',r.name);d.scope='row';e.appendChild(d);[r.a,r.b,side(r.a)].forEach(function(x){e.appendChild(el('td','',x))});tb.appendChild(e)});t.appendChild(tb);q.appendChild(t);
 copy='名前\t始まり\t終わり\tページ数\t頭の側\n'+P.rows.map(function(r){return[r.name,r.a,r.b,r.n,side(r.a)].join('\t')}).join('\n');$('pw-c').hidden=!!bad.length;
 // 見開き：1つ目は片側だけ。始まりか白ページのある見開きだけ描く

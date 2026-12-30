@@ -151,6 +151,16 @@ main{padding-bottom:80px}
 .wds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px;border:0;padding:0;margin:14px 0 0}.big small{white-space:nowrap}.wds legend{padding:0;margin:0 0 6px}.wds label{position:relative;cursor:pointer}.wds input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.wds span{display:grid;place-items:center;height:44px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-weight:700}.wds input:checked+span{background:var(--ai);border-color:var(--ai);color:#fff}.wds input:focus-visible+span{outline:3px solid var(--ai-deep);outline-offset:2px}
 @media(max-width:480px){.pt{font-size:16px}.pt b{font-size:16.5px}.pt th,.pt td{padding:8px 2px}}
 input[type=date].t{min-width:0;-webkit-appearance:none;appearance:none}.warn{margin:12px 0 0;padding:10px 12px;background:#fff6dc;border-radius:10px;font-size:15.5px}[hidden]{display:none!important}
+.prose .jb{margin-top:30px}.jb ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}.jb li{display:flex;min-width:0}
+.jb li>*{flex:1;min-width:0;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;min-height:56px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;line-height:1.45}
+.jb i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ai-soft);color:var(--ai-deep);font-weight:700;font-size:16px}.jb li b{color:var(--ai-deep);font-size:17px;margin-right:8px}.jb small{display:block;font-size:14px;color:var(--muted)}.jb em{font-style:normal;font-size:14px;font-weight:700;display:inline-block;white-space:nowrap}
+.jb a:hover{border-color:var(--ai)}.jb a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}.jb .now>*{border-style:dashed;border-color:var(--ai);background:var(--ai-soft)}.jb .now i{background:#fff}
+.jb .next>*{background:var(--ai);border-color:var(--ai)}.jb .next b,.jb .next small,.jb .next em{color:#fff}.jb .next a:hover{background:var(--ai-deep)}.jb-n{margin:12px 0 0}
+html{scroll-padding-top:100px}.t[aria-invalid]{border-color:var(--warn)}.eyebrow{color:#ac3f25}
+textarea.t{display:block;width:100%;font:inherit;font-size:18px;line-height:1.8;padding:12px 14px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);resize:vertical}textarea.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.more{gap:2px}.more a{display:flex;align-items:center;min-height:44px}.ck{padding:7px 0;margin:6px 0 0}.lk{min-height:44px}.how.t2{margin:8px 0 0}
+.tsugi{margin:18px 0 0;max-width:860px}.tsugi a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 18px;border-radius:999px;background:var(--ai);color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.5}.tsugi a:hover{background:var(--ai-deep)}.tsugi a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}
+@media print{.jb,.tsugi{display:none}}
 </style>
 </head>
 <body>
@@ -194,6 +204,7 @@ input[type=date].t{min-width:0;-webkit-appearance:none;appearance:none}.warn{mar
         <div class="btns"><button class="btn" type="button" id="sk-cp">予定をコピー</button></div>
       </section>
     </div>
+    <p class="tsugi"><a href="suikou-check.html">次は ② 推敲 →</a></p>
     <div class="prose">
       <h2>計算のしかた</h2>
       <ul>
@@ -215,6 +226,7 @@ input[type=date].t{min-width:0;-webkit-appearance:none;appearance:none}.warn{mar
       <h2>予定より遅れた時</h2>
       <p>書けなかった分を、次の日に全部足さなくても大丈夫です。「書き始める日」を今日に、「もう書いた字数」を今の字数に直すと、残りの日で割り直した数が出ます。それでも多すぎる時は、書ける曜日を増やす、目標の字数を減らす、次の締切に回す、のどれかを考えます。</p>
       <p>目標の立て方と、文豪が書き残した1日の量は、<a href="../articles/shosetsu-ichinichi-nanmoji.html">小説は1日に何文字書けばいい？</a>にまとめています。</p>
+      <nav class="jb" aria-labelledby="h-jb"><h2 id="h-jb">本づくりの順番</h2><p>小説を1冊の本にする時に、道具を使う順番です。要る所だけ使ってもかまいません。</p><ol><li class="now"><span aria-current="page"><i>1</i><span><b>執筆ペース</b><em>いまここ</em><small>締切から、1日に書く字数</small></span></span></li><li class="next"><a href="suikou-check.html"><i>2</i><span><b>推敲</b><em>次はこれ →</em><small>表記ゆれや、長い文</small></span></a></li><li><a href="ruby-henkan.html"><i>3</i><span><b>ルビ</b><small>ルビの印を外す・変える</small></span></a></li><li><a href="page-su.html"><i>4</i><span><b>ページ数</b><small>本にすると何ページか</small></span></a></li><li><a href="page-wari.html"><i>5</i><span><b>ページ割り（台割）</b><small>章の始まりと、白ページ</small></span></a></li><li><a href="hyoshi-size.html"><i>6</i><span><b>表紙</b><small>背幅から、原稿の大きさ</small></span></a></li><li><a href="hanpu-kakaku.html"><i>7</i><span><b>値段</b><small>値段と部数の決め方</small></span></a></li></ol><p class="jb-n">表紙の前に、印刷所の計算ページや表で「背幅」を調べます。<b>本文の紙・ページ数・判型・表紙の紙</b>をメモして持って行くと、迷わず入れられます。</p></nav>
       <h2>書いた数を残す時に使うもの</h2>
       <div class="rel-cards">
         <div class="rel-card"><h3><a href="../items/shippitsu-kiroku-lite.html">【無料お試し版】執筆の記録帳</a></h3><p>書いた字数と累計を、手で書き込んで残すページのお試し版</p></div>
@@ -255,6 +267,11 @@ document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new D
 </script>
 <script>
 (function(){'use strict';
+var WHY={};
+function yomu(id,o){var x=document.getElementById(id);x.removeAttribute('aria-invalid');var s=x.value.normalize('NFKC').trim().replace(/^¥\s*/,'').replace(o.u||/(?!)/,'').trim(),c=function(n){return n.toLocaleString('ja-JP')},p=o.n+'を、'+c(o.a)+'〜'+c(o.b)+'の数字で入れてください'+(o.z||'')+'。';WHY[id]='';
+if(o.k!==0&&/^\d{1,3}([, ]\d{3})+(\.\d+)?$/.test(s))s=s.replace(/[, ]/g,'');
+if((o.d?new RegExp('^\\d+(\\.\\d{1,'+o.d+'})?$'):/^\d+$/).test(s)&&+s>=o.a&&+s<=o.b)return +s;
+x.setAttribute('aria-invalid','true');WHY[id]=!s?o.n+'を入れてください'+(o.z||'')+'。':/[万千億]/.test(s)?o.n+'に「万」や「千」は使えません。60000 のように、数字だけで入れてください。':/^\d+[,、]\d+$/.test(s)?(o.d?o.n+'に「,」は使えません。小数は 7.2 のように、点「.」で入れてください。':o.n+'の「,」の場所が、3けたごとになっていません。'+p):/^\d+\.\d+$/.test(s)&&+s>=o.a&&+s<=o.b?(o.d?o.n+'の小数は、'+o.d+'けたまでにしてください。':o.n+'に小数は使えません。'+p):p;return NaN}
 // 日付は「1970年からの日数」で持つ（時差・夏時間の影響を受けない）
 var DAY=86400000,WD='日月火水木金土';
 function toN(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);if(!m)return NaN;var t=Date.UTC(+m[1],+m[2]-1,+m[3]),d=new Date(t);return d.getUTCMonth()===+m[2]-1&&d.getUTCDate()===+m[3]?t/DAY:NaN}
@@ -279,13 +296,13 @@ function mins(q,p30){return Math.ceil(q/p30*30/5-1e-9)*5}
 var $=function(i){return document.getElementById(i)},txt='';
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function f(n){return n.toLocaleString('ja-JP')}
-function num(id,a,b){var s=$(id).value.normalize('NFKC').replace(/[,\s]|[字日]$/g,'');return /^\d{1,8}$/.test(s)&&+s>=a&&+s<=b?+s:NaN}
+var num=function(id,n,a,b,z){return yomu(id,{n:n,a:a,b:b,z:z,u:/[字日]$/})};
 function hm(m){var h=Math.floor(m/60),r=m%60;return (h?h+'時間':'')+(r?r+'分':'')}
 function iso(n){return new Date(n*DAY).toISOString().slice(0,10)}
 function run(){var b=$('sk-out'),q=$('sk-tb');b.textContent='';q.textContent='';txt='';
-var st=toN($('sk-s').value),dl=toN($('sk-d').value),g=num('sk-g',1,9999999),w=num('sk-w',0,9999999),p3=num('sk-p',1,99999),rv=num('sk-r',0,999),sp=num('sk-y',0,999),k=+$('sk-k').value,on=[0,0,0,0,0,0,0];
+var st=toN($('sk-s').value),dl=toN($('sk-d').value),g=num('sk-g','目標の字数',1,9999999),w=num('sk-w','もう書いた字数',0,9999999,'（まだなら0）'),p3=num('sk-p','30分で書ける字数',1,99999),rv=num('sk-r','推敲に使う日数',0,999,'（ないなら0）'),sp=num('sk-y','予備の日数',0,999,'（ないなら0）'),k=+$('sk-k').value,on=[0,0,0,0,0,0,0];
 $('sk-wd').querySelectorAll('input').forEach(function(x){if(x.checked)on[+x.value]=1});
-var m=isNaN(st)||isNaN(dl)?'書き始める日と締切の日を入れてください。':dl-st>1826?'締切は、書き始める日から5年以内で入れてください。':isNaN(g)?'目標の字数を、1以上の数字で入れてください。':isNaN(w)?'もう書いた字数を、数字で入れてください（まだなら0）。':isNaN(p3)?'30分で書ける字数を、1以上の数字で入れてください。':isNaN(rv)||isNaN(sp)?'推敲と予備の日数を、0〜999の数字で入れてください。':on.indexOf(1)<0?'書ける曜日を、1つ以上選んでください。':'';
+var m=isNaN(st)||isNaN(dl)?'書き始める日と締切の日を入れてください。':dl-st>1826?'締切は、書き始める日から5年以内で入れてください。':isNaN(g)?WHY['sk-g']:isNaN(w)?WHY['sk-w']:isNaN(p3)?WHY['sk-p']:isNaN(rv)?WHY['sk-r']:isNaN(sp)?WHY['sk-y']:on.indexOf(1)<0?'書ける曜日を、1つ以上選んでください。':'';
 var r=m?null:plan(st,dl,g,w,on,k,rv,sp);
 if(r&&r.e)m=r.e==='past'?'締切の日が、書き始める日と同じか、前になっています。':r.e==='done'?'もう目標の字数に届いています。あとは推敲の時間です。':'書く日が1日も残りません。推敲や予備の日数を減らすか、書ける曜日を増やしてください。';
 if(m){b.appendChild(el('p',r&&r.e==='done'?'big':'err',m));return}

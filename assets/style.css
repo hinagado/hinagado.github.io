@@ -219,7 +219,7 @@ h1,h2,h3{font-family:var(--round);font-weight:700;letter-spacing:.06em;line-heig
 .cat-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
 .cat-chips a{text-decoration:none;color:var(--ai);background:var(--paper);border:1.5px solid var(--ai);border-radius:999px;padding:6px 18px;font-weight:700;font-size:15px}
 .cat-chips a:hover{background:var(--ai);color:var(--kinari)}
-.item-cat{padding:56px 0 0;scroll-margin-top:80px}
+.item-cat{padding:56px 0 0;scroll-margin-top:0}
 .item-cat:last-child{padding-bottom:100px}
 .item-cat .sec-title{margin-bottom:10px}
 .item-cards{grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
@@ -252,6 +252,9 @@ h1,h2,h3{font-family:var(--round);font-weight:700;letter-spacing:.06em;line-heig
 .fnav a.to-studio{grid-column:1/-1;font-size:13px;opacity:.85}
 .soon-note{font-size:14px;color:var(--muted);font-weight:700}
 .table-wrap{overflow-x:auto;margin:12px 0 18px}
+.table-wrap:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}.table-hint{display:none}
+@media (max-width:560px){.table-hint{display:block;margin:12px 0 -6px;text-align:right;font-size:14px;color:var(--muted)}}
+html{scroll-padding-top:90px}
 .table-wrap table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px;line-height:1.6;background:#fff}
 .table-wrap th,.table-wrap td{border:1px solid #ddd3c2;padding:8px 10px;text-align:left;vertical-align:top}
 .table-wrap thead th{background:var(--ai);color:var(--kinari)}
@@ -423,7 +426,7 @@ h1,h2,h3,.sec-title,.card-title,.game-catch,.book-sub{text-wrap:balance}
 .item-toc a{font-size:14px;padding:4px 14px}
 .item-facts{grid-template-columns:repeat(4,auto)}
 .item-contact{margin-top:28px}
-#who,#can,#inside,#env,#note,#mihon,#versions,#start,#tsumazuki{scroll-margin-top:90px}
+#who,#can,#inside,#env,#note,#mihon,#versions,#start,#tsumazuki{scroll-margin-top:0}
 @media (max-width:600px){.item-versions{padding:20px 16px}.item-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* 2026-12-12 「動きを減らす」設定: それまでの .reveal だけの指定は、.js .reveal（詳しさが上）に負けて効いていなかった。

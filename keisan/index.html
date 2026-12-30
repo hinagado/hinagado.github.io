@@ -148,6 +148,13 @@ main{padding-bottom:80px}
 @media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
 @media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
 .sec{font-family:var(--round);color:var(--ai-deep);font-size:clamp(22px,5vw,28px);margin:34px 0 14px;scroll-margin-top:90px}.sec:first-of-type{margin-top:10px}
+
+.prose .jb{margin-top:30px}.jb ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}.jb li{display:flex;min-width:0}
+.jb li>*{flex:1;min-width:0;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;min-height:56px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;line-height:1.45}
+.jb i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ai-soft);color:var(--ai-deep);font-weight:700;font-size:16px}.jb li b{color:var(--ai-deep);font-size:17px;margin-right:8px}.jb small{display:block;font-size:14px;color:var(--muted)}.jb em{font-style:normal;font-size:14px;font-weight:700;display:inline-block;white-space:nowrap}
+.jb a:hover{border-color:var(--ai)}.jb a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}.jb .now>*{border-style:dashed;border-color:var(--ai);background:var(--ai-soft)}.jb .now i{background:#fff}
+.jb .next>*{background:var(--ai);border-color:var(--ai)}.jb .next b,.jb .next small,.jb .next em{color:#fff}.jb .next a:hover{background:var(--ai-deep)}.jb-n{margin:12px 0 0}
+.jb{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin:0 0 20px}.jb h3{margin:0;font-size:21px}.jb p{margin:6px 0 0;font-size:16px}@media print{.jb{display:none}}
 </style>
 </head>
 <body>
@@ -172,7 +179,8 @@ main{padding-bottom:80px}
     <div class="page-head"><p class="eyebrow">Tools</p><h1>計算の道具</h1>
       <p class="lead">書類を書くとき、予定を立てるときに「ちょっと計算したい」を助ける、無料の道具です。登録はいりません。入力した数字・日付・文は、保存も送信もしません。</p></div>
     <h2 class="sec" id="tsukuru">小説・同人誌を作る人へ</h2>
-    <div class="cards">
+    <nav class="jb" aria-labelledby="h-jb"><h3 id="h-jb">本づくりの順番</h3><p>小説を1冊の本にする時に、道具を使う順番です。要る所だけ使ってもかまいません。</p><ol><li><a href="shimekiri.html"><i>1</i><span><b>執筆ペース</b><small>締切から、1日に書く字数</small></span></a></li><li><a href="suikou-check.html"><i>2</i><span><b>推敲</b><small>表記ゆれや、長い文</small></span></a></li><li><a href="ruby-henkan.html"><i>3</i><span><b>ルビ</b><small>ルビの印を外す・変える</small></span></a></li><li><a href="page-su.html"><i>4</i><span><b>ページ数</b><small>本にすると何ページか</small></span></a></li><li><a href="page-wari.html"><i>5</i><span><b>ページ割り（台割）</b><small>章の始まりと、白ページ</small></span></a></li><li><a href="hyoshi-size.html"><i>6</i><span><b>表紙</b><small>背幅から、原稿の大きさ</small></span></a></li><li><a href="hanpu-kakaku.html"><i>7</i><span><b>値段</b><small>値段と部数の決め方</small></span></a></li></ol><p class="jb-n">表紙の前に、印刷所の計算ページや表で「背幅」を調べます。<b>本文の紙・ページ数・判型・表紙の紙</b>をメモして持って行くと、迷わず入れられます。</p></nav>
+      <div class="cards">
       <article class="card">
         <span class="en">Pages</span>
         <h3><a href="page-su.html">小説の文字数・ページ数の計算</a></h3>

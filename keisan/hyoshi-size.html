@@ -148,7 +148,17 @@ main{padding-bottom:80px}
 @media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
 @media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
 .pt{width:100%;border-collapse:collapse;margin:10px 0 0}.pt th,.pt td{padding:9px 4px;border-bottom:1px dashed var(--line);text-align:right;font-weight:400;white-space:nowrap}.pt th:first-child{text-align:left;font-weight:700}.pt b{font-size:18px;color:var(--ai-deep)}
-.fig{margin:14px 0 0}.fig svg{display:block;width:100%;height:auto}.fig text{font-family:inherit;fill:#3a3226}.warn{margin:12px 0 0;padding:10px 12px;background:#fff6dc;border-radius:10px;font-size:15.5px}[hidden]{display:none!important}
+.fig{margin:14px 0 0}.fig svg{display:block;width:100%;max-width:600px;margin:0 auto;height:auto}.kt{list-style:none;margin:12px 0 0;padding:10px 14px;background:#f7f1e4;border-radius:12px;font-size:16px;line-height:1.7}@media(max-width:380px){.result .pt{font-size:16px}.result .pt th,.result .pt td{padding:9px 2px}.result .pt b{font-size:17px}}.fig text{font-family:inherit;fill:#3a3226}.warn{margin:12px 0 0;padding:10px 12px;background:#fff6dc;border-radius:10px;font-size:15.5px}[hidden]{display:none!important}
+.prose .jb{margin-top:30px}.jb ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}.jb li{display:flex;min-width:0}
+.jb li>*{flex:1;min-width:0;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;min-height:56px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;line-height:1.45}
+.jb i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ai-soft);color:var(--ai-deep);font-weight:700;font-size:16px}.jb li b{color:var(--ai-deep);font-size:17px;margin-right:8px}.jb small{display:block;font-size:14px;color:var(--muted)}.jb em{font-style:normal;font-size:14px;font-weight:700;display:inline-block;white-space:nowrap}
+.jb a:hover{border-color:var(--ai)}.jb a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}.jb .now>*{border-style:dashed;border-color:var(--ai);background:var(--ai-soft)}.jb .now i{background:#fff}
+.jb .next>*{background:var(--ai);border-color:var(--ai)}.jb .next b,.jb .next small,.jb .next em{color:#fff}.jb .next a:hover{background:var(--ai-deep)}.jb-n{margin:12px 0 0}
+html{scroll-padding-top:100px}.t[aria-invalid]{border-color:var(--warn)}.eyebrow{color:#ac3f25}
+textarea.t{display:block;width:100%;font:inherit;font-size:18px;line-height:1.8;padding:12px 14px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);resize:vertical}textarea.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.more{gap:2px}.more a{display:flex;align-items:center;min-height:44px}.ck{padding:7px 0;margin:6px 0 0}.lk{min-height:44px}.how.t2{margin:8px 0 0}
+.tsugi{margin:18px 0 0;max-width:860px}.tsugi a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 18px;border-radius:999px;background:var(--ai);color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.5}.tsugi a:hover{background:var(--ai-deep)}.tsugi a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}
+@media print{.jb,.tsugi{display:none}}
 </style>
 </head>
 <body>
@@ -171,15 +181,16 @@ main{padding-bottom:80px}
   <div class="wrap">
     <nav class="crumbs" aria-label="現在地"><a href="../index.html">ホーム</a><span>›</span><a href="index.html">計算の道具</a><span>›</span><b>同人誌の表紙サイズの計算（背幅・塗り足し・ピクセル）</b></nav>
     <div class="page-head"><p class="eyebrow">Cover</p><h1>同人誌の表紙サイズの計算（背幅・塗り足し・ピクセル）</h1>
-      <p class="lead">表4・背・表1をつなげた表紙は、何ミリ×何ミリ、何ピクセルで作ればいい？ 印刷所で調べた背幅を入れると、原稿の大きさと背の折り目の位置が出ます。</p></div>
+      <p class="lead">おもて・背・うらをつなげた1枚の表紙は、何ミリ×何ミリ、何ピクセルで作ればいい？ 印刷所で調べた背幅を入れると、原稿の大きさと背の折り目の位置が出ます。</p></div>
     <div class="tools">
       <section class="tool" aria-labelledby="h-hs1">
         <h2 id="h-hs1">原稿の大きさを出す</h2>
-        <p class="how">背幅は、ページ数と本文の紙で変わります。先に、使う印刷所の計算表で調べてください。</p>
+        <p class="how">先に、使う印刷所の計算ページや表で「背幅（本の厚み）」を調べます。<b>本文の紙・ページ数・判型・表紙の紙</b>をメモして持って行くと、迷わず入れられます。</p>
         <div class="row">
-          <div class="cell"><label class="f" for="hs-k">作るもの</label><select class="t" id="hs-k"><option value="hyoshi" selected>表紙（表4・背・表1）</option><option value="one">表1だけ</option><option value="cover">カバー（そでつき）</option><option value="obi">帯（そでつき）</option></select></div>
+          <div class="cell"><label class="f" for="hs-k">作るもの</label><select class="t" id="hs-k"><option value="hyoshi" selected>表紙（おもて・背・うら）</option><option value="one">おもて表紙だけ（表1）</option><option value="cover">カバー（そでつき）</option><option value="obi">帯（そでつき）</option></select></div>
           <div class="cell"><label class="f" for="hs-f">本の形</label><select class="t" id="hs-f"><option value="bunko" selected>文庫（A6）105×148</option><option value="shinsho">新書 105×173</option><option value="b6">B6 128×182</option><option value="a5">A5 148×210</option><option value="b5">B5 182×257</option><option value="free">自由に入れる</option></select></div>
         </div>
+        <ul class="kt"><li><b>表紙</b>：おもて・背・うらを、つなげて1枚で作る物</li><li><b>表1</b>：おもて表紙。題名を置く面</li><li><b>表4</b>：裏表紙。本を裏返した面</li><li><b>塗り足し</b>：紙を切る時のずれにそなえて、絵を外へ広げておく分</li><li><b>そで</b>：カバーや帯の、本の内側へ折り返す所</li></ul>
         <div class="row" id="hs-free" hidden><div class="cell" id="hs-w-c"><label class="f" for="hs-w">本のよこ（mm）</label><input class="t" type="text" id="hs-w" inputmode="decimal" autocomplete="off" value="105"></div><div class="cell" id="hs-h-c"><label class="f" for="hs-h">本のたて（mm）</label><input class="t" type="text" id="hs-h" inputmode="decimal" autocomplete="off" value="148"></div></div>
         <div class="row"><div class="cell" id="hs-s-c"><label class="f" for="hs-s">背幅（mm）</label><input class="t" type="text" id="hs-s" inputmode="decimal" autocomplete="off" value="8.5"></div><div class="cell" id="hs-b-c"><label class="f" for="hs-b">塗り足し（mm）</label><input class="t" type="text" id="hs-b" inputmode="decimal" autocomplete="off" value="3"></div></div>
         <div class="row"><div class="cell" id="hs-o-c"><label class="f" for="hs-o">そで（片方・mm）</label><input class="t" type="text" id="hs-o" inputmode="decimal" autocomplete="off" value="60"></div><div class="cell" id="hs-oh-c"><label class="f" for="hs-oh">帯のたて（mm）</label><input class="t" type="text" id="hs-oh" inputmode="decimal" autocomplete="off" value="50"></div></div>
@@ -195,6 +206,7 @@ main{padding-bottom:80px}
         <div class="result" id="hs-out2" aria-live="polite"></div>
       </section>
     </div>
+    <p class="tsugi"><a href="hanpu-kakaku.html">次は ⑦ 値段 →</a></p>
     <div class="prose">
       <h2>計算の式</h2>
       <ul>
@@ -207,13 +219,14 @@ main{padding-bottom:80px}
       <h2>入稿の前に確かめること</h2>
       <ul>
         <li><b>印刷所のテンプレートが先</b>：大きさや折り目の決め方は、印刷所で違うことがあります。1mmでも合わない時は、印刷所の案内に合わせてください。</li>
-        <li><b>カバーと帯</b>：紙の厚みの分だけ、背や表1を少し広げるように案内される場合があります。この計算には、その分を入れていません。</li>
+        <li><b>カバーと帯</b>：紙の厚みの分だけ、背やおもて表紙を少し広げるように案内される場合があります。この計算には、その分を入れていません。</li>
         <li><b>そでの長さ・帯のたて</b>：はじめに入っている数字は例です。印刷所で決まっている時は、その数字を入れてください。</li>
-        <li><b>左右の並び</b>：図は、表紙を外から見た並びです。右とじの本は表1の右がわに背があるので、開くと左が表1になります。左とじは右が表1です。印刷所のテンプレートと、左右も照らしてください。</li>
+        <li><b>左右の並び</b>：図は、表紙を外から見た並びです。右とじの本は、おもて表紙（表1）の右がわに背があるので、開くと左が表1、右が表4（裏表紙）になります。左とじは、右が表1です。印刷所のテンプレートと、左右も照らしてください。</li>
         <li><b>新書の大きさ</b>：印刷所で少し違います。105×173mmでない時は「自由に入れる」を使ってください。</li>
         <li><b>dpi</b>：カラーは350dpi、モノクロは600dpiを求められることが多いです。受け付ける数字は、入稿の案内で確かめてください。</li>
       </ul>
       <p>背幅の調べ方と、文字を置く位置は、<a href="../articles/doujinshi-sebaba-hyoshi.html">表紙の背幅と塗り足し</a>にまとめています。</p>
+      <nav class="jb" aria-labelledby="h-jb"><h2 id="h-jb">本づくりの順番</h2><p>小説を1冊の本にする時に、道具を使う順番です。要る所だけ使ってもかまいません。</p><ol><li><a href="shimekiri.html"><i>1</i><span><b>執筆ペース</b><small>締切から、1日に書く字数</small></span></a></li><li><a href="suikou-check.html"><i>2</i><span><b>推敲</b><small>表記ゆれや、長い文</small></span></a></li><li><a href="ruby-henkan.html"><i>3</i><span><b>ルビ</b><small>ルビの印を外す・変える</small></span></a></li><li><a href="page-su.html"><i>4</i><span><b>ページ数</b><small>本にすると何ページか</small></span></a></li><li><a href="page-wari.html"><i>5</i><span><b>ページ割り（台割）</b><small>章の始まりと、白ページ</small></span></a></li><li class="now"><span aria-current="page"><i>6</i><span><b>表紙</b><em>いまここ</em><small>背幅から、原稿の大きさ</small></span></span></li><li class="next"><a href="hanpu-kakaku.html"><i>7</i><span><b>値段</b><em>次はこれ →</em><small>値段と部数の決め方</small></span></a></li></ol><p class="jb-n">表紙の前に、印刷所の計算ページや表で「背幅」を調べます。<b>本文の紙・ページ数・判型・表紙の紙</b>をメモして持って行くと、迷わず入れられます。</p></nav>
       <h2>表紙を作る時に使うもの</h2>
       <div class="rel-cards">
         <div class="rel-card"><h3><a href="../items/shosetsu-hyoshi-lite.html">【無料お試し版】小説同人誌の表紙メーカー</a></h3><p>背幅を入れると、この大きさの表紙の画像を作れます（文庫・二重罫）</p></div>
@@ -254,6 +267,11 @@ document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new D
 </script>
 <script>
 (function(){'use strict';
+var WHY={};
+function yomu(id,o){var x=document.getElementById(id);x.removeAttribute('aria-invalid');var s=x.value.normalize('NFKC').trim().replace(/^¥\s*/,'').replace(o.u||/(?!)/,'').trim(),c=function(n){return n.toLocaleString('ja-JP')},p=o.n+'を、'+c(o.a)+'〜'+c(o.b)+'の数字で入れてください'+(o.z||'')+'。';WHY[id]='';
+if(o.k!==0&&/^\d{1,3}([, ]\d{3})+(\.\d+)?$/.test(s))s=s.replace(/[, ]/g,'');
+if((o.d?new RegExp('^\\d+(\\.\\d{1,'+o.d+'})?$'):/^\d+$/).test(s)&&+s>=o.a&&+s<=o.b)return +s;
+x.setAttribute('aria-invalid','true');WHY[id]=!s?o.n+'を入れてください'+(o.z||'')+'。':/[万千億]/.test(s)?o.n+'に「万」や「千」は使えません。60000 のように、数字だけで入れてください。':/^\d+[,、]\d+$/.test(s)?(o.d?o.n+'に「,」は使えません。小数は 7.2 のように、点「.」で入れてください。':o.n+'の「,」の場所が、3けたごとになっていません。'+p):/^\d+\.\d+$/.test(s)&&+s>=o.a&&+s<=o.b?(o.d?o.n+'の小数は、'+o.d+'けたまでにしてください。':o.n+'に小数は使えません。'+p):p;return NaN}
 var F={bunko:['文庫（A6）',105,148],shinsho:['新書',105,173],b6:['B6',128,182],a5:['A5',148,210],b5:['B5',182,257],free:['自由に入れる',0,0]};
 function r1(x){return Math.round(x*100+1e-7)/100}
 // 種類 k: hyoshi=表紙（表4・背・表1）, cover=カバー（そでつき）, obi=帯（そでつき・たてだけ別）, one=表1だけ
@@ -265,22 +283,26 @@ function dpiOf(pw,ph,mw,mh){return Math.min(pw/mw,ph/mh)*25.4}
 var $=function(i){return document.getElementById(i)},last=null;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function f(n){return n.toLocaleString('ja-JP',{maximumFractionDigits:2})}
-function num(id,a,b){var s=$(id).value.normalize('NFKC').replace(/[,\s]|mm$/g,'');return /^\d{1,6}(\.\d{1,2})?$/.test(s)&&+s>=a&&+s<=b?+s:NaN}
+function num(id,n,a,b){var p=id==='hs-pw'||id==='hs-ph';return yomu(id,{n:n,a:a,b:b,d:2,k:p?1:0,u:p?/(px|ピクセル)$/:/(mm|ミリ)$/,z:p?'':'（mm）'})}
 function err(b,m){b.textContent='';b.appendChild(el('p','err',m))}
-function fig(k,z,fo,bl,rt){var s=['<svg viewBox="0 0 '+z.w+' '+z.h+'" role="img" aria-label="原稿の図">','<rect width="'+z.w+'" height="'+z.h+'" fill="#f3d9cf"/>','<rect x="'+bl+'" y="'+bl+'" width="'+z.fw+'" height="'+z.fh+'" fill="#fff" stroke="#8a7a60" stroke-width=".6"/>'];
+// 図。名前は「表1」の下に「おもて」を添える。背は細いので、下へ線を引いて書く
+function fig(k,z,fo,bl,rt){var U=z.w/21,low=z.h+U*2.3,hs=k!=='one'&&num('hs-s','背幅',0,100)>0,s=['<svg viewBox="0 0 '+z.w+' '+(hs?low:z.h)+'" role="img" aria-label="原稿の図。'+(k==='one'?'おもて表紙だけ':'左から順に、'+(rt?'表1（おもて）・背・表4（裏表紙）':'表4（裏表紙）・背・表1（おもて）'))+'">','<rect width="'+z.w+'" height="'+z.h+'" fill="#f3d9cf"/>','<rect x="'+bl+'" y="'+bl+'" width="'+z.fw+'" height="'+z.fh+'" fill="#fff" stroke="#8a7a60" stroke-width=".6"/>'];
 fo.forEach(function(x){s.push('<path d="M'+x+' 0V'+z.h+'" stroke="#1f4e79" stroke-width=".6" stroke-dasharray="3 2"/>')});
-var e=[bl].concat(fo,[bl+z.fw]),n=k==='one'?['表1']:rt?['表1','背','表4']:['表4','背','表1'];if(k==='cover'||k==='obi')n=['そで'].concat(n,['そで']);if(n.length!==e.length-1)n=n.filter(function(x){return x!=='背'});
-n.forEach(function(t,i){var w=e[i+1]-e[i],q=Math.min(z.w/28,w/(t.length+.6));s.push('<text x="'+(e[i]+w/2)+'" y="'+(z.h/2+q/3)+'" font-size="'+q+'" text-anchor="middle">'+t+'</text>')});return s.join('')+'</svg>'}
+var e=[bl].concat(fo,[bl+z.fw]),A=['表1','おもて'],D=['表4','裏表紙'],S=['背'],n=k==='one'?[A]:rt?[A,S,D]:[D,S,A];if(k==='cover'||k==='obi')n=[['そで']].concat(n,[['そで']]);if(n.length!==e.length-1)n=n.filter(function(x){return x!==S});
+function tx(t,x,y,q){s.push('<text x="'+x+'" y="'+y+'" font-size="'+q+'" text-anchor="middle">'+t+'</text>')}
+n.forEach(function(t,i){var w=e[i+1]-e[i],x=e[i]+w/2,h=z.h/2;if(t===S){s.push('<path d="M'+x+' '+(z.h*.8)+'V'+(z.h+U*.8)+'" stroke="#8a4a2a" stroke-width=".8"/>');tx('背（せ）',x,z.h+U*1.9,U);return}
+var L=Math.max.apply(0,t.map(function(v){return v.length})),q=Math.min(U*1.15,w/(L+.4),z.h/(t.length*1.5));if(t.length===1)tx(t[0],x,h+q/3,q);else{tx(t[0],x,h-q*.2,q);tx(t[1],x,h+q*1.1,q)}});return s.join('')+'</svg>'}
 function one(){var b=$('hs-out'),k=$('hs-k').value,fm=$('hs-f').value,fl=k==='cover'||k==='obi';last=null;$('hs-fig').textContent='';
 $('hs-free').hidden=fm!=='free';$('hs-s-c').hidden=k==='one';$('hs-o-c').hidden=!fl;$('hs-oh-c').hidden=k!=='obi';$('hs-t').parentNode.hidden=k==='one';
-var w=fm==='free'?num('hs-w',30,500):F[fm][1],h=fm==='free'?num('hs-h',30,500):F[fm][2],sp=k==='one'?0:num('hs-s',0,100),bl=num('hs-b',0,20),so=fl?num('hs-o',10,300):0,oh=k==='obi'?num('hs-oh',10,500):0;
-var m=isNaN(w)||isNaN(h)?'本の大きさを、30〜500mmの数字で入れてください。':isNaN(sp)?'背幅を、0〜100mmの数字で入れてください（小数は2けたまで）。':isNaN(bl)?'塗り足しを、0〜20mmの数字で入れてください。':isNaN(so)?'そでを、10〜300mmの数字で入れてください。':isNaN(oh)?'帯のたてを、10〜500mmの数字で入れてください。':'';if(m){err(b,m);two();return}
+var w=fm==='free'?num('hs-w','本のよこ',30,500):F[fm][1],h=fm==='free'?num('hs-h','本のたて',30,500):F[fm][2],sp=k==='one'?0:num('hs-s','背幅',0,100),bl=num('hs-b','塗り足し',0,20),so=fl?num('hs-o','そで',10,300):0,oh=k==='obi'?num('hs-oh','帯のたて',10,500):0;
+var m=isNaN(w)?WHY['hs-w']:isNaN(h)?WHY['hs-h']:isNaN(sp)?WHY['hs-s']:isNaN(bl)?WHY['hs-b']:isNaN(so)?WHY['hs-o']:isNaN(oh)?WHY['hs-oh']:'';if(m){err(b,m);two();return}
 var z=size(k,w,h,sp,bl,so,oh),fo=folds(k,w,sp,bl,so);last=z;b.textContent='';b.appendChild(el('p','big',f(z.w)+' × '+f(z.h)+' mm'));b.appendChild(el('p','sub','よこ×たて・塗り足しこみ。下の表の px はピクセルです。切った後の仕上がりは '+f(z.fw)+' × '+f(z.fh)+' mm です。'));
 var t=el('table','pt'),tb=el('tbody');[[350,'350dpi'],[400,'400dpi'],[600,'600dpi']].forEach(function(d){var r=el('tr'),a=el('th','',d[1]),c=el('td');a.scope='row';r.appendChild(a);c.appendChild(el('b','',px(z.w,d[0])+' × '+px(z.h,d[0])));c.appendChild(document.createTextNode(' px'));r.appendChild(c);tb.appendChild(r)});t.appendChild(tb);b.appendChild(t);
 if(fo.length)b.appendChild(el('p','sub','折り目は、原稿の左の端から '+fo.map(f).join('mm・')+'mm（350dpiで '+fo.map(function(x){return px(x,350)}).join('・')+'ピクセル）の所です。'));
+if(sp>20)b.appendChild(el('p','warn','背幅が '+f(sp)+'mmの、とても厚い本です。小数点の打ちまちがいがないか、印刷所で調べた数と見くらべてください。'));
 if(k!=='one'&&sp>0&&sp<3.5)b.appendChild(el('p','warn','背が細いので、背の文字は折り目からずれて見えやすくなります。文字を入れられる幅は、印刷所の案内で確かめてください。'));
 $('hs-fig').innerHTML=fig(k,z,fo,bl,$('hs-t').value==='r');two()}
-function two(){var b=$('hs-out2'),p=num('hs-pw',1,999999),q=num('hs-ph',1,999999);if(!last)return err(b,'先に、上の原稿の大きさを入れてください。');if(!(p>0)||!(q>0))return err(b,'ピクセルの数を、数字で入れてください。');b.textContent='';var d=Math.round(dpiOf(p,q,last.w,last.h)),T=+$('hs-d').value,tr=p>=px(last.w,T)&&q>=px(last.h,T);b.appendChild(el('p','big','約 '+f(!tr&&d>=T?T-1:tr&&d<T?T:d)+' dpi'));
+function two(){var b=$('hs-out2'),p=num('hs-pw','絵のよこ',1,999999),q=num('hs-ph','絵のたて',1,999999);if(!last)return err(b,'先に、上の原稿の大きさを入れてください。');if(isNaN(p)||isNaN(q))return err(b,WHY['hs-pw']||WHY['hs-ph']);b.textContent='';var d=Math.round(dpiOf(p,q,last.w,last.h)),T=+$('hs-d').value,tr=p>=px(last.w,T)&&q>=px(last.h,T);b.appendChild(el('p','big','約 '+f(!tr&&d>=T?T-1:tr&&d<T?T:d)+' dpi'));
 b.appendChild(el('p','sub',(tr?T+'dpiに足りています。':T+'dpiには足りません。'+T+'dpiにするなら '+px(last.w,T)+' × '+px(last.h,T)+' ピクセルが要ります。')+'絵のたてよこの比が原稿と違う時は、はみ出す所が切れます。'))}
 ['hs-k','hs-f','hs-w','hs-h','hs-s','hs-b','hs-o','hs-oh','hs-t'].forEach(function(i){$(i).addEventListener('input',one)});['hs-pw','hs-ph','hs-d'].forEach(function(i){$(i).addEventListener('input',two)});one()})();
 </script>

@@ -147,11 +147,21 @@ main{padding-bottom:80px}
 .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px;color:#9fb0c2;font-family:var(--en)}
 @media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
 @media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
-textarea.t{width:100%;font:inherit;font-size:17px;line-height:1.8;padding:12px 14px;border:2px solid #c9bda6;border-radius:12px;background:#fff;color:var(--ink);height:260px;resize:vertical}textarea.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+#sk-i{height:260px}
 .sk-g{margin:20px 0 0;font-size:19px}.sk-g small{font-weight:400;font-size:15px;color:var(--muted)}
 details.sk{border:1px solid var(--line);border-radius:12px;margin:8px 0 0;background:#fff}details.sk summary{cursor:pointer;padding:12px 14px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}details.sk summary i{font-style:normal;font-weight:400;color:var(--muted);font-size:15px}
 .sk-b{padding:0 14px 14px}.sk-b p{margin:0 0 8px;font-size:15.5px}.sk-f{margin:10px 0 4px!important;font-weight:700}
-button.ex{display:block;width:100%;text-align:left;font:inherit;font-size:16px;line-height:1.6;padding:9px 10px;border:0;border-bottom:1px dashed var(--line);background:none;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}button.ex:hover,button.ex:focus-visible{background:#eef4fa}button.ex mark{background:#ffe59a;color:inherit;padding:0 1px}
+button.ex{display:block;min-height:44px;width:100%;text-align:left;font:inherit;font-size:16px;line-height:1.6;padding:9px 10px;border:0;border-bottom:1px dashed var(--line);background:none;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}button.ex:hover,button.ex:focus-visible{background:#eef4fa}button.ex mark{background:#ffe59a;color:inherit;padding:0 1px}
+.prose .jb{margin-top:30px}.jb ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}.jb li{display:flex;min-width:0}
+.jb li>*{flex:1;min-width:0;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;min-height:56px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;line-height:1.45}
+.jb i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ai-soft);color:var(--ai-deep);font-weight:700;font-size:16px}.jb li b{color:var(--ai-deep);font-size:17px;margin-right:8px}.jb small{display:block;font-size:14px;color:var(--muted)}.jb em{font-style:normal;font-size:14px;font-weight:700;display:inline-block;white-space:nowrap}
+.jb a:hover{border-color:var(--ai)}.jb a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}.jb .now>*{border-style:dashed;border-color:var(--ai);background:var(--ai-soft)}.jb .now i{background:#fff}
+.jb .next>*{background:var(--ai);border-color:var(--ai)}.jb .next b,.jb .next small,.jb .next em{color:#fff}.jb .next a:hover{background:var(--ai-deep)}.jb-n{margin:12px 0 0}
+html{scroll-padding-top:100px}.t[aria-invalid]{border-color:var(--warn)}.eyebrow{color:#ac3f25}
+textarea.t{display:block;width:100%;font:inherit;font-size:18px;line-height:1.8;padding:12px 14px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);resize:vertical}textarea.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.more{gap:2px}.more a{display:flex;align-items:center;min-height:44px}.ck{padding:7px 0;margin:6px 0 0}.lk{min-height:44px}.how.t2{margin:8px 0 0}
+.tsugi{margin:18px 0 0;max-width:860px}.tsugi a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 18px;border-radius:999px;background:var(--ai);color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.5}.tsugi a:hover{background:var(--ai-deep)}.tsugi a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}
+@media print{.jb,.tsugi{display:none}}
 </style>
 </head>
 <body>
@@ -190,6 +200,7 @@ button.ex{display:block;width:100%;text-align:left;font:inherit;font-size:16px;l
         <div id="sk-o"></div>
       </section>
     </div>
+    <p class="tsugi"><a href="ruby-henkan.html">次は ③ ルビ →</a></p>
     <div class="prose">
       <h2>調べること</h2>
       <ul>
@@ -201,6 +212,7 @@ button.ex{display:block;width:100%;text-align:left;font:inherit;font-size:16px;l
       <h2>出てきた所を、全部直さなくてよい</h2>
       <p>並ぶのは「見直す候補」で、まちがいとは限りません。人物ごとに「僕」と「ぼく」を分けている、「駅まで行く」と「続けていく」のように意味で書き分けている、わざと同じ文末を重ねている、という時は、そのままで大丈夫です。見つけられない誤字や表記ゆれもあります。最後は、声に出して読むか、ほかの人に読んでもらってください。</p>
       <p>記号の使い方は、小説でよく見る形に合わせています。応募する賞や出版社、サイトに決まりがある時は、そちらを優先してください。</p>
+      <nav class="jb" aria-labelledby="h-jb"><h2 id="h-jb">本づくりの順番</h2><p>小説を1冊の本にする時に、道具を使う順番です。要る所だけ使ってもかまいません。</p><ol><li><a href="shimekiri.html"><i>1</i><span><b>執筆ペース</b><small>締切から、1日に書く字数</small></span></a></li><li class="now"><span aria-current="page"><i>2</i><span><b>推敲</b><em>いまここ</em><small>表記ゆれや、長い文</small></span></span></li><li class="next"><a href="ruby-henkan.html"><i>3</i><span><b>ルビ</b><em>次はこれ →</em><small>ルビの印を外す・変える</small></span></a></li><li><a href="page-su.html"><i>4</i><span><b>ページ数</b><small>本にすると何ページか</small></span></a></li><li><a href="page-wari.html"><i>5</i><span><b>ページ割り（台割）</b><small>章の始まりと、白ページ</small></span></a></li><li><a href="hyoshi-size.html"><i>6</i><span><b>表紙</b><small>背幅から、原稿の大きさ</small></span></a></li><li><a href="hanpu-kakaku.html"><i>7</i><span><b>値段</b><small>値段と部数の決め方</small></span></a></li></ol><p class="jb-n">表紙の前に、印刷所の計算ページや表で「背幅」を調べます。<b>本文の紙・ページ数・判型・表紙の紙</b>をメモして持って行くと、迷わず入れられます。</p></nav>
       <h2>推敲の順番</h2>
       <p>文や表記は、場面を足したり削ったりしたあとに見ると、二度手間になりません。くわしくは<a href="../articles/shosetsu-suikou-junban.html">小説の推敲のやり方</a>へ。</p>
       <div class="rel-cards">
@@ -331,6 +343,8 @@ function bun(s,min,lng){var S=sents(s),o={runs:[],longs:[],heads:[],no:[],n:0},c
 var pre=null;S.forEach(function(x){if(!x){pre=null;end();return}o.n++;var m=/(です|ます|ました|でした|ない|た|だ|る|う|い)。$/.exec(x.t),k=m?m[1]:'';if(k==='ました'||k==='でした')k='た';if(k&&k===key)cur.push([x.i,x.n]);else{end();if(k){key=k;cur=[[x.i,x.n]]}}
 if(Array.from(x.t).length>=lng)o.longs.push([x.i,x.n,Array.from(x.t).length]);var h=(/^(そして|しかし|だが|でも|それから|すると|けれど|だから|また|[^\s、。「」『』（）]{1,6}?[はがも])/.exec(x.t)||[])[1]||'';if(h&&h===pre)o.heads.push([x.i,h.length]);pre=h});end();o.runs.sort(function(a,b){return b.h.length-a.h.length});o.longs.sort(function(a,b){return b[2]-a[2]});
 o.no=hits(s,'(?:[^の。、！？「」『』\\s]{1,6}の){4,}');return o}
+// ルビと傍点の印を外す（page-su/calc.js と同じ物）
+function clean(s){return s.replace(/\r\n?/g,'\n').replace(/<rp>[^<]*<\/rp>|<rt>[^<]*<\/rt>|<\/?(?:ruby|rb)>/gi,'').replace(/\[\[rb:\s*([^\]>\n]+?)\s*>[^\]\n]*\]\]/g,'$1').replace(/[｜|]([^｜|《》（）()\n]{1,20})[（(][ぁ-ゖァ-ヺー・\s]+[）)]/g,'$1').replace(/［＃[^］\n]*］/g,'').replace(/《《([^》\n]*)》》/g,'$1').replace(/[｜|]([^｜|《\n]+)《[^》\n]*》/g,'$1').replace(/([\u3400-\u9fff々〆ヶ])《[ぁ-ゖァ-ヺー・\s]+》/g,'$1')}
 var $=function(i){return document.getElementById(i)},MAX=50;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function f(n){return n.toLocaleString('ja-JP')}
@@ -342,7 +356,7 @@ function box(o,t,sub,note,fill){var d=el('details','sk'),s=el('summary','',t+' '
 function group(o,t,n){var h=el('h3','sk-g',t+' ');h.appendChild(el('small','',n?f(n)+(t==='表記ゆれ'?'組':'種類'):'見つかりませんでした'));o.appendChild(h)}
 function go(){var s=$('sk-i').value,r=$('sk-r'),o=$('sk-o');r.textContent='';o.textContent='';$('sk-n').hidden=true;if(!s.trim()){r.appendChild(el('p','sub','本文を貼って「調べる」を押すと、ここに結果が出ます。'));return}
 var y=yure(s),k=kigo(s),b=bun(s,+$('sk-m').value,+$('sk-l').value),m=(b.runs.length?1:0)+(b.longs.length?1:0)+(b.heads.length?1:0)+(b.no.length?1:0);
-r.appendChild(el('p','big',y.length+k.length+m?'見直す候補があります':'候補は見つかりませんでした'));r.appendChild(el('p','sub',f(Array.from(s.replace(/\s/g,'')).length)+'字を調べました。'+(y.length+k.length+m?'表記ゆれ '+y.length+'組・記号 '+k.length+'種類・文の形 '+m+'種類。下の題を押すと、場所が並びます。':'')));
+r.appendChild(el('p','big',y.length+k.length+m?'見直す候補があります':'候補は見つかりませんでした'));var cn=function(x){return Array.from(x.replace(/\s/g,'')).length},c0=cn(s),c1=cn(clean(s));r.appendChild(el('p','sub',f(c1)+'字を調べました'+(c1<c0?'（ルビと傍点の印は、字数に入れていません）':'')+'。'+(y.length+k.length+m?'表記ゆれ '+y.length+'組・記号 '+k.length+'種類・文の形 '+m+'種類。下の題を押すと、場所が並びます。':'')));
 group(o,'表記ゆれ',y.length);y.forEach(function(w){box(o,w.forms.map(function(x){return x.n}).join('／'),w.forms.map(function(x){return x.n+' '+f(x.h.length)}).join('・'),w.note,function(q){w.forms.slice().sort(function(a,b){return a.h.length-b.h.length}).forEach(function(x){q.appendChild(el('p','sk-f',x.n+'（'+f(x.h.length)+'か所）'));exs(q,s,x.h)})})});
 group(o,'記号と打ちまちがい',k.length);k.forEach(function(w){box(o,w.name,f(w.h.length)+'か所',w.note,function(q){exs(q,s,w.h)})});
 group(o,'文の形',m);
