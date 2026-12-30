@@ -7,9 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <title>計算の道具｜ひなが堂</title>
-<meta name="description" content="ひなが堂の無料の計算の道具。和暦、年齢と学年、日数と営業日、○か月後の日付、消費税、割り勘、時給、日割り、ローンの返済額、時間、パーセント、単位の換算。登録なし。">
+<meta name="description" content="ひなが堂の無料の計算の道具。小説のページ数、ルビの変換、推敲、執筆ペース、同人誌の表紙サイズと頒布価格。和暦、年齢と学年、日数と営業日、○か月後の日付、消費税、割り勘、時給、日割り、ローンの返済額、時間、パーセント、単位の換算。登録なし。">
 <meta property="og:title" content="計算の道具｜ひなが堂">
-<meta property="og:description" content="ひなが堂の無料の計算の道具。和暦、年齢と学年、日数と営業日、○か月後の日付、消費税、割り勘、時給、日割り、ローンの返済額、時間、パーセント、単位の換算。登録なし。">
+<meta property="og:description" content="ひなが堂の無料の計算の道具。小説のページ数、ルビの変換、推敲、執筆ペース、同人誌の表紙サイズと頒布価格。和暦、年齢と学年、日数と営業日、○か月後の日付、消費税、割り勘、時給、日割り、ローンの返済額、時間、パーセント、単位の換算。登録なし。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://hinagado.github.io/assets/img/og.jpg">
 <meta property="og:site_name" content="ひなが堂">
@@ -129,9 +129,9 @@ details.hol summary{cursor:pointer;font-weight:700;color:var(--ai);min-height:44
 @media (max-width:900px){.cards{grid-template-columns:1fr}}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
 .card .en{font-family:var(--en);font-style:italic;color:var(--shu);font-size:14px;letter-spacing:.14em}
-.card h2{margin:0;font-size:21px}
-.card h2 a{text-decoration:none;color:inherit}
-.card h2 a:hover{text-decoration:underline}
+.card h3{margin:0;font-size:21px}
+.card h3 a{text-decoration:none;color:inherit}
+.card h3 a:hover{text-decoration:underline}
 .card p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
 .card .go{margin-top:10px;font-weight:700}
 main{padding-bottom:80px}
@@ -147,6 +147,7 @@ main{padding-bottom:80px}
 .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px;color:#9fb0c2;font-family:var(--en)}
 @media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
 @media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
+.sec{font-family:var(--round);color:var(--ai-deep);font-size:clamp(22px,5vw,28px);margin:34px 0 14px;scroll-margin-top:90px}.sec:first-of-type{margin-top:10px}
 </style>
 </head>
 <body>
@@ -169,109 +170,119 @@ main{padding-bottom:80px}
   <div class="wrap">
     <nav class="crumbs" aria-label="現在地"><a href="../index.html">ホーム</a><span>›</span><b>計算の道具</b></nav>
     <div class="page-head"><p class="eyebrow">Tools</p><h1>計算の道具</h1>
-      <p class="lead">書類を書くとき、予定を立てるときに「ちょっと計算したい」を助ける、無料の道具です。登録はいりません。入力した数字や日付は保存も送信もしません。</p></div>
+      <p class="lead">書類を書くとき、予定を立てるときに「ちょっと計算したい」を助ける、無料の道具です。登録はいりません。入力した数字・日付・文は、保存も送信もしません。</p></div>
+    <h2 class="sec" id="tsukuru">小説・同人誌を作る人へ</h2>
     <div class="cards">
       <article class="card">
-        <span class="en">Calendar</span>
-        <h2><a href="wareki.html">和暦と西暦の早見・変換</a></h2>
-        <p>西暦と和暦（明治・大正・昭和・平成・令和）を日付ごと変換。改元の日の境目と「元年」もわかる早見表つき。</p>
-        <a class="go" href="wareki.html">使う（無料） →</a>
-      </article>
-      <article class="card">
-        <span class="en">Age</span>
-        <h2><a href="nenrei.html">年齢の早見表と厄年の目安</a></h2>
-        <p>生まれ年から今年の満年齢・数え年・干支・学年がわかる早見表。厄年の目安（一般的な例）も。</p>
-        <a class="go" href="nenrei.html">使う（無料） →</a>
-      </article>
-      <article class="card">
-        <span class="en">Days</span>
-        <h2><a href="nissu.html">日数の計算（○日後・営業日）</a></h2>
-        <p>2つの日付の間の日数、○日後・○日前、土日と祝日を除いた営業日を数えます。祝日は2026〜2027年。</p>
-        <a class="go" href="nissu.html">使う（無料） →</a>
-      </article>
-      <article class="card">
-        <span class="en">Tax</span>
-        <h2><a href="shohizei.html">消費税の計算（税込・税抜）</a></h2>
-        <p>税抜から税込、税込から税抜と消費税額を計算。10%と8%（軽減税率）、1円未満の切り捨て・四捨五入・切り上げを選べます。</p>
-        <a class="go" href="shohizei.html">使う（無料） →</a>
-      </article>
-      <article class="card">
-        <span class="en">Split</span>
-        <h2><a href="warikan.html">割り勘の計算（端数の分け方）</a></h2>
-        <p>合計と人数から1人いくらかを計算。100円単位などで集めるときの余りや、幹事さんが端数を調整する金額もすぐ出ます。</p>
-        <a class="go" href="warikan.html">使う（無料） →</a>
-      </article>
-      <article class="card">
-        <span class="en">Wage</span>
-        <h2><a href="jikyu.html">時給から月収・年収の計算</a></h2>
-        <p>時給と働く時間・日数から、日給・週・月・年の収入（額面）を計算。目標の月収に必要な時給も出せます。</p>
-        <a class="go" href="jikyu.html">使う（無料） →</a>
-      </article>
-      <article class="card">
-        <span class="en">Pro rata</span>
-        <h2><a href="hiwari.html">日割り計算（家賃・月額）</a></h2>
-        <p>家賃や月謝などの月額を日割りで計算。入居・退去の月に、その月の日数・30日・365日のどれで割るかを選べます。</p>
-        <a class="go" href="hiwari.html">使う（無料） →</a>
-      </article>
-      <article class="card">
-        <span class="en">Percent</span>
-        <h2><a href="percent.html">パーセントの計算（割引・増減）</a></h2>
-        <p>○％引きの値段、AはBの何％か、何％増えた・減ったか、○の○％を計算。2割引・半額などの割引の確かめに。</p>
-        <a class="go" href="percent.html">使う（無料） →</a>
-      </article>
-      <article class="card">
-        <span class="en">Units</span>
-        <h2><a href="tani.html">単位の換算（インチ・ポンド・℉）</a></h2>
-        <p>cmとインチ・フィート、kgとポンド・オンス、セ氏とカ氏の温度を換算。身長の○フィート○インチにも直せます。</p>
-        <a class="go" href="tani.html">使う（無料） →</a>
-      </article>
-      <article class="card">
-        <span class="en">Months</span>
-        <h2><a href="kagetsu.html">○か月後・○年後の日付と曜日</a></h2>
-        <p>ある日から○か月後・○年後・○週間後（前）の日付と曜日を計算。月末の日の扱いと、1〜12か月後の早見表つき。</p>
-        <a class="go" href="kagetsu.html">使う（無料） →</a>
-      </article>
-      <article class="card">
-        <span class="en">Loan</span>
-        <h2><a href="loan.html">ローンの毎月の返済額（元利均等）</a></h2>
-        <p>借りる金額・年の金利・返す年数から、元利均等返済の毎月の返済額、返す金額の合計と利息、1年ごとの残りの目安を計算します。</p>
-        <a class="go" href="loan.html">使う（無料） →</a>
-      </article>
-      <article class="card">
-        <span class="en">Time</span>
-        <h2><a href="jikan.html">時間の計算（何時間何分・時刻の足し算）</a></h2>
-        <p>何時から何時まで何時間か（休けい・日またぎも）、時刻の○時間後、時間の合計、1時間45分＝1.75時間の言いかえを計算します。</p>
-        <a class="go" href="jikan.html">使う（無料） →</a>
-      </article>
-      <article class="card">
         <span class="en">Pages</span>
-        <h2><a href="page-su.html">小説の文字数・ページ数の計算</a></h2>
+        <h3><a href="page-su.html">小説の文字数・ページ数の計算</a></h3>
         <p>小説の本文を貼ると、文庫・新書・B6・A5で何ページになるかを計算。字数だけの見積もりと、ページ数からの逆算もできます。</p>
         <a class="go" href="page-su.html">使う（無料） →</a>
       </article>
       <article class="card">
         <span class="en">Cover</span>
-        <h2><a href="hyoshi-size.html">同人誌の表紙サイズの計算</a></h2>
+        <h3><a href="hyoshi-size.html">同人誌の表紙サイズの計算</a></h3>
         <p>判型と背幅から、表紙・カバー・帯の原稿の大きさをミリとピクセルで計算。背の折り目の位置も出ます。</p>
         <a class="go" href="hyoshi-size.html">使う（無料） →</a>
       </article>
       <article class="card">
         <span class="en">Ruby</span>
-        <h2><a href="ruby-henkan.html">小説のルビ・傍点の書き方を変換</a></h2>
+        <h3><a href="ruby-henkan.html">小説のルビ・傍点の書き方を変換</a></h3>
         <p>なろう・カクヨム・pixiv などの間で、ルビと傍点の書き方をまとめて変えます。ルビを外した文も作れます。</p>
         <a class="go" href="ruby-henkan.html">使う（無料） →</a>
       </article>
       <article class="card">
         <span class="en">Check</span>
-        <h2><a href="suikou-check.html">小説の推敲チェック</a></h2>
+        <h3><a href="suikou-check.html">小説の推敲チェック</a></h3>
         <p>本文を貼ると、「出来る／できる」などの表記ゆれ、同じ文末の続き、記号の使い方、長い文を探します。</p>
         <a class="go" href="suikou-check.html">使う（無料） →</a>
       </article>
       <article class="card">
         <span class="en">Deadline</span>
-        <h2><a href="shimekiri.html">執筆ペースの計算</a></h2>
+        <h3><a href="shimekiri.html">執筆ペースの計算</a></h3>
         <p>締切・目標の字数・書ける曜日から、1日に何字書けば間に合うかと、週ごとの目標の日付を出します。</p>
         <a class="go" href="shimekiri.html">使う（無料） →</a>
+      </article>
+      <article class="card">
+        <span class="en">Price</span>
+        <h3><a href="hanpu-kakaku.html">同人誌の頒布価格と部数の計算</a></h3>
+        <p>印刷費と部数と値段から、何冊で印刷費が戻るかと、残った時の差し引きを、会場と通販で出します。</p>
+        <a class="go" href="hanpu-kakaku.html">使う（無料） →</a>
+      </article>
+    </div>
+    <h2 class="sec" id="kurashi">くらしと仕事の計算</h2>
+    <div class="cards">
+      <article class="card">
+        <span class="en">Calendar</span>
+        <h3><a href="wareki.html">和暦と西暦の早見・変換</a></h3>
+        <p>西暦と和暦（明治・大正・昭和・平成・令和）を日付ごと変換。改元の日の境目と「元年」もわかる早見表つき。</p>
+        <a class="go" href="wareki.html">使う（無料） →</a>
+      </article>
+      <article class="card">
+        <span class="en">Age</span>
+        <h3><a href="nenrei.html">年齢の早見表と厄年の目安</a></h3>
+        <p>生まれ年から今年の満年齢・数え年・干支・学年がわかる早見表。厄年の目安（一般的な例）も。</p>
+        <a class="go" href="nenrei.html">使う（無料） →</a>
+      </article>
+      <article class="card">
+        <span class="en">Days</span>
+        <h3><a href="nissu.html">日数の計算（○日後・営業日）</a></h3>
+        <p>2つの日付の間の日数、○日後・○日前、土日と祝日を除いた営業日を数えます。祝日は2026〜2027年。</p>
+        <a class="go" href="nissu.html">使う（無料） →</a>
+      </article>
+      <article class="card">
+        <span class="en">Tax</span>
+        <h3><a href="shohizei.html">消費税の計算（税込・税抜）</a></h3>
+        <p>税抜から税込、税込から税抜と消費税額を計算。10%と8%（軽減税率）、1円未満の切り捨て・四捨五入・切り上げを選べます。</p>
+        <a class="go" href="shohizei.html">使う（無料） →</a>
+      </article>
+      <article class="card">
+        <span class="en">Split</span>
+        <h3><a href="warikan.html">割り勘の計算（端数の分け方）</a></h3>
+        <p>合計と人数から1人いくらかを計算。100円単位などで集めるときの余りや、幹事さんが端数を調整する金額もすぐ出ます。</p>
+        <a class="go" href="warikan.html">使う（無料） →</a>
+      </article>
+      <article class="card">
+        <span class="en">Wage</span>
+        <h3><a href="jikyu.html">時給から月収・年収の計算</a></h3>
+        <p>時給と働く時間・日数から、日給・週・月・年の収入（額面）を計算。目標の月収に必要な時給も出せます。</p>
+        <a class="go" href="jikyu.html">使う（無料） →</a>
+      </article>
+      <article class="card">
+        <span class="en">Pro rata</span>
+        <h3><a href="hiwari.html">日割り計算（家賃・月額）</a></h3>
+        <p>家賃や月謝などの月額を日割りで計算。入居・退去の月に、その月の日数・30日・365日のどれで割るかを選べます。</p>
+        <a class="go" href="hiwari.html">使う（無料） →</a>
+      </article>
+      <article class="card">
+        <span class="en">Percent</span>
+        <h3><a href="percent.html">パーセントの計算（割引・増減）</a></h3>
+        <p>○％引きの値段、AはBの何％か、何％増えた・減ったか、○の○％を計算。2割引・半額などの割引の確かめに。</p>
+        <a class="go" href="percent.html">使う（無料） →</a>
+      </article>
+      <article class="card">
+        <span class="en">Units</span>
+        <h3><a href="tani.html">単位の換算（インチ・ポンド・℉）</a></h3>
+        <p>cmとインチ・フィート、kgとポンド・オンス、セ氏とカ氏の温度を換算。身長の○フィート○インチにも直せます。</p>
+        <a class="go" href="tani.html">使う（無料） →</a>
+      </article>
+      <article class="card">
+        <span class="en">Months</span>
+        <h3><a href="kagetsu.html">○か月後・○年後の日付と曜日</a></h3>
+        <p>ある日から○か月後・○年後・○週間後（前）の日付と曜日を計算。月末の日の扱いと、1〜12か月後の早見表つき。</p>
+        <a class="go" href="kagetsu.html">使う（無料） →</a>
+      </article>
+      <article class="card">
+        <span class="en">Loan</span>
+        <h3><a href="loan.html">ローンの毎月の返済額（元利均等）</a></h3>
+        <p>借りる金額・年の金利・返す年数から、元利均等返済の毎月の返済額、返す金額の合計と利息、1年ごとの残りの目安を計算します。</p>
+        <a class="go" href="loan.html">使う（無料） →</a>
+      </article>
+      <article class="card">
+        <span class="en">Time</span>
+        <h3><a href="jikan.html">時間の計算（何時間何分・時刻の足し算）</a></h3>
+        <p>何時から何時まで何時間か（休けい・日またぎも）、時刻の○時間後、時間の合計、1時間45分＝1.75時間の言いかえを計算します。</p>
+        <a class="go" href="jikan.html">使う（無料） →</a>
       </article>
     </div>
   </div>

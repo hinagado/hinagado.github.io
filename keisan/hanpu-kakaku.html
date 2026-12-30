@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src https://script.google.com https://script.googleusercontent.com">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>同人誌の頒布価格と部数の計算｜ひなが堂</title>
+<meta name="description" content="印刷費・部数・値段を入れると、何冊で印刷費が戻るか、残った時にいくら足りないかが出ます。会場と通販（手数料を引いた後）を並べて計算。登録なし・無料。">
+<meta property="og:title" content="同人誌の頒布価格と部数の計算｜ひなが堂">
+<meta property="og:description" content="印刷費・部数・値段を入れると、何冊で印刷費が戻るか、残った時にいくら足りないかが出ます。会場と通販（手数料を引いた後）を並べて計算。登録なし・無料。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hinagado.github.io/assets/img/og.jpg">
+<meta property="og:site_name" content="ひなが堂">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://hinagado.github.io/keisan/hanpu-kakaku.html">
+<meta property="og:url" content="https://hinagado.github.io/keisan/hanpu-kakaku.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://hinagado.github.io/"}, {"@type": "ListItem", "position": 2, "name": "計算の道具", "item": "https://hinagado.github.io/keisan/"}, {"@type": "ListItem", "position": 3, "name": "同人誌の頒布価格と部数の計算"}]}</script>
+<meta name="theme-color" content="#24466b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='42' height='42' aria-hidden='true' focusable='false'%3E%3Crect x='12' y='12' width='96' height='96' rx='30' fill='%23fffbf4' stroke='%2324466b' stroke-width='9'/%3E%3Ccircle cx='45' cy='62' r='5.2' fill='%2324466b'/%3E%3Ccircle cx='75' cy='62' r='5.2' fill='%2324466b'/%3E%3Cpath d='M53.5 71 Q60 77 66.5 71' fill='none' stroke='%2324466b' stroke-width='4.2' stroke-linecap='round'/%3E%3Cellipse cx='33.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3Cellipse cx='86.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+:root{--ai:#24466b;--ai-deep:#172f4b;--ai-soft:#e4ebf2;--kinari:#f6efe2;--paper:#fffbf4;--shu:#d9573a;--ink:#2b2a28;--muted:#6e675c;--line:#e6dccb;--pale:#fff8d6;--ok:#2f7a4f;--warn:#b5462a;
+  --jp:"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  --round:"BIZ UDPGothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  --en:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kinari);color:var(--ink);font-family:var(--jp);font-size:18px;line-height:1.85;letter-spacing:.02em}
+a{color:var(--ai)}
+h1,h2,h3{font-family:var(--round);font-weight:700;line-height:1.5;color:var(--ai-deep);letter-spacing:.04em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+.grid-bg{background-image:linear-gradient(rgba(36,70,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(36,70,107,.045) 1px,transparent 1px);background-size:28px 28px}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:50}
+/* ヘッダー（HP と同じ形） */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,251,244,.95);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;position:relative}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.logo svg{flex:none}
+.logo b{font-family:var(--round);font-size:23px;color:var(--ai);letter-spacing:.12em;line-height:1.2}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;line-height:1.2}
+.gnav{display:flex;gap:6px}
+.gnav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;padding:8px 14px;border-radius:999px}
+.gnav a:hover,.gnav a[aria-current="page"]{background:var(--ai);color:var(--kinari)}
+.menu-btn{display:none;font:inherit;background:none;border:1.5px solid var(--ai);color:var(--ai);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;white-space:nowrap;font-size:16px}
+@media (max-width:760px){.menu-btn{display:block}.gnav{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 16px 18px;display:none}.gnav.open{display:flex}.gnav a{padding:14px 16px;font-size:17px}}
+@media (max-width:440px){.logo small{display:none}.logo b{font-size:21px}}
+/* 見出し */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;color:var(--muted);padding-top:24px}
+.crumbs b{font-weight:500}
+.page-head{padding:20px 0 24px}
+.page-head h1{font-size:clamp(26px,4.4vw,38px);margin:0;overflow-wrap:anywhere}
+.eyebrow{font-family:var(--en);font-style:italic;color:var(--shu);font-size:15px;letter-spacing:.18em;display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--shu)}
+.lead{color:var(--muted);max-width:720px;margin:12px 0 0}
+/* 道具のカード */
+.tools{display:grid;gap:22px;max-width:860px}
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 26px;min-width:0}
+.tool h2{font-size:22px;margin:0 0 6px;padding-left:12px;border-left:5px solid var(--shu)}
+.tool .how{color:var(--muted);font-size:15.5px;margin:0 0 14px}
+@media (max-width:600px){.tool{padding:20px 16px;border-radius:18px}}
+.f{display:block;font-weight:700;color:var(--ai-deep);margin:12px 0 4px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row>.cell{flex:1 1 230px;min-width:0}
+input.t,select.t{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);min-height:52px}
+select.t{background:var(--pale)}
+input.t:focus,select.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:16.5px;cursor:pointer}
+.chk input{width:24px;height:24px;margin:3px 0 0;flex:none;accent-color:var(--ai)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 0;min-width:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;border:2px solid var(--ai);border-radius:12px;padding:10px 6px;font-weight:700;color:var(--ai);background:#fff;cursor:pointer;line-height:1.3;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seg span small{font-size:13px;font-weight:500}
+.seg input:checked+span{background:var(--ai);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #9cc0e6}
+.btn{appearance:none;font:inherit;font-weight:700;border-radius:999px;border:2px solid var(--ai);background:#fff;color:var(--ai);padding:8px 16px;cursor:pointer;min-height:44px;font-size:16px}
+.btn:hover{background:var(--ai-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.result{background:#fff;border:3px solid var(--ai);border-radius:18px;padding:14px 18px;margin:16px 0 0;min-width:0}
+.result .big{font-family:var(--round);font-size:clamp(24px,6vw,32px);font-weight:700;color:var(--ai-deep);line-height:1.4;margin:0;overflow-wrap:anywhere}
+.result .big small{font-size:.6em;color:var(--muted);font-weight:700}
+.result .sub{margin:6px 0 0;color:var(--ink);font-size:16.5px;overflow-wrap:anywhere}
+.result .err{color:var(--warn);font-weight:700;margin:0}
+.result .warn{color:var(--warn);font-weight:700;margin:8px 0 0;font-size:16px}
+.facts{list-style:none;margin:6px 0 0;padding:0}
+.facts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:1px dashed var(--line);padding:8px 0}
+.facts li:last-child{border-bottom:0}
+.facts li span{color:var(--muted);font-size:16px}
+.facts li b{font-size:19px;color:var(--ai-deep);overflow-wrap:anywhere;text-align:right}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0}
+.privacy{font-size:14.5px;color:var(--ok);font-weight:700;margin:10px 0 0}
+/* 表 */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.table-wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
+table.hy{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+.hy th,.hy td{border-bottom:1px solid #eee5d6;padding:8px 8px;text-align:left;vertical-align:top}
+.hy thead th{position:sticky;top:0;background:var(--ai);color:var(--kinari);font-weight:700;z-index:1;font-size:14.5px}
+.hy td.num{text-align:right;white-space:nowrap}
+.hy tr.now td{background:#fff1b8;font-weight:700}
+.hy tr.kaigen td{background:#eef3f8}
+.hy tr.now.kaigen td{background:#fff1b8}
+.hy .two{display:block;font-size:14px;color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:0 8px;margin:1px 2px 1px 0;border:1.5px solid var(--shu);color:var(--shu);white-space:nowrap}
+.tag.hon{background:var(--shu);color:#fff}
+@media (max-width:420px){table.hy{font-size:14.5px}.hy th,.hy td{padding:7px 5px}}
+/* 説明の枠（HP の .prose に合わせる） */
+.prose{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 30px;margin:28px 0 0;max-width:860px;overflow-wrap:anywhere}
+.prose h2{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--shu)}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{color:#47433c}
+.prose ul{padding-left:1.3em}
+.prose .table-wrap{max-height:none;margin:10px 0}
+@media (max-width:600px){.prose{padding:22px 16px;border-radius:18px}}
+.src-list{font-size:14.5px;line-height:1.75;padding-left:1.2em}
+.src-list li{margin:8px 0}
+.rel-cards{display:grid;gap:14px;margin-top:14px}
+.rel-card{background:var(--kinari);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.rel-card h3{margin:0;font-size:18px}
+.rel-card h3 a{text-decoration:none}
+.rel-card h3 a:hover{text-decoration:underline}
+.prose .rel-card p{margin:2px 0 0;font-size:15.5px;color:var(--muted)}
+.more{list-style:none;padding:0;display:grid;gap:8px}
+.more a{font-weight:700}
+details.hol{margin:14px 0 0}
+details.hol summary{cursor:pointer;font-weight:700;color:var(--ai);min-height:44px;display:flex;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1120px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.card .en{font-family:var(--en);font-style:italic;color:var(--shu);font-size:14px;letter-spacing:.14em}
+.card h2{margin:0;font-size:21px}
+.card h2 a{text-decoration:none;color:inherit}
+.card h2 a:hover{text-decoration:underline}
+.card p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
+.card .go{margin-top:10px;font-weight:700}
+main{padding-bottom:80px}
+/* フッター（HP と同じ形） */
+.site-footer{background:var(--ai-deep);color:#d9e0e8;padding:56px 0 28px}
+.site-footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.site-footer .logo b{color:var(--kinari)}
+.site-footer .logo small{color:#aebccb}
+.site-footer p{font-size:14px;line-height:1.9;margin:16px 0 0;color:#c4cfdb}
+.fnav{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 24px;align-content:start}
+.fnav a{color:#e9eef3;text-decoration:none;font-size:15px;padding:6px 0}
+.fnav a:hover{text-decoration:underline}
+.copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px;color:#9fb0c2;font-family:var(--en)}
+@media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
+@media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
+#hp-tb{overflow-x:auto}input[aria-invalid]{border-color:var(--warn)}.pt{width:100%;border-collapse:collapse;margin:10px 0 0}.pt caption{text-align:left;font-weight:700;color:var(--ai-deep);padding:6px 0}.pt th,.pt td{padding:9px 4px;border-bottom:1px dashed var(--line);text-align:right;font-weight:400;white-space:nowrap}.pt th:first-child{text-align:left}.pt td.m{color:var(--warn);font-weight:700}.pt td.p{color:var(--ai-deep);font-weight:700}
+@media(max-width:480px){.pt{font-size:16px}.pt th,.pt td{padding:8px 2px}}.big small{white-space:nowrap}.warn{margin:12px 0 0;padding:10px 12px;background:#fff6dc;border-radius:10px;font-size:15.5px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO — くらしと仕事のひな形屋</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav">メニュー</button>
+    <nav class="gnav" id="gnav" aria-label="サイトのメニュー">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../about.html">このお店</a>
+      <a href="../contact.html">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="grid-bg">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../index.html">ホーム</a><span>›</span><a href="index.html">計算の道具</a><span>›</span><b>同人誌の頒布価格と部数の計算</b></nav>
+    <div class="page-head"><p class="eyebrow">Price</p><h1>同人誌の頒布価格と部数の計算</h1>
+      <p class="lead">この部数、この値段で、何冊手に取ってもらえたら印刷費が戻る？ 売れ残った時にいくら足りないかも、先に見ておけます。</p></div>
+    <div class="tools">
+      <section class="tool" aria-labelledby="h-hp1">
+        <h2 id="h-hp1">かかるお金と部数を入れる</h2>
+        <p class="how">入れた数字は、この画面の中だけで計算します。どこにも送りません。</p>
+        <div class="row"><div class="cell"><label class="f" for="hp-c">印刷費（円・送料こみ）</label><input class="t" type="text" id="hp-c" inputmode="numeric" autocomplete="off" value="30,000"></div><div class="cell"><label class="f" for="hp-o">ほかにかかるお金（円）</label><input class="t" type="text" id="hp-o" inputmode="numeric" autocomplete="off" value="0"></div></div>
+        <p class="how">参加費や交通費も本の代金で戻したい時だけ、「ほかにかかるお金」に入れてください。</p>
+        <div class="row"><div class="cell"><label class="f" for="hp-n">刷る部数（冊）</label><input class="t" type="text" id="hp-n" inputmode="numeric" autocomplete="off" value="50"></div><div class="cell"><label class="f" for="hp-g">見本・献本の冊数</label><input class="t" type="text" id="hp-g" inputmode="numeric" autocomplete="off" value="2"></div></div>
+        <div class="row"><div class="cell"><label class="f" for="hp-p">頒布する値段（円）</label><input class="t" type="text" id="hp-p" inputmode="numeric" autocomplete="off" value="700"></div></div>
+        <div class="row"><div class="cell"><label class="f" for="hp-r">通販の手数料（％）</label><input class="t" type="text" id="hp-r" inputmode="decimal" autocomplete="off" value="5.6"></div><div class="cell"><label class="f" for="hp-f">通販の手数料（1注文ごと・円）</label><input class="t" type="text" id="hp-f" inputmode="numeric" autocomplete="off" value="45"></div></div>
+      </section>
+      <section class="tool" aria-labelledby="h-hp2">
+        <h2 id="h-hp2">何冊で、かかったお金が戻るか</h2>
+        <div class="result" id="hp-out" aria-live="polite"></div>
+        <div id="hp-tb"></div>
+        <p class="how">マイナスは「その時点で、まだ戻っていないお金」です。残った本は、次のイベントや通販でまた出せます。割合の冊数は、端数を切り捨てています。</p>
+      </section>
+      <section class="tool" aria-labelledby="h-hp3">
+        <h2 id="h-hp3">値段のほうを決める</h2>
+        <p class="how">「このくらい手に取ってもらえそう」から、上に入れたお金が戻る値段を出します。冊数の端数は切り捨てます。</p>
+        <div class="row">
+          <div class="cell"><label class="f" for="hp-s">見込みの割合</label><select class="t" id="hp-s"><option value="30">3割</option><option value="50" selected>半分</option><option value="70">7割</option><option value="80">8割</option><option value="100">全部</option></select></div>
+          <div class="cell"><label class="f" for="hp-k">値段のきざみ</label><select class="t" id="hp-k"><option value="10">10円</option><option value="50">50円</option><option value="100" selected>100円</option></select></div>
+        </div>
+        <div class="result" id="hp-out2"></div>
+      </section>
+    </div>
+    <div class="prose">
+      <h2>計算の式</h2>
+      <ul>
+        <li><b>売る冊数</b>：刷る部数 − 見本・献本の冊数</li>
+        <li><b>1冊あたり</b>：（印刷費 ＋ ほかにかかるお金）÷ 売る冊数。見本と献本の分も、売る本に割りふります</li>
+        <li><b>会場で何冊</b>：かかったお金 ÷ 値段（切り上げ）</li>
+        <li><b>通販の手取り</b>：値段 −（値段 × 手数料の％を切り上げ）− 1注文ごとの手数料</li>
+        <li><b>通販で何冊</b>：かかったお金 ÷ 通販の手取り（切り上げ）</li>
+      </ul>
+      <p>たとえば印刷費30,000円で50冊、見本2冊なら、売るのは48冊。値段が700円なら、会場では 30,000÷700＝42.8… で43冊です。通販では手数料が 40＋45＝85円なので手取り615円、49冊が要ります。48冊では、全部通販で売れても足りません。</p>
+      <h2>通販の手数料について</h2>
+      <ul>
+        <li><b>はじめの数字</b>：BOOTH の「5.6％＋45円」（1円未満は切り上げ）です。2026年11月13日に公式のお知らせで確かめました。変わることがあるので、使う前に売り場の案内を見て、違えば書き換えてください。</li>
+        <li><b>送料</b>：この計算は、1冊ずつ・送料なしの注文の時の数字です。送料をお客さんから受け取る時は、手数料が送料をふくめた合計にかかります。その分、手取りはこの表より少なくなります。</li>
+        <li><b>まとめて買ってもらえた時</b>：1注文ごとの手数料（はじめの数字では45円）は1回分ですみます。その分、手取りはこの表より多くなります。</li>
+        <li><b>入れていない物</b>：梱包の材料、倉庫や委託の料金、売上を振り込んでもらう時の手数料、税金。大きい物は「ほかにかかるお金」に足してください。</li>
+      </ul>
+      <h2>数字を見る時の注意</h2>
+      <ul>
+        <li><b>赤字が悪いとは限らない</b>：同じ部数でも、「印刷費が戻ればいい」「参加費まで戻したい」「たくさんの人に読んでほしい」で、値段は変わります。どこまで戻したいかを先に決めると、選びやすくなります。</li>
+        <li><b>部数を増やす前に</b>：部数を増やすと1冊あたりは安くなりますが、払うお金の合計は増えます。上の「残った時」の表で、半分残った時の数字も見てください。</li>
+        <li><b>イベントや売り場の決まり</b>：値段の付け方や見本の出し方に決まりがある場合があります。参加の案内を先に確かめてください。</li>
+      </ul>
+      <p>3つの線（印刷費だけ・参加費まで・次の本のお金まで）での値段の決め方は、<a href="../articles/doujinshi-nedan-kimekata.html">同人誌の値段はどう決める？</a>で、例の数字を使って説明しています。申し込みから当日までの順番は、<a href="../articles/sokubaikai-hajimete-junbi.html">はじめての即売会の準備</a>にまとめています。</p>
+      <h2>値段と在庫を残す時に使うもの</h2>
+      <div class="rel-cards">
+        <div class="rel-card"><h3><a href="../items/genka-netsuke-lite.html">【無料お試し版】同人誌・グッズの 原価と値付け表（Excel）</a></h3><p>本やグッズの原価と値段の目安を、Excel に残しておけます</p></div>
+        <div class="rel-card"><h3><a href="../items/doujin.html">【無料】同人イベント 売上・在庫・収支管理表（Excel）</a></h3><p>イベントごとの売上と残りの冊数を記録できます</p></div>
+      </div>
+      <h2>ほかの計算の道具</h2>
+      <ul class="more"><li><a href="page-su.html">小説の文字数・ページ数の計算 →</a></li><li><a href="hyoshi-size.html">同人誌の表紙サイズの計算 →</a></li><li><a href="index.html">計算の道具の一覧へ →</a></li></ul>
+      <p class="note">まちがいに気づいたら、<a href="../contact.html">お問い合わせ</a>からお知らせください。</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO</small></span></a>
+      <p>くらしと仕事を少しラクにする「ひな形」と、<br>ちょっと楽しいデジタルの小物をつくる小さなお店です。</p>
+    </div>
+    <nav class="fnav" aria-label="サイトの案内">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../keisan/index.html">計算の道具</a>
+      <a href="../kurashi/index.html">くらしのアプリ</a>
+      <a href="../play/index.html">無料ゲーム</a>
+      <a href="../about.html">このお店について</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../studio/index.html">ホームページ制作（制作室）</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+    <div class="copy">© <span data-year>2026</span> HINAGADO</div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),n=document.querySelector('.gnav');
+if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'閉じる':'メニュー';});}
+document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});})();
+</script>
+<script>
+(function(){'use strict';
+// cost=かかったお金の合計 n=刷る冊数（見本や献本をのぞいた売れる冊数） p=値段 r=手数料の率(%) f=固定の手数料
+function fee(p,r,f){return Math.ceil(Math.round(p*r*1000)/100000-1e-9)+f}
+function net(p,r,f){return p-fee(p,r,f)}
+function need(cost,x){return x>0?Math.ceil(cost/x-1e-9):Infinity}
+function sold(n,s){return Math.floor(n*s/100+1e-9)}
+// s%売れたら赤字にならない、step円きざみでいちばん低い値段
+function minPrice(cost,n,s,step,r,f){var k=sold(n,s),p;if(k<1)return NaN;p=Math.max(step,Math.ceil(cost/k/step-1e-9)*step);while(k*net(p,r,f)<cost||net(p,r,f)<=0){p+=step;if(p>1e7)return NaN}return p}
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function y(n){return n.toLocaleString('ja-JP')}
+function num(id,a,b,d){var s=$(id).value.normalize('NFKC').replace(/[,\s¥]|[円冊%]$/g,'');return (d?/^\d{1,3}(\.\d{1,2})?$/:/^\d{1,8}$/).test(s)&&+s>=a&&+s<=b?+s:NaN}
+var ID=['hp-c','hp-o','hp-n','hp-g','hp-r','hp-f','hp-p'];
+function run(){var b=$('hp-out'),q=$('hp-tb'),b2=$('hp-out2');b.textContent=q.textContent=b2.textContent='';
+var c=num('hp-c',0,99999999),o=num('hp-o',0,99999999),n=num('hp-n',1,99999),g=num('hp-g',0,99999),p=num('hp-p',1,999999),r=num('hp-r',0,90,1),f=num('hp-f',0,99999),m=isNaN(c)||isNaN(o)?'印刷費とほかにかかるお金を、数字で入れてください（ないものは0）。':isNaN(n)?'刷る部数を、1以上の数字で入れてください。':isNaN(g)?'見本・献本の冊数を、数字で入れてください（ないなら0）。':g>=n?'見本・献本の冊数が、刷る部数と同じか多くなっています。':isNaN(r)||isNaN(f)?'通販の手数料を、数字で入れてください（使わないなら0）。':c+o===0?'印刷費を入れてください。':'';
+var bad={'hp-c':isNaN(c)||c+o===0,'hp-o':isNaN(o),'hp-n':isNaN(n),'hp-g':isNaN(g)||g>=n,'hp-r':isNaN(r),'hp-f':isNaN(f),'hp-p':isNaN(p)};ID.forEach(function(i){if(bad[i]){$(i).setAttribute('aria-invalid','true');$(i).setAttribute('aria-describedby','hp-out')}else{$(i).removeAttribute('aria-invalid');$(i).removeAttribute('aria-describedby')}});
+if(m){b.appendChild(el('p','err',m));b2.appendChild(el('p','err','上の欄を先に直してください。'));return}
+var cost=c+o,k=n-g;
+if(isNaN(p))b.appendChild(el('p','err','頒布する値段を、1以上の数字で入れてください。'));else{
+var a=need(cost,p),w=net(p,r,f),z=need(cost,w),B=el('p','big','会場で '+y(a)+'冊');B.appendChild(el('small','','（売る '+y(k)+'冊のうち）'));b.appendChild(B);
+b.appendChild(el('p','sub','1冊あたりにかかるお金は、約'+y(Math.ceil(cost/k))+'円です（見本・献本の分もふくむ）。'));
+b.appendChild(el('p','sub',w>0?'通販だけなら '+y(z)+'冊（1冊ずつの注文の時）。手数料 '+y(fee(p,r,f))+'円を引いて、1冊の手取りは '+y(w)+'円です。':'通販は、手数料が '+y(fee(p,r,f))+'円かかり、この値段では手取りが残りません。'));
+if(a>k)b.appendChild(el('p','warn','会場で '+y(k)+'冊が全部売れても、'+y(cost-k*p)+'円足りません。値段・部数・見本の冊数を見直すか、足りない分を自分で持つかを決めてください。'));else if(w>0&&z>k)b.appendChild(el('p','warn','会場なら全部売れた時に戻りますが、通販だけだと '+y(cost-k*w)+'円足りません。'));
+var t=el('table','pt'),h=el('tr'),th=el('thead'),tb=el('tbody');t.appendChild(el('caption','','売れた冊数と、その時点の差し引き（円）'));['売れた冊数','会場だけ','通販だけ'].forEach(function(x){var e=el('th','',x);e.scope='col';h.appendChild(e)});th.appendChild(h);t.appendChild(th);
+var pv=-1;[[30,'3割'],[50,'半分'],[70,'7割'],[80,'8割'],[100,'全部']].forEach(function(x){var s=sold(k,x[0]);if(s===pv||s<1)return;pv=s;var e=el('tr'),d=el('th','',x[1]+' '+y(s)+'冊');d.scope='row';e.appendChild(d);[s*p-cost,s*w-cost].forEach(function(v){e.appendChild(el('td',v<0?'m':'p',(v<0?'−':v>0?'＋':'')+y(Math.abs(v))))});tb.appendChild(e)});t.appendChild(tb);q.appendChild(t)}
+var S=+$('hp-s').value,K=+$('hp-k').value,u=sold(k,S),v1=minPrice(cost,k,S,K,0,0),v2=minPrice(cost,k,S,K,r,f);
+if(u<1){b2.appendChild(el('p','err','冊数が少なくて計算できません。見込みの割合を大きくしてください。'));return}
+var B2=el('p','big',y(v1)+'円');B2.appendChild(el('small','','（会場）'));b2.appendChild(B2);b2.appendChild(el('p','sub',y(u)+'冊売れた時に、かかった '+y(cost)+'円が戻る、いちばん低い値段です。'));b2.appendChild(el('p','sub',isNaN(v2)?'通販だけの値段は、この手数料では出せません。':'通販だけなら '+y(v2)+'円です（手数料 '+y(fee(v2,r,f))+'円・手取り '+y(net(v2,r,f))+'円）。'))}
+['hp-c','hp-o','hp-n','hp-g','hp-p','hp-r','hp-f','hp-s','hp-k'].forEach(function(i){$(i).addEventListener('input',run)});run()})();
+</script>
+<!-- hinagado-count --><script>(function(){try{var n=navigator;if(location.hostname!=='hinagado.github.io'||n.webdriver||n.doNotTrack==='1'||n.globalPrivacyControl)return;var r='';try{if(document.referrer){var h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h;}}catch(e){}fetch('https://script.google.com/macros/s/AKfycbwpjqQ1_9-8B6BsPATjMock46vFV-kEBeAFLwIxgC08nu0j3bL2VAwZVcjbeewVziDgoA/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:"/keisan/hanpu-kakaku.html",r:r})}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>
