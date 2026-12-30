@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src https://script.google.com https://script.googleusercontent.com">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>小説の推敲チェック（表記ゆれ・文末・記号）｜ひなが堂</title>
+<meta name="description" content="小説の本文を貼ると、「出来る／できる」などの表記ゆれ、同じ文末の続き、三点リーダーやかっこの使い方、長い文をまとめて探します。貼った文は送信しません。登録なし・無料。">
+<meta property="og:title" content="小説の推敲チェック（表記ゆれ・文末・記号）｜ひなが堂">
+<meta property="og:description" content="小説の本文を貼ると、「出来る／できる」などの表記ゆれ、同じ文末の続き、三点リーダーやかっこの使い方、長い文をまとめて探します。貼った文は送信しません。登録なし・無料。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hinagado.github.io/assets/img/og.jpg">
+<meta property="og:site_name" content="ひなが堂">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://hinagado.github.io/keisan/suikou-check.html">
+<meta property="og:url" content="https://hinagado.github.io/keisan/suikou-check.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://hinagado.github.io/"}, {"@type": "ListItem", "position": 2, "name": "計算の道具", "item": "https://hinagado.github.io/keisan/"}, {"@type": "ListItem", "position": 3, "name": "小説の推敲チェック（表記ゆれ・文末・記号）"}]}</script>
+<meta name="theme-color" content="#24466b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='42' height='42' aria-hidden='true' focusable='false'%3E%3Crect x='12' y='12' width='96' height='96' rx='30' fill='%23fffbf4' stroke='%2324466b' stroke-width='9'/%3E%3Ccircle cx='45' cy='62' r='5.2' fill='%2324466b'/%3E%3Ccircle cx='75' cy='62' r='5.2' fill='%2324466b'/%3E%3Cpath d='M53.5 71 Q60 77 66.5 71' fill='none' stroke='%2324466b' stroke-width='4.2' stroke-linecap='round'/%3E%3Cellipse cx='33.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3Cellipse cx='86.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+:root{--ai:#24466b;--ai-deep:#172f4b;--ai-soft:#e4ebf2;--kinari:#f6efe2;--paper:#fffbf4;--shu:#d9573a;--ink:#2b2a28;--muted:#6e675c;--line:#e6dccb;--pale:#fff8d6;--ok:#2f7a4f;--warn:#b5462a;
+  --jp:"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  --round:"BIZ UDPGothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  --en:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kinari);color:var(--ink);font-family:var(--jp);font-size:18px;line-height:1.85;letter-spacing:.02em}
+a{color:var(--ai)}
+h1,h2,h3{font-family:var(--round);font-weight:700;line-height:1.5;color:var(--ai-deep);letter-spacing:.04em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+.grid-bg{background-image:linear-gradient(rgba(36,70,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(36,70,107,.045) 1px,transparent 1px);background-size:28px 28px}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:50}
+/* ヘッダー（HP と同じ形） */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,251,244,.95);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;position:relative}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.logo svg{flex:none}
+.logo b{font-family:var(--round);font-size:23px;color:var(--ai);letter-spacing:.12em;line-height:1.2}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;line-height:1.2}
+.gnav{display:flex;gap:6px}
+.gnav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;padding:8px 14px;border-radius:999px}
+.gnav a:hover,.gnav a[aria-current="page"]{background:var(--ai);color:var(--kinari)}
+.menu-btn{display:none;font:inherit;background:none;border:1.5px solid var(--ai);color:var(--ai);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;white-space:nowrap;font-size:16px}
+@media (max-width:760px){.menu-btn{display:block}.gnav{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 16px 18px;display:none}.gnav.open{display:flex}.gnav a{padding:14px 16px;font-size:17px}}
+@media (max-width:440px){.logo small{display:none}.logo b{font-size:21px}}
+/* 見出し */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;color:var(--muted);padding-top:24px}
+.crumbs b{font-weight:500}
+.page-head{padding:20px 0 24px}
+.page-head h1{font-size:clamp(26px,4.4vw,38px);margin:0;overflow-wrap:anywhere}
+.eyebrow{font-family:var(--en);font-style:italic;color:var(--shu);font-size:15px;letter-spacing:.18em;display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--shu)}
+.lead{color:var(--muted);max-width:720px;margin:12px 0 0}
+/* 道具のカード */
+.tools{display:grid;gap:22px;max-width:860px}
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 26px;min-width:0}
+.tool h2{font-size:22px;margin:0 0 6px;padding-left:12px;border-left:5px solid var(--shu)}
+.tool .how{color:var(--muted);font-size:15.5px;margin:0 0 14px}
+@media (max-width:600px){.tool{padding:20px 16px;border-radius:18px}}
+.f{display:block;font-weight:700;color:var(--ai-deep);margin:12px 0 4px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row>.cell{flex:1 1 230px;min-width:0}
+input.t,select.t{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);min-height:52px}
+select.t{background:var(--pale)}
+input.t:focus,select.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:16.5px;cursor:pointer}
+.chk input{width:24px;height:24px;margin:3px 0 0;flex:none;accent-color:var(--ai)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 0;min-width:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;border:2px solid var(--ai);border-radius:12px;padding:10px 6px;font-weight:700;color:var(--ai);background:#fff;cursor:pointer;line-height:1.3;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seg span small{font-size:13px;font-weight:500}
+.seg input:checked+span{background:var(--ai);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #9cc0e6}
+.btn{appearance:none;font:inherit;font-weight:700;border-radius:999px;border:2px solid var(--ai);background:#fff;color:var(--ai);padding:8px 16px;cursor:pointer;min-height:44px;font-size:16px}
+.btn:hover{background:var(--ai-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.result{background:#fff;border:3px solid var(--ai);border-radius:18px;padding:14px 18px;margin:16px 0 0;min-width:0}
+.result .big{font-family:var(--round);font-size:clamp(24px,6vw,32px);font-weight:700;color:var(--ai-deep);line-height:1.4;margin:0;overflow-wrap:anywhere}
+.result .big small{font-size:.6em;color:var(--muted);font-weight:700}
+.result .sub{margin:6px 0 0;color:var(--ink);font-size:16.5px;overflow-wrap:anywhere}
+.result .err{color:var(--warn);font-weight:700;margin:0}
+.result .warn{color:var(--warn);font-weight:700;margin:8px 0 0;font-size:16px}
+.facts{list-style:none;margin:6px 0 0;padding:0}
+.facts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:1px dashed var(--line);padding:8px 0}
+.facts li:last-child{border-bottom:0}
+.facts li span{color:var(--muted);font-size:16px}
+.facts li b{font-size:19px;color:var(--ai-deep);overflow-wrap:anywhere;text-align:right}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0}
+.privacy{font-size:14.5px;color:var(--ok);font-weight:700;margin:10px 0 0}
+/* 表 */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.table-wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
+table.hy{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+.hy th,.hy td{border-bottom:1px solid #eee5d6;padding:8px 8px;text-align:left;vertical-align:top}
+.hy thead th{position:sticky;top:0;background:var(--ai);color:var(--kinari);font-weight:700;z-index:1;font-size:14.5px}
+.hy td.num{text-align:right;white-space:nowrap}
+.hy tr.now td{background:#fff1b8;font-weight:700}
+.hy tr.kaigen td{background:#eef3f8}
+.hy tr.now.kaigen td{background:#fff1b8}
+.hy .two{display:block;font-size:14px;color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:0 8px;margin:1px 2px 1px 0;border:1.5px solid var(--shu);color:var(--shu);white-space:nowrap}
+.tag.hon{background:var(--shu);color:#fff}
+@media (max-width:420px){table.hy{font-size:14.5px}.hy th,.hy td{padding:7px 5px}}
+/* 説明の枠（HP の .prose に合わせる） */
+.prose{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 30px;margin:28px 0 0;max-width:860px;overflow-wrap:anywhere}
+.prose h2{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--shu)}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{color:#47433c}
+.prose ul{padding-left:1.3em}
+.prose .table-wrap{max-height:none;margin:10px 0}
+@media (max-width:600px){.prose{padding:22px 16px;border-radius:18px}}
+.src-list{font-size:14.5px;line-height:1.75;padding-left:1.2em}
+.src-list li{margin:8px 0}
+.rel-cards{display:grid;gap:14px;margin-top:14px}
+.rel-card{background:var(--kinari);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.rel-card h3{margin:0;font-size:18px}
+.rel-card h3 a{text-decoration:none}
+.rel-card h3 a:hover{text-decoration:underline}
+.prose .rel-card p{margin:2px 0 0;font-size:15.5px;color:var(--muted)}
+.more{list-style:none;padding:0;display:grid;gap:8px}
+.more a{font-weight:700}
+details.hol{margin:14px 0 0}
+details.hol summary{cursor:pointer;font-weight:700;color:var(--ai);min-height:44px;display:flex;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1120px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.card .en{font-family:var(--en);font-style:italic;color:var(--shu);font-size:14px;letter-spacing:.14em}
+.card h2{margin:0;font-size:21px}
+.card h2 a{text-decoration:none;color:inherit}
+.card h2 a:hover{text-decoration:underline}
+.card p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
+.card .go{margin-top:10px;font-weight:700}
+main{padding-bottom:80px}
+/* フッター（HP と同じ形） */
+.site-footer{background:var(--ai-deep);color:#d9e0e8;padding:56px 0 28px}
+.site-footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.site-footer .logo b{color:var(--kinari)}
+.site-footer .logo small{color:#aebccb}
+.site-footer p{font-size:14px;line-height:1.9;margin:16px 0 0;color:#c4cfdb}
+.fnav{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 24px;align-content:start}
+.fnav a{color:#e9eef3;text-decoration:none;font-size:15px;padding:6px 0}
+.fnav a:hover{text-decoration:underline}
+.copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px;color:#9fb0c2;font-family:var(--en)}
+@media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
+@media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
+textarea.t{width:100%;font:inherit;font-size:17px;line-height:1.8;padding:12px 14px;border:2px solid #c9bda6;border-radius:12px;background:#fff;color:var(--ink);height:260px;resize:vertical}textarea.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.sk-g{margin:20px 0 0;font-size:19px}.sk-g small{font-weight:400;font-size:15px;color:var(--muted)}
+details.sk{border:1px solid var(--line);border-radius:12px;margin:8px 0 0;background:#fff}details.sk summary{cursor:pointer;padding:12px 14px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}details.sk summary i{font-style:normal;font-weight:400;color:var(--muted);font-size:15px}
+.sk-b{padding:0 14px 14px}.sk-b p{margin:0 0 8px;font-size:15.5px}.sk-f{margin:10px 0 4px!important;font-weight:700}
+button.ex{display:block;width:100%;text-align:left;font:inherit;font-size:16px;line-height:1.6;padding:9px 10px;border:0;border-bottom:1px dashed var(--line);background:none;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}button.ex:hover,button.ex:focus-visible{background:#eef4fa}button.ex mark{background:#ffe59a;color:inherit;padding:0 1px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO — くらしと仕事のひな形屋</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav">メニュー</button>
+    <nav class="gnav" id="gnav" aria-label="サイトのメニュー">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../about.html">このお店</a>
+      <a href="../contact.html">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="grid-bg">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../index.html">ホーム</a><span>›</span><a href="index.html">計算の道具</a><span>›</span><b>小説の推敲チェック（表記ゆれ・文末・記号）</b></nav>
+    <div class="page-head"><p class="eyebrow">Check</p><h1>小説の推敲チェック（表記ゆれ・文末・記号）</h1>
+      <p class="lead">書き上げた小説の、見直す候補を並べます。押すと、本文のその場所へ飛びます。貼った文は、保存も送信もしません。</p></div>
+    <div class="tools">
+      <section class="tool" aria-labelledby="h-sk1">
+        <h2 id="h-sk1">本文を貼って調べる</h2>
+        <p class="how">1話分でも、1冊分でもかまいません。ここで直した文は、ページを閉じると消えます。「直した文をコピー」で持ち帰ってください。</p>
+        <label class="f" for="sk-i">小説の本文</label><textarea class="t" id="sk-i" autocomplete="off" spellcheck="false"></textarea>
+        <div class="row">
+          <div class="cell"><label class="f" for="sk-m">同じ文末</label><select class="t" id="sk-m"><option value="3">3回続いたら</option><option value="4" selected>4回続いたら</option><option value="5">5回続いたら</option></select></div>
+          <div class="cell"><label class="f" for="sk-l">長い文</label><select class="t" id="sk-l"><option value="60">60字以上</option><option value="80">80字以上</option><option value="100" selected>100字以上</option></select></div>
+        </div>
+        <div class="btns"><button class="btn" type="button" id="sk-go">調べる</button><button class="btn" type="button" id="sk-ex">例の文を入れる</button><button class="btn" type="button" id="sk-cp">直した文をコピー</button><button class="btn" type="button" id="sk-cl">空にする</button></div>
+        <p class="note" id="sk-n" role="status" hidden></p>
+        <div class="result" id="sk-r" aria-live="polite"></div>
+        <div id="sk-o"></div>
+      </section>
+    </div>
+    <div class="prose">
+      <h2>調べること</h2>
+      <ul>
+        <li><b>表記ゆれ</b>：「出来る／できる」「分かる／わかる」「一人／ひとり」など、決まった組（58組）と、「コンピュータ／コンピューター」のようなカタカナの長音、「ヴァ／バ」のちがい。両方の書き方が出てきた時だけ並べます。</li>
+        <li><b>文末の続き</b>：地の文で「た。」「る。」などが続く所。会話が入ったら、数え直します。改行を段落の区切りとして読みます。</li>
+        <li><b>記号</b>：「…」「―」の数、かっこの組、「！」「？」のあとの空き、半角と全角の数字、段落の頭の空き。</li>
+        <li><b>文の形</b>：長い文、「の」が4回続く所、同じ言葉で始まる文の続き、「をを」などの打ちまちがい。</li>
+      </ul>
+      <h2>出てきた所を、全部直さなくてよい</h2>
+      <p>並ぶのは「見直す候補」で、まちがいとは限りません。人物ごとに「僕」と「ぼく」を分けている、「駅まで行く」と「続けていく」のように意味で書き分けている、わざと同じ文末を重ねている、という時は、そのままで大丈夫です。見つけられない誤字や表記ゆれもあります。最後は、声に出して読むか、ほかの人に読んでもらってください。</p>
+      <p>記号の使い方は、小説でよく見る形に合わせています。応募する賞や出版社、サイトに決まりがある時は、そちらを優先してください。</p>
+      <h2>推敲の順番</h2>
+      <p>文や表記は、場面を足したり削ったりしたあとに見ると、二度手間になりません。くわしくは<a href="../articles/shosetsu-suikou-junban.html">小説の推敲のやり方</a>へ。</p>
+      <div class="rel-cards">
+        <div class="rel-card"><h3><a href="../items/suikou-check-lite.html">【無料お試し版】小説の推敲のチェック帳</a></h3><p>構成・場面・文・表記・組版の順に、紙で点検します</p></div>
+        <div class="rel-card"><h3><a href="../items/suikou-check.html">小説の推敲のチェック帳</a></h3><p>10作品分。表記の決め事と、人物の呼び方の表つき</p></div>
+      </div>
+      <h2>ほかの道具</h2>
+      <ul class="more"><li><a href="page-su.html">小説の文字数・ページ数の計算 →</a></li><li><a href="ruby-henkan.html">小説のルビ・傍点の書き方を変換 →</a></li><li><a href="index.html">計算の道具の一覧へ →</a></li></ul>
+      <p class="note">まちがいに気づいたら、<a href="../contact.html">お問い合わせ</a>からお知らせください。</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO</small></span></a>
+      <p>くらしと仕事を少しラクにする「ひな形」と、<br>ちょっと楽しいデジタルの小物をつくる小さなお店です。</p>
+    </div>
+    <nav class="fnav" aria-label="サイトの案内">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../keisan/index.html">計算の道具</a>
+      <a href="../kurashi/index.html">くらしのアプリ</a>
+      <a href="../play/index.html">無料ゲーム</a>
+      <a href="../about.html">このお店について</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../studio/index.html">ホームページ制作（制作室）</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+    <div class="copy">© <span data-year>2026</span> HINAGADO</div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),n=document.querySelector('.gnav');
+if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'閉じる':'メニュー';});}
+document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});})();
+</script>
+<script>
+(function(){'use strict';
+// 表記の組: [名前, [[見せる形, 探す形], ...], 注（なくてもよい）]
+var C='(?=[がをはもにだで、。と])',W=[
+['できる',[['出来る','出来(?=[るなたまてれずそ])'],['できる','でき(?=[るなたまてれずそ])']]],
+['わかる',[['分る','(?<![一-龠])分[るりっ]'],['分かる','(?<![一-龠])分か[るりらっれろ]'],['判る','判[るりらっれ]'],['解る','解[るらっ]'],['わかる','わか[るりらっれろ]']]],
+['すべて',[['全て','全て'],['すべて','すべて']]],
+['ひとり',[['一人','一人(?!前|称|娘|息子)'],['1人','[1１]人'],['ひとり','ひとり(?!でに|言|ごと)']]],
+['ふたり',[['二人','(?<![十百])二人'],['2人','(?<![0-9０-９])[2２]人'],['ふたり','ふたり']]],
+['ひとつ',[['一つ','(?<!十)一つ'],['1つ','(?<![0-9０-９])[1１]つ'],['ひとつ','ひとつ(?![きひ])']]],
+['こども',[['子供','子供'],['子ども','子ども'],['こども','こども']]],
+['ください',[['下さい','下さい'],['ください','ください']]],
+['いただく',[['頂く','頂[いきくけこ]'],['いただく','いただ(?:[いきくこ]|け(?=[まるなれたば]))']]],
+['もらう',[['貰う','貰[わいうえおっ]'],['もらう','(?<![がたに])もら[いうえおっ]']]],
+['なぜ',[['何故','何故'],['なぜ','なぜ']]],
+['どこ',[['何処','何処'],['どこ','どこ(?!ろ)']]],
+['ここ',[['此処','此処'],['ここ','(?<![こと])ここ(?![ちろの])']]],
+['そこ',[['其処','其処'],['そこ','(?<![あこ])そこ(?![なねはぬら])']]],
+['あなた',[['貴方','貴方'],['貴女','貴女'],['あなた','あなた']]],
+['おれ',[['俺','俺'],['オレ','オレ(?!ン|[ァ-ヴー])'],['おれ','(?<![なたとしつ])おれ(?=[はがのもにをた、])']],'人物ごとに分けているなら、そのままで大丈夫です'],
+['ぼく',[['僕','僕'],['ボク','ボク(?![サシ])'],['ぼく','ぼく(?=[はがのもにをた、])']],'人物ごとに分けているなら、そのままで大丈夫です'],
+['たくさん',[['沢山','沢山'],['たくさん','たくさん']]],
+['ちょうど',[['丁度','丁度'],['ちょうど','ちょうど']]],
+['さらに',[['更に','更に'],['さらに','(?<!こと)さらに']]],
+['すでに',[['既に','既に'],['すでに','すでに']]],
+['ほとんど',[['殆ど','殆ど|殆んど'],['ほとんど','ほとんど']]],
+['しばらく',[['暫く','暫く|暫らく'],['しばらく','しばらく']]],
+['すぐ',[['直ぐ','直ぐ'],['すぐ','(?<![まっ])すぐ(?![りれる])']]],
+['だんだん',[['段々','段々'],['だんだん','だんだん']]],
+['いろいろ',[['色々','色々'],['いろいろ','いろいろ']]],
+['ぜひ',[['是非','是非'],['ぜひ','ぜひ']]],
+['もちろん',[['勿論','勿論'],['もちろん','もちろん']]],
+['たぶん',[['多分','多分'],['たぶん','たぶん']]],
+['ふたたび',[['再び','再び'],['ふたたび','ふたたび']]],
+['いっしょ',[['一緒','一緒'],['いっしょ','いっしょ(?!う|け)']]],
+['きれい',[['綺麗','綺麗'],['奇麗','奇麗'],['きれい','きれい'],['キレイ','キレイ']]],
+['かわいい',[['可愛い','可愛[いくか]'],['かわいい','かわい[いくか]'],['カワイイ','カワイイ']]],
+['うれしい',[['嬉しい','嬉し[いくかそさ]'],['うれしい','うれし[いくかそさ]']]],
+['こわい',[['怖い','(?<!恐)怖[いくかさ]'],['恐い','恐[いくか]'],['こわい','(?<=[がはもに、。\\n　「])こわ[いくか]']]],
+['ほしい',[['欲しい','欲し[いくかが]'],['ほしい','ほし[いくか](?!ら)']]],
+['たばこ',[['煙草','煙草'],['タバコ','タバコ'],['たばこ','たばこ']]],
+['コーヒー',[['珈琲','珈琲'],['コーヒー','コーヒー']]],
+['ガラス',[['硝子','硝子'],['ガラス','ガラス']]],
+['からだ',[['身体','身体'],['体','(?<![一-龠々])体(?=[がをはもにの、])'],['からだ','(?<![だ])からだ(?=[がをはもにの])']]],
+['〜したこと',[['事','(?<=[るたいなのうくすつむぶぐぬ])事'+C],['こと','(?<=[るたいなのうくすつむぶぐぬ])こと'+C]]],
+['〜するとき',[['時','(?<=[るたいなの])時(?=[はもにの、])'],['とき','(?<=[るたいなの])とき(?=[はもにの、])']],'時刻や時代の「時」が混ざることがあります'],
+['〜のように',[['様に','(?<=[のなるたい])様[なにだ]'],['ように','(?<=[のなるたい])よう[なにだ]']]],
+['〜がない',[['無い','(?<=[がはもに])無[いくかけ]'],['ない','(?<=[がはも])な[いくか](?!ら)']]],
+['〜ている',[['て居る','て居[るたてり]'],['ている','てい[るたてり]']]],
+['〜ていく',[['て行く','て行[くきっけこ]'],['ていく','てい[くきっけこ]']],'本当に歩いて「行く」所は、漢字のままにすることがあります'],
+['〜てくる',[['て来る','て来[るたてまなれ]'],['てくる','てくる|て(?:き[たてま])']],'本当に歩いて「来る」所は、漢字のままにすることがあります'],
+['〜てみる',[['て見る','て見[るたてまよ]'],['てみる','てみ[るたてまよ]']],'本当に目で「見る」所は、漢字のままにすることがあります'],
+['〜ておく',[['て置く','て置[くいきけこ](?!で)'],['ておく','てお[くいきけこ](?!で)']]],
+['行う',[['行う','行[うわ](?!し)'],['行なう','行な[うわいっ]']]],
+['表す',[['表す','表[すさせそ]'],['表わす','表わ[すさしせそ]']]],
+['現れる',[['現れる','現れ'],['現われる','現われ']]],
+['終わる',[['終わる','終わ'],['終る','終[るりらっ]']]],
+['変わる',[['変わる','変わ'],['変る','変[るりらっ]']]],
+['起こる',[['起こる','起こ[るりらっ]'],['起る','起[るりらっ]']]],
+['申し込み',[['申し込み','申し込み'],['申込み','申込み'],['申込','申込(?!み)']]],
+['打ち合わせ',[['打ち合わせ','打ち合わせ'],['打合せ','打合せ'],['打ち合せ','打ち合せ']]],
+['引っ越し',[['引っ越し','引っ越し'],['引越し','引越し'],['引越','引越(?!し)']]]];
+function hits(s,re){var r=new RegExp(re,'g'),m,a=[];while((m=r.exec(s))){a.push([m.index,m[0].length]);if(!m[0])r.lastIndex++}return a}
+function yure(s){var out=[];W.forEach(function(w){var f=w[1].map(function(x){return{n:x[0],h:hits(s,x[1])}}).filter(function(x){return x.h.length});if(f.length>1)out.push({name:w[0],note:w[2]||'',forms:f})});
+// カタカナ: 最後の長音と、ヴとバ行のちがい
+var K={},m,r=/[ァ-ヴ][ァ-ヴー]{2,}/g;while((m=r.exec(s))){(K[m[0]]=K[m[0]]||[]).push([m.index,m[0].length])}var N={};
+Object.keys(K).forEach(function(k){var n=k.replace(/ヴァ/g,'バ').replace(/ヴィ/g,'ビ').replace(/ヴェ/g,'ベ').replace(/ヴォ/g,'ボ').replace(/ヴ/g,'ブ').replace(/ー+$/,'');if(n.length>=3)(N[n]=N[n]||[]).push(k)});
+Object.keys(N).forEach(function(n){if(N[n].length>1)out.push({name:N[n][0],note:'別の言葉なら、そのままで大丈夫です',forms:N[n].map(function(k){return{n:k,h:K[k]}})})});return out}
+function kigo(s){var o=[];function add(n,t,h){if(h.length)o.push({name:n,note:t,h:h})}
+var d=hits(s,'…+').filter(function(x){return x[1]%2});add('「…」が奇数','三点リーダーは「……」のように2つ続けて使うのが、よくある書き方です。',d);
+add('「・・・」「...」「。。。」','三点リーダー「……」の代わりに見える所です。',hits(s,'・{2,}|\\.{2,}|。{2,}'));
+add('「―」が奇数','ダッシュは「――」のように2つ続けて使うのが、よくある書き方です。',hits(s,'(?<![一二三四五六七八九十〇百0-9０-９―—─])[―—─]+').filter(function(x){return x[1]%2}));
+var k=['―','—','─'].filter(function(c){return s.indexOf(c)>=0});if(k.length>1){var a=k.map(function(c){return hits(s,c+'+')}).sort(function(x,y){return x.length-y.length});add('ダッシュの字が混ざっている','見た目が似た別の字が '+k.length+'種類あります。少ないほうを出しています。',a[0])}
+add('「。」のあとに閉じかっこ','「〜です。」のように句点を残すか、省くか、どちらかにそろえます。小説では省くことが多いです。',hits(s,'。(?=[」』])'));
+add('「！」「？」のあとに空きがない','文が続く時は、全角の空きを1つ入れるのが、よくある書き方です。',hits(s,'[！？!?](?![！？!?　 」』）)〉》】、。…―—\\n]|$)'));
+add('半角の「!」「?」','縦書きにすると、横に寝ることがあります。',hits(s,'(?<![A-Za-z!?])[!?]+(?![A-Za-z=])'));
+var hd=hits(s,'(?<![A-Za-z0-9.])[0-9]+(?![A-Za-z0-9])'),zd=hits(s,'[０-９]+');if(hd.length&&zd.length)add('半角と全角の数字が混ざっている','半角 '+hd.length+'か所・全角 '+zd.length+'か所。少ないほうを出しています。',hd.length<zd.length?hd:zd);
+add('半角のカタカナ','本にすると、字の形がそろわないことがあります。',hits(s,'[ｦ-ﾟ]+'));
+add('同じ助詞が続く','打ちまちがいかもしれない所です。',hits(s,'をを|(?<!も)のの(?![しちこぼどぞりみびんせ手])|がが(?![っんいらや])|にに(?![んらぎお])|、、|はは(?=[、。])|(?<!ま)でで(?=[、。は])'));
+var p=0,ku=kakko(s),ji=[],no=[];s.split('\n').forEach(function(l){if(l.trim()&&!/^[\s　]*[「『（〈《【＊*◆◇■□●○☆★―—…#＃0-9０-９]/.test(l)&&/[。]/.test(l))(/^　/.test(l)?ji:no).push([p,Math.min(l.length,12)]);p+=l.length+1});
+add('かっこの組が合わない','閉じる前に同じかっこが開いた所、開きのない閉じかっこ、種類のちがう組です。会話の途中で段落を変え、もう一度「 を付ける書き方なら、そのままで大丈夫です。',ku);
+if(ji.length&&no.length)add('段落の頭の空きがそろっていない','1字下げあり '+ji.length+'段落・なし '+no.length+'段落。少ないほうを出しています。',ji.length<no.length?ji:no);return o}
+function kakko(s){var op={'「':'」','『':'』','（':'）'},cl={'」':1,'』':1,'）':1},st=[],o=[];for(var i=0;i<s.length;i++){var c=s[i];if(op[c]){for(var j=st.length-1;j>=0;j--)if(st[j][1]===c){while(st.length>j)o.push([st.pop()[0],1]);break}st.push([i,c])}
+else if(cl[c]){if(st.length&&op[st[st.length-1][1]]===c)st.pop();else{o.push([i,1]);if(st.length)st.pop()}}}st.forEach(function(x){o.push([x[0],1])});return o.sort(function(a,b){return a[0]-b[0]})}
+function bare(x){return x.replace(/《[^》\n]*》|［＃[^］\n]*］|[｜|]/g,'')}
+// 地の文の文ごとに切る。会話が入る所には null をはさむ
+function sents(s){var o=[],p=0;s.split('\n').forEach(function(l){var d=0,st=0;for(var i=0;i<l.length;i++){var c=l[i];if('「『（'.indexOf(c)>=0)d++;else if('」』）'.indexOf(c)>=0)d=Math.max(0,d-1);if(!d&&'。！？'.indexOf(c)>=0){var t=l.slice(st,i+1);if(t.replace(/[\s　]/g,'').length>1){var lead=t.length-t.replace(/^[\s　]+/,'').length;if(/[「『]/.test(t))o.push(null);o.push({i:p+st+lead,n:t.length-lead,t:bare(t.trim())})}st=i+1}}if(/[「『]/.test(l.slice(st)))o.push(null);p+=l.length+1});return o}
+function bun(s,min,lng){var S=sents(s),o={runs:[],longs:[],heads:[],no:[],n:0},cur=[],key='';function end(){if(cur.length>=min)o.runs.push({k:key,h:cur});cur=[];key=''}
+var pre=null;S.forEach(function(x){if(!x){pre=null;end();return}o.n++;var m=/(です|ます|ました|でした|ない|た|だ|る|う|い)。$/.exec(x.t),k=m?m[1]:'';if(k==='ました'||k==='でした')k='た';if(k&&k===key)cur.push([x.i,x.n]);else{end();if(k){key=k;cur=[[x.i,x.n]]}}
+if(Array.from(x.t).length>=lng)o.longs.push([x.i,x.n,Array.from(x.t).length]);var h=(/^(そして|しかし|だが|でも|それから|すると|けれど|だから|また|[^\s、。「」『』（）]{1,6}?[はがも])/.exec(x.t)||[])[1]||'';if(h&&h===pre)o.heads.push([x.i,h.length]);pre=h});end();o.runs.sort(function(a,b){return b.h.length-a.h.length});o.longs.sort(function(a,b){return b[2]-a[2]});
+o.no=hits(s,'(?:[^の。、！？「」『』\\s]{1,6}の){4,}');return o}
+var $=function(i){return document.getElementById(i)},MAX=50;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function f(n){return n.toLocaleString('ja-JP')}
+function one(x){return x.replace(/\n/g,' ')}
+function near(v,q,p){var b=-1,i=v.indexOf(q);while(i>=0){if(b<0||Math.abs(i-p)<Math.abs(b-p))b=i;if(i>p)break;i=v.indexOf(q,i+1)}return b}
+function jump(a0,w,pre){var t=$('sk-i'),q=near(t.value,pre+w,a0[0]-pre.length),a=[q+pre.length,w.length];if(q<0){$('sk-n').hidden=false;$('sk-n').textContent='その場所は、もう直したようです。「調べる」を押すと、今の本文で調べ直します。';$('sk-n').scrollIntoView({block:'center'});return}t.focus();t.setSelectionRange(a[0],a[0]);var m=document.createElement('div'),c=getComputedStyle(t);['width','font','lineHeight','padding','border','boxSizing','letterSpacing'].forEach(function(k){m.style[k]=c[k]});m.style.cssText+=';position:absolute;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;height:auto;top:0;left:0';m.style.width=t.clientWidth+'px';m.style.borderWidth='0';m.textContent=t.value.slice(0,a[0]);document.body.appendChild(m);var y=m.offsetHeight;document.body.removeChild(m);t.scrollTop=Math.max(0,y-110);t.setSelectionRange(a[0],a[0]+a[1]);t.scrollIntoView({block:'center'})}
+function exs(b,s,h,cut){h.slice(0,MAX).forEach(function(a){var e=el('button','ex'),n=Math.min(a[1],cut||24),w=s.substr(a[0],a[1]),pre=s.slice(Math.max(0,a[0]-6),a[0]);e.type='button';e.appendChild(document.createTextNode((a[0]>10?'…':'')+one(s.slice(Math.max(0,a[0]-10),a[0]))));e.appendChild(el('mark','',one(s.substr(a[0],n))));e.appendChild(document.createTextNode(one(n<a[1]?'…':s.substr(a[0]+n,12)+(a[0]+n+12<s.length?'…':''))));if(a[2])e.appendChild(document.createTextNode('（'+a[2]+'字）'));e.addEventListener('click',function(){jump(a,w,pre)});b.appendChild(e)});if(h.length>MAX)b.appendChild(el('p','','ほか '+f(h.length-MAX)+'か所'))}
+function box(o,t,sub,note,fill){var d=el('details','sk'),s=el('summary','',t+' '),b=el('div','sk-b');s.appendChild(el('i','',sub));d.appendChild(s);if(note)b.appendChild(el('p','',note));var done=false;d.addEventListener('toggle',function(){if(d.open&&!done){done=true;fill(b)}});d.appendChild(b);o.appendChild(d)}
+function group(o,t,n){var h=el('h3','sk-g',t+' ');h.appendChild(el('small','',n?f(n)+(t==='表記ゆれ'?'組':'種類'):'見つかりませんでした'));o.appendChild(h)}
+function go(){var s=$('sk-i').value,r=$('sk-r'),o=$('sk-o');r.textContent='';o.textContent='';$('sk-n').hidden=true;if(!s.trim()){r.appendChild(el('p','sub','本文を貼って「調べる」を押すと、ここに結果が出ます。'));return}
+var y=yure(s),k=kigo(s),b=bun(s,+$('sk-m').value,+$('sk-l').value),m=(b.runs.length?1:0)+(b.longs.length?1:0)+(b.heads.length?1:0)+(b.no.length?1:0);
+r.appendChild(el('p','big',y.length+k.length+m?'見直す候補があります':'候補は見つかりませんでした'));r.appendChild(el('p','sub',f(Array.from(s.replace(/\s/g,'')).length)+'字を調べました。'+(y.length+k.length+m?'表記ゆれ '+y.length+'組・記号 '+k.length+'種類・文の形 '+m+'種類。下の題を押すと、場所が並びます。':'')));
+group(o,'表記ゆれ',y.length);y.forEach(function(w){box(o,w.forms.map(function(x){return x.n}).join('／'),w.forms.map(function(x){return x.n+' '+f(x.h.length)}).join('・'),w.note,function(q){w.forms.slice().sort(function(a,b){return a.h.length-b.h.length}).forEach(function(x){q.appendChild(el('p','sk-f',x.n+'（'+f(x.h.length)+'か所）'));exs(q,s,x.h)})})});
+group(o,'記号と打ちまちがい',k.length);k.forEach(function(w){box(o,w.name,f(w.h.length)+'か所',w.note,function(q){exs(q,s,w.h)})});
+group(o,'文の形',m);
+if(b.runs.length)box(o,'同じ文末が続く',f(b.runs.length)+'か所','長く続く所から並べています。',function(q){b.runs.slice(0,30).forEach(function(x){q.appendChild(el('p','sk-f','「'+x.k+'。」が '+x.h.length+'回'));exs(q,s,[[x.h[0][0],x.h[x.h.length-1][0]+x.h[x.h.length-1][1]-x.h[0][0]]],40)});if(b.runs.length>30)q.appendChild(el('p','','ほか '+f(b.runs.length-30)+'か所'))});
+if(b.longs.length)box(o,'長い文',f(b.longs.length)+'か所','長い順です。読点の前後で2つに分けられないか、見てください。',function(q){exs(q,s,b.longs,40)});
+if(b.heads.length)box(o,'同じ言葉で始まる文が続く',f(b.heads.length)+'か所','',function(q){exs(q,s,b.heads)});
+if(b.no.length)box(o,'「の」が4回以上続く',f(b.no.length)+'か所','',function(q){exs(q,s,b.no,40)})}
+$('sk-go').addEventListener('click',go);$('sk-i').addEventListener('input',function(){if($('sk-o').firstChild){$('sk-n').hidden=false;$('sk-n').textContent='下の結果は、直す前の本文で調べた物です。直し終わったら、もう一度「調べる」を押してください。'}});['sk-m','sk-l'].forEach(function(i){$(i).addEventListener('change',function(){if($('sk-i').value.trim())go()})});
+$('sk-cl').addEventListener('click',function(){if($('sk-i').value.trim()&&!confirm('本文を空にしますか？'))return;$('sk-i').value='';go();$('sk-i').focus()});
+$('sk-ex').addEventListener('click',function(){if($('sk-i').value.trim()&&!confirm('いまの文を、例の文に入れかえますか？'))return;$('sk-i').value='　終電の一本前に、わたしは傘を持って店を出た。外は雨だった。駅まで走った。ホームには誰もいなかった。\n「それ、ぼくの傘です。」\n　ふり返ると、一人の男の子が立っていた…。\n「お名前、書いてありますね」\n　柄の所に、知らない名前が書いてある。どうして気づく事が出来なかったのか、分からない。ひとりで笑った。\n「え？何か、おかしいですか」\n　わからない、と言うことができなかった。';go()});
+$('sk-cp').addEventListener('click',function(){var t=$('sk-i'),b=this,m=function(x){b.textContent=x;setTimeout(function(){b.textContent='直した文をコピー'},1800)};if(!t.value)return m('まだ文がありません');function old(){t.focus();t.select();m(document.execCommand('copy')?'コピーしました':'選んだので、手でコピーしてください')}
+if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t.value).then(function(){m('コピーしました')},old);else old()});go()})();
+</script>
+<!-- hinagado-count --><script>(function(){try{var n=navigator;if(location.hostname!=='hinagado.github.io'||n.webdriver||n.doNotTrack==='1'||n.globalPrivacyControl)return;var r='';try{if(document.referrer){var h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h;}}catch(e){}fetch('https://script.google.com/macros/s/AKfycbwpjqQ1_9-8B6BsPATjMock46vFV-kEBeAFLwIxgC08nu0j3bL2VAwZVcjbeewVziDgoA/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:"/keisan/suikou-check.html",r:r})}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>
