@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src https://script.google.com https://script.googleusercontent.com">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>執筆ペースの計算（締切から逆算）｜ひなが堂</title>
+<meta name="description" content="締切・目標の字数・書ける曜日を入れると、1日に何字書けば間に合うかと、週ごとの目標の日付が出ます。推敲の日数と予備の日も先に取っておけます。登録なし・無料。">
+<meta property="og:title" content="執筆ペースの計算（締切から逆算）｜ひなが堂">
+<meta property="og:description" content="締切・目標の字数・書ける曜日を入れると、1日に何字書けば間に合うかと、週ごとの目標の日付が出ます。推敲の日数と予備の日も先に取っておけます。登録なし・無料。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hinagado.github.io/assets/img/og.jpg">
+<meta property="og:site_name" content="ひなが堂">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://hinagado.github.io/keisan/shimekiri.html">
+<meta property="og:url" content="https://hinagado.github.io/keisan/shimekiri.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://hinagado.github.io/"}, {"@type": "ListItem", "position": 2, "name": "計算の道具", "item": "https://hinagado.github.io/keisan/"}, {"@type": "ListItem", "position": 3, "name": "執筆ペースの計算（締切から逆算）"}]}</script>
+<meta name="theme-color" content="#24466b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='42' height='42' aria-hidden='true' focusable='false'%3E%3Crect x='12' y='12' width='96' height='96' rx='30' fill='%23fffbf4' stroke='%2324466b' stroke-width='9'/%3E%3Ccircle cx='45' cy='62' r='5.2' fill='%2324466b'/%3E%3Ccircle cx='75' cy='62' r='5.2' fill='%2324466b'/%3E%3Cpath d='M53.5 71 Q60 77 66.5 71' fill='none' stroke='%2324466b' stroke-width='4.2' stroke-linecap='round'/%3E%3Cellipse cx='33.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3Cellipse cx='86.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+:root{--ai:#24466b;--ai-deep:#172f4b;--ai-soft:#e4ebf2;--kinari:#f6efe2;--paper:#fffbf4;--shu:#d9573a;--ink:#2b2a28;--muted:#6e675c;--line:#e6dccb;--pale:#fff8d6;--ok:#2f7a4f;--warn:#b5462a;
+  --jp:"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  --round:"BIZ UDPGothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  --en:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kinari);color:var(--ink);font-family:var(--jp);font-size:18px;line-height:1.85;letter-spacing:.02em}
+a{color:var(--ai)}
+h1,h2,h3{font-family:var(--round);font-weight:700;line-height:1.5;color:var(--ai-deep);letter-spacing:.04em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+.grid-bg{background-image:linear-gradient(rgba(36,70,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(36,70,107,.045) 1px,transparent 1px);background-size:28px 28px}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:50}
+/* ヘッダー（HP と同じ形） */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,251,244,.95);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;position:relative}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.logo svg{flex:none}
+.logo b{font-family:var(--round);font-size:23px;color:var(--ai);letter-spacing:.12em;line-height:1.2}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;line-height:1.2}
+.gnav{display:flex;gap:6px}
+.gnav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;padding:8px 14px;border-radius:999px}
+.gnav a:hover,.gnav a[aria-current="page"]{background:var(--ai);color:var(--kinari)}
+.menu-btn{display:none;font:inherit;background:none;border:1.5px solid var(--ai);color:var(--ai);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;white-space:nowrap;font-size:16px}
+@media (max-width:760px){.menu-btn{display:block}.gnav{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 16px 18px;display:none}.gnav.open{display:flex}.gnav a{padding:14px 16px;font-size:17px}}
+@media (max-width:440px){.logo small{display:none}.logo b{font-size:21px}}
+/* 見出し */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;color:var(--muted);padding-top:24px}
+.crumbs b{font-weight:500}
+.page-head{padding:20px 0 24px}
+.page-head h1{font-size:clamp(26px,4.4vw,38px);margin:0;overflow-wrap:anywhere}
+.eyebrow{font-family:var(--en);font-style:italic;color:var(--shu);font-size:15px;letter-spacing:.18em;display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--shu)}
+.lead{color:var(--muted);max-width:720px;margin:12px 0 0}
+/* 道具のカード */
+.tools{display:grid;gap:22px;max-width:860px}
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 26px;min-width:0}
+.tool h2{font-size:22px;margin:0 0 6px;padding-left:12px;border-left:5px solid var(--shu)}
+.tool .how{color:var(--muted);font-size:15.5px;margin:0 0 14px}
+@media (max-width:600px){.tool{padding:20px 16px;border-radius:18px}}
+.f{display:block;font-weight:700;color:var(--ai-deep);margin:12px 0 4px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row>.cell{flex:1 1 230px;min-width:0}
+input.t,select.t{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);min-height:52px}
+select.t{background:var(--pale)}
+input.t:focus,select.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:16.5px;cursor:pointer}
+.chk input{width:24px;height:24px;margin:3px 0 0;flex:none;accent-color:var(--ai)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 0;min-width:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;border:2px solid var(--ai);border-radius:12px;padding:10px 6px;font-weight:700;color:var(--ai);background:#fff;cursor:pointer;line-height:1.3;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seg span small{font-size:13px;font-weight:500}
+.seg input:checked+span{background:var(--ai);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #9cc0e6}
+.btn{appearance:none;font:inherit;font-weight:700;border-radius:999px;border:2px solid var(--ai);background:#fff;color:var(--ai);padding:8px 16px;cursor:pointer;min-height:44px;font-size:16px}
+.btn:hover{background:var(--ai-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.result{background:#fff;border:3px solid var(--ai);border-radius:18px;padding:14px 18px;margin:16px 0 0;min-width:0}
+.result .big{font-family:var(--round);font-size:clamp(24px,6vw,32px);font-weight:700;color:var(--ai-deep);line-height:1.4;margin:0;overflow-wrap:anywhere}
+.result .big small{font-size:.6em;color:var(--muted);font-weight:700}
+.result .sub{margin:6px 0 0;color:var(--ink);font-size:16.5px;overflow-wrap:anywhere}
+.result .err{color:var(--warn);font-weight:700;margin:0}
+.result .warn{color:var(--warn);font-weight:700;margin:8px 0 0;font-size:16px}
+.facts{list-style:none;margin:6px 0 0;padding:0}
+.facts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:1px dashed var(--line);padding:8px 0}
+.facts li:last-child{border-bottom:0}
+.facts li span{color:var(--muted);font-size:16px}
+.facts li b{font-size:19px;color:var(--ai-deep);overflow-wrap:anywhere;text-align:right}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0}
+.privacy{font-size:14.5px;color:var(--ok);font-weight:700;margin:10px 0 0}
+/* 表 */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.table-wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
+table.hy{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+.hy th,.hy td{border-bottom:1px solid #eee5d6;padding:8px 8px;text-align:left;vertical-align:top}
+.hy thead th{position:sticky;top:0;background:var(--ai);color:var(--kinari);font-weight:700;z-index:1;font-size:14.5px}
+.hy td.num{text-align:right;white-space:nowrap}
+.hy tr.now td{background:#fff1b8;font-weight:700}
+.hy tr.kaigen td{background:#eef3f8}
+.hy tr.now.kaigen td{background:#fff1b8}
+.hy .two{display:block;font-size:14px;color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:0 8px;margin:1px 2px 1px 0;border:1.5px solid var(--shu);color:var(--shu);white-space:nowrap}
+.tag.hon{background:var(--shu);color:#fff}
+@media (max-width:420px){table.hy{font-size:14.5px}.hy th,.hy td{padding:7px 5px}}
+/* 説明の枠（HP の .prose に合わせる） */
+.prose{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 30px;margin:28px 0 0;max-width:860px;overflow-wrap:anywhere}
+.prose h2{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--shu)}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{color:#47433c}
+.prose ul{padding-left:1.3em}
+.prose .table-wrap{max-height:none;margin:10px 0}
+@media (max-width:600px){.prose{padding:22px 16px;border-radius:18px}}
+.src-list{font-size:14.5px;line-height:1.75;padding-left:1.2em}
+.src-list li{margin:8px 0}
+.rel-cards{display:grid;gap:14px;margin-top:14px}
+.rel-card{background:var(--kinari);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.rel-card h3{margin:0;font-size:18px}
+.rel-card h3 a{text-decoration:none}
+.rel-card h3 a:hover{text-decoration:underline}
+.prose .rel-card p{margin:2px 0 0;font-size:15.5px;color:var(--muted)}
+.more{list-style:none;padding:0;display:grid;gap:8px}
+.more a{font-weight:700}
+details.hol{margin:14px 0 0}
+details.hol summary{cursor:pointer;font-weight:700;color:var(--ai);min-height:44px;display:flex;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1120px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.card .en{font-family:var(--en);font-style:italic;color:var(--shu);font-size:14px;letter-spacing:.14em}
+.card h2{margin:0;font-size:21px}
+.card h2 a{text-decoration:none;color:inherit}
+.card h2 a:hover{text-decoration:underline}
+.card p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
+.card .go{margin-top:10px;font-weight:700}
+main{padding-bottom:80px}
+/* フッター（HP と同じ形） */
+.site-footer{background:var(--ai-deep);color:#d9e0e8;padding:56px 0 28px}
+.site-footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.site-footer .logo b{color:var(--kinari)}
+.site-footer .logo small{color:#aebccb}
+.site-footer p{font-size:14px;line-height:1.9;margin:16px 0 0;color:#c4cfdb}
+.fnav{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 24px;align-content:start}
+.fnav a{color:#e9eef3;text-decoration:none;font-size:15px;padding:6px 0}
+.fnav a:hover{text-decoration:underline}
+.copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px;color:#9fb0c2;font-family:var(--en)}
+@media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
+@media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
+.pt{width:100%;border-collapse:collapse;margin:10px 0 0}.pt th,.pt td{padding:8px 4px;border-bottom:1px dashed var(--line);text-align:right;font-weight:400}.pt th:first-child{text-align:left;white-space:nowrap}.pt td,.pt thead th{white-space:nowrap}.pt b{font-size:18px;color:var(--ai-deep)}
+.wds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px;border:0;padding:0;margin:14px 0 0}.big small{white-space:nowrap}.wds legend{padding:0;margin:0 0 6px}.wds label{position:relative;cursor:pointer}.wds input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.wds span{display:grid;place-items:center;height:44px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-weight:700}.wds input:checked+span{background:var(--ai);border-color:var(--ai);color:#fff}.wds input:focus-visible+span{outline:3px solid var(--ai-deep);outline-offset:2px}
+@media(max-width:480px){.pt{font-size:16px}.pt b{font-size:16.5px}.pt th,.pt td{padding:8px 2px}}
+input[type=date].t{min-width:0;-webkit-appearance:none;appearance:none}.warn{margin:12px 0 0;padding:10px 12px;background:#fff6dc;border-radius:10px;font-size:15.5px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO — くらしと仕事のひな形屋</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav">メニュー</button>
+    <nav class="gnav" id="gnav" aria-label="サイトのメニュー">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../about.html">このお店</a>
+      <a href="../contact.html">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="grid-bg">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../index.html">ホーム</a><span>›</span><a href="index.html">計算の道具</a><span>›</span><b>執筆ペースの計算（締切から逆算）</b></nav>
+    <div class="page-head"><p class="eyebrow">Deadline</p><h1>執筆ペースの計算（締切から逆算）</h1>
+      <p class="lead">公募や同人誌の締切まで、1日に何字書けば間に合う？ 推敲の日数と予備の日を先に取って、残りの日で割ります。</p></div>
+    <div class="tools">
+      <section class="tool" aria-labelledby="h-sk1">
+        <h2 id="h-sk1">締切と字数を入れる</h2>
+        <p class="how">入れた数字は、この画面の中だけで計算します。どこにも送りません。</p>
+        <div class="row"><div class="cell"><label class="f" for="sk-s">書き始める日</label><input class="t" type="date" id="sk-s" min="2020-01-01" max="2099-12-31"></div><div class="cell"><label class="f" for="sk-d">締切の日</label><input class="t" type="date" id="sk-d" min="2020-01-01" max="2099-12-31"></div></div>
+        <div class="row"><div class="cell"><label class="f" for="sk-g">目標の字数</label><input class="t" type="text" id="sk-g" inputmode="numeric" autocomplete="off" value="40,000"></div><div class="cell"><label class="f" for="sk-w">もう書いた字数</label><input class="t" type="text" id="sk-w" inputmode="numeric" autocomplete="off" value="0"></div></div>
+        <fieldset class="wds" id="sk-wd"><legend class="f">書ける曜日</legend><label><input type="checkbox" value="1" checked aria-label="月曜日"><span aria-hidden="true">月</span></label><label><input type="checkbox" value="2" checked aria-label="火曜日"><span aria-hidden="true">火</span></label><label><input type="checkbox" value="3" checked aria-label="水曜日"><span aria-hidden="true">水</span></label><label><input type="checkbox" value="4" checked aria-label="木曜日"><span aria-hidden="true">木</span></label><label><input type="checkbox" value="5" checked aria-label="金曜日"><span aria-hidden="true">金</span></label><label><input type="checkbox" value="6" checked aria-label="土曜日"><span aria-hidden="true">土</span></label><label><input type="checkbox" value="0" checked aria-label="日曜日"><span aria-hidden="true">日</span></label></fieldset>
+        <div class="row">
+          <div class="cell"><label class="f" for="sk-k">土日に書く量</label><select class="t" id="sk-k"><option value="0.5">平日の半分</option><option value="1" selected>平日と同じ</option><option value="1.5">平日の1.5倍</option><option value="2">平日の2倍</option><option value="3">平日の3倍</option></select></div>
+          <div class="cell"><label class="f" for="sk-p">30分で書ける字数</label><input class="t" type="text" id="sk-p" inputmode="numeric" autocomplete="off" value="500"></div>
+        </div>
+        <div class="row"><div class="cell"><label class="f" for="sk-r">推敲に使う日数</label><input class="t" type="text" id="sk-r" inputmode="numeric" autocomplete="off" value="7"></div><div class="cell"><label class="f" for="sk-y">予備の日数</label><input class="t" type="text" id="sk-y" inputmode="numeric" autocomplete="off" value="3"></div></div>
+      </section>
+      <section class="tool" aria-labelledby="h-sk2">
+        <h2 id="h-sk2">1日に書く量と、目標の日</h2>
+        <div class="result" id="sk-out" aria-live="polite"></div>
+        <div id="sk-tb" style="overflow-x:auto"></div>
+        <div class="btns"><button class="btn" type="button" id="sk-cp">予定をコピー</button></div>
+      </section>
+    </div>
+    <div class="prose">
+      <h2>計算のしかた</h2>
+      <ul>
+        <li><b>書く日</b>：書き始める日から、「締切の前日 − 推敲の日数 − 予備の日数」までの間で、書ける曜日にあたる日</li>
+        <li><b>1日の字数</b>：残りの字数 ÷ 書く日の数（10字きざみで切り上げ）</li>
+        <li><b>土日の量を変えた時</b>：残りの字数 ÷（平日の日数 ＋ 土日の日数 × 倍率）が、平日の1日分です。土日は、それに倍率をかけます。土日が書ける曜日に入っていない時は、倍率は使いません</li>
+        <li><b>推敲と予備の日数</b>：書ける曜日に関係なく、締切の前日から続けて何日、と数えます</li>
+        <li><b>かかる時間</b>：1日の字数 ÷ 30分で書ける字数 × 30分（5分きざみで切り上げ）</li>
+      </ul>
+      <p>たとえば残り40,000字で、書く日が20日なら1日2,000字。そのうち3日を予備にすると17日で割るので、1日2,360字です。締切の当日は、書く日にも推敲の日にも数えていません。祝日は、ふつうの平日として数えます。</p>
+      <h2>数字を決める時の目安</h2>
+      <ul>
+        <li><b>締切の日</b>：公募は「当日必着」か「当日消印有効」か、Webなら何時までかで変わります。郵送の日数も見て、自分が出す日を入れてください。</li>
+        <li><b>同人誌</b>：イベントの日ではなく、印刷所の入稿の締切を入れます。早い入稿で安くなる割引を使うなら、その締切を入れてください。</li>
+        <li><b>推敲の日数</b>：決まった正解はありません。寝かせる日、直す日、書式を整える日を分けて数えると、決めやすくなります。</li>
+        <li><b>予備の日</b>：予備を0日にすると、1日書けなかっただけで予定がずれます。</li>
+        <li><b>30分で書ける字数</b>：はじめに入っている500字は例です。一度、30分はかって書いた数を入れてください。</li>
+      </ul>
+      <h2>予定より遅れた時</h2>
+      <p>書けなかった分を、次の日に全部足さなくても大丈夫です。「書き始める日」を今日に、「もう書いた字数」を今の字数に直すと、残りの日で割り直した数が出ます。それでも多すぎる時は、書ける曜日を増やす、目標の字数を減らす、次の締切に回す、のどれかを考えます。</p>
+      <p>目標の立て方と、文豪が書き残した1日の量は、<a href="../articles/shosetsu-ichinichi-nanmoji.html">小説は1日に何文字書けばいい？</a>にまとめています。</p>
+      <h2>書いた数を残す時に使うもの</h2>
+      <div class="rel-cards">
+        <div class="rel-card"><h3><a href="../items/shippitsu-kiroku-lite.html">【無料お試し版】執筆の記録帳</a></h3><p>書いた字数と累計を、手で書き込んで残すページのお試し版</p></div>
+        <div class="rel-card"><h3><a href="../items/koubo-kanri-lite.html">【無料お試し版】公募の応募管理帳</a></h3><p>応募先・締切・提出したものを、1作ずつ残すページのお試し版</p></div>
+      </div>
+      <h2>ほかの計算の道具</h2>
+      <ul class="more"><li><a href="page-su.html">小説の文字数・ページ数の計算 →</a></li><li><a href="suikou-check.html">小説の推敲チェック →</a></li><li><a href="index.html">計算の道具の一覧へ →</a></li></ul>
+      <p class="note">まちがいに気づいたら、<a href="../contact.html">お問い合わせ</a>からお知らせください。</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO</small></span></a>
+      <p>くらしと仕事を少しラクにする「ひな形」と、<br>ちょっと楽しいデジタルの小物をつくる小さなお店です。</p>
+    </div>
+    <nav class="fnav" aria-label="サイトの案内">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../keisan/index.html">計算の道具</a>
+      <a href="../kurashi/index.html">くらしのアプリ</a>
+      <a href="../play/index.html">無料ゲーム</a>
+      <a href="../about.html">このお店について</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../studio/index.html">ホームページ制作（制作室）</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+    <div class="copy">© <span data-year>2026</span> HINAGADO</div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),n=document.querySelector('.gnav');
+if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'閉じる':'メニュー';});}
+document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});})();
+</script>
+<script>
+(function(){'use strict';
+// 日付は「1970年からの日数」で持つ（時差・夏時間の影響を受けない）
+var DAY=86400000,WD='日月火水木金土';
+function toN(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);if(!m)return NaN;var t=Date.UTC(+m[1],+m[2]-1,+m[3]),d=new Date(t);return d.getUTCMonth()===+m[2]-1&&d.getUTCDate()===+m[3]?t/DAY:NaN}
+function wd(n){return new Date(n*DAY).getUTCDay()}
+function lab(n,y){var d=new Date(n*DAY);return (y?d.getUTCFullYear()+'年':'')+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日（'+WD[wd(n)]+'）'}
+function up10(x){return Math.ceil(x/10-1e-9)*10}
+// st=始める日 dl=締切 goal/done=字数 on=[日..土の書く/書かない] k=土日の倍率 rv=推敲の日数 sp=予備の日数
+function plan(st,dl,goal,done,on,k,rv,sp){
+  var rest=Math.max(0,goal-done),last=dl-1-rv-sp,a=0,b=0,i,w;
+  if(!rest)return {e:'done'};
+  if(dl<=st)return {e:'past'};
+  for(i=st;i<=last;i++){w=wd(i);if(on[w]){if(w===0||w===6)b++;else a++}}
+  if(!(a+b))return {e:'none',last:last};
+  var base=rest/(a+b*k),wk=up10(base),we=up10(base*k),sum=0,rows=[],end=0,long=last-st>97;
+  for(i=st;i<=last;i++){w=wd(i);if(on[w]&&sum<rest){sum=Math.min(rest,sum+(w===0||w===6?we:wk));end=i}
+    var nx=new Date((i+1)*DAY),cut=long?nx.getUTCDate()===1:w===0;
+    if((cut||sum>=rest)&&sum>(rows.length?rows[rows.length-1].sum:0))rows.push({n:sum>=rest?end:i,sum:sum});
+    if(sum>=rest)break}
+  return {rest:rest,a:a,b:b,wk:wk,we:we,last:last,end:end,rows:rows,long:long,rv0:end+1,dl:dl};
+}
+function mins(q,p30){return Math.ceil(q/p30*30/5-1e-9)*5}
+var $=function(i){return document.getElementById(i)},txt='';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function f(n){return n.toLocaleString('ja-JP')}
+function num(id,a,b){var s=$(id).value.normalize('NFKC').replace(/[,\s]|[字日]$/g,'');return /^\d{1,8}$/.test(s)&&+s>=a&&+s<=b?+s:NaN}
+function hm(m){var h=Math.floor(m/60),r=m%60;return (h?h+'時間':'')+(r?r+'分':'')}
+function iso(n){return new Date(n*DAY).toISOString().slice(0,10)}
+function run(){var b=$('sk-out'),q=$('sk-tb');b.textContent='';q.textContent='';txt='';
+var st=toN($('sk-s').value),dl=toN($('sk-d').value),g=num('sk-g',1,9999999),w=num('sk-w',0,9999999),p3=num('sk-p',1,99999),rv=num('sk-r',0,999),sp=num('sk-y',0,999),k=+$('sk-k').value,on=[0,0,0,0,0,0,0];
+$('sk-wd').querySelectorAll('input').forEach(function(x){if(x.checked)on[+x.value]=1});
+var m=isNaN(st)||isNaN(dl)?'書き始める日と締切の日を入れてください。':dl-st>1826?'締切は、書き始める日から5年以内で入れてください。':isNaN(g)?'目標の字数を、1以上の数字で入れてください。':isNaN(w)?'もう書いた字数を、数字で入れてください（まだなら0）。':isNaN(p3)?'30分で書ける字数を、1以上の数字で入れてください。':isNaN(rv)||isNaN(sp)?'推敲と予備の日数を、0〜999の数字で入れてください。':on.indexOf(1)<0?'書ける曜日を、1つ以上選んでください。':'';
+var r=m?null:plan(st,dl,g,w,on,k,rv,sp);
+if(r&&r.e)m=r.e==='past'?'締切の日が、書き始める日と同じか、前になっています。':r.e==='done'?'もう目標の字数に届いています。あとは推敲の時間です。':'書く日が1日も残りません。推敲や予備の日数を減らすか、書ける曜日を増やしてください。';
+if(m){b.appendChild(el('p',r&&r.e==='done'?'big':'err',m));return}
+var two=k!==1&&r.a&&r.b,o=r.a?r.wk:r.we,main='1日 '+f(o)+'字'+(two?'（土日は '+f(r.we)+'字）':'');
+var B=el('p','big','1日 '+f(o)+'字');if(two)B.appendChild(el('small','','（土日は '+f(r.we)+'字）'));b.appendChild(B);
+var s1='残り '+f(r.rest)+'字を、'+lab(r.last,1)+'までの書く日 '+(r.a+r.b)+'日'+(two?'（平日 '+r.a+'日・土日 '+r.b+'日。土日の1日は、平日の'+(k===.5?'半日':k+'日')+'分）':'')+'で割った数です。',s2='30分で'+f(p3)+'字なら、1日に約'+hm(mins(o,p3))+(two?'（土日は約'+hm(mins(r.we,p3))+'）':'')+'かかります。';
+b.appendChild(el('p','sub',s1));b.appendChild(el('p','sub','本文を書き終わる日の目安は、'+lab(r.end,1)+'です。'));b.appendChild(el('p','sub',s2));
+if(mins(Math.max(o,two?r.we:0),p3)>480)b.appendChild(el('p','warn','1日に8時間より長くかかる計算です。書ける曜日・目標の字数・締切のどれかを見直してください。'));
+var t=el('table','pt'),h=el('tr'),tb=el('tbody'),y=new Date(st*DAY).getUTCFullYear()!==new Date(dl*DAY).getUTCFullYear(),L=[];(w?['この日まで','今回（字）','合計（字）']:['この日まで','合計（字）']).forEach(function(x){var c=el('th','',x);c.scope='col';h.appendChild(c)});var th=el('thead');th.appendChild(h);t.appendChild(th);
+var py=y?0:-1;r.rows.forEach(function(x){var yy=new Date(x.n*DAY).getUTCFullYear(),sy=py>=0&&yy!==py,e=el('tr'),a=el('th','',sy?yy+'年':'');if(sy){py=yy;a.appendChild(el('br'))}a.appendChild(document.createTextNode(lab(x.n)));var c=el('td'),d=el('td');a.scope='row';c.textContent=f(x.sum);d.appendChild(el('b','',f(w+x.sum)));e.appendChild(a);if(w)e.appendChild(c);e.appendChild(d);tb.appendChild(e);L.push(lab(x.n,sy)+'まで … 合計 '+f(w+x.sum)+'字')});t.appendChild(tb);q.appendChild(t);
+var s3='本文は '+lab(r.end,y)+'に書き終わり、締切の '+lab(dl,y)+'の前日まで '+f(dl-1-r.end)+'日を、推敲・予備・提出の準備に使えます。';if(dl-1===r.end)s3='本文は、締切の前日の '+lab(r.end,y)+'に書き終わります。推敲の日がないので、気をつけてください。';q.appendChild(el('p','sub',s3));
+txt=['【執筆ペースの予定】','締切 '+lab(dl,1)+'／目標 '+f(g)+'字',main,s1,''].concat(L,['',s3]).join('\n')}
+$('sk-cp').addEventListener('click',function(){var b=this,m=function(x){b.textContent=x;setTimeout(function(){b.textContent='予定をコピー'},1800)};if(!txt)return m('まだ予定がありません');
+function old(){var a=el('textarea');a.value=txt;a.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.appendChild(a);a.select();var k=document.execCommand('copy');a.remove();m(k?'コピーしました':'コピーできませんでした')}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){m('コピーしました')},old);else old()});
+var d=new Date(),t0=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY;$('sk-s').value=iso(t0);$('sk-d').value=iso(t0+60);
+['sk-s','sk-d','sk-g','sk-w','sk-k','sk-p','sk-r','sk-y','sk-wd'].forEach(function(i){$(i).addEventListener('input',run)});run()})();
+</script>
+<!-- hinagado-count --><script>(function(){try{var n=navigator;if(location.hostname!=='hinagado.github.io'||n.webdriver||n.doNotTrack==='1'||n.globalPrivacyControl)return;var r='';try{if(document.referrer){var h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h;}}catch(e){}fetch('https://script.google.com/macros/s/AKfycbwpjqQ1_9-8B6BsPATjMock46vFV-kEBeAFLwIxgC08nu0j3bL2VAwZVcjbeewVziDgoA/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:"/keisan/shimekiri.html",r:r})}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>
