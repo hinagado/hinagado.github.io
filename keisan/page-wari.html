@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src https://script.google.com https://script.googleusercontent.com">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>同人誌のページ割り（台割）の計算｜ひなが堂</title>
+<meta name="description" content="章ごとのページ数を入れると、何ページ目から始まるか、左右どちらのページか、白ページを入れる場所、総ページ数が出ます。目次に書くページ番号の表も写せます。登録なし・無料。">
+<meta property="og:title" content="同人誌のページ割り（台割）の計算｜ひなが堂">
+<meta property="og:description" content="章ごとのページ数を入れると、何ページ目から始まるか、左右どちらのページか、白ページを入れる場所、総ページ数が出ます。目次に書くページ番号の表も写せます。登録なし・無料。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hinagado.github.io/assets/img/og.jpg">
+<meta property="og:site_name" content="ひなが堂">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://hinagado.github.io/keisan/page-wari.html">
+<meta property="og:url" content="https://hinagado.github.io/keisan/page-wari.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://hinagado.github.io/"}, {"@type": "ListItem", "position": 2, "name": "計算の道具", "item": "https://hinagado.github.io/keisan/"}, {"@type": "ListItem", "position": 3, "name": "同人誌のページ割り（台割）の計算"}]}</script>
+<meta name="theme-color" content="#24466b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='42' height='42' aria-hidden='true' focusable='false'%3E%3Crect x='12' y='12' width='96' height='96' rx='30' fill='%23fffbf4' stroke='%2324466b' stroke-width='9'/%3E%3Ccircle cx='45' cy='62' r='5.2' fill='%2324466b'/%3E%3Ccircle cx='75' cy='62' r='5.2' fill='%2324466b'/%3E%3Cpath d='M53.5 71 Q60 77 66.5 71' fill='none' stroke='%2324466b' stroke-width='4.2' stroke-linecap='round'/%3E%3Cellipse cx='33.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3Cellipse cx='86.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+:root{--ai:#24466b;--ai-deep:#172f4b;--ai-soft:#e4ebf2;--kinari:#f6efe2;--paper:#fffbf4;--shu:#d9573a;--ink:#2b2a28;--muted:#6e675c;--line:#e6dccb;--pale:#fff8d6;--ok:#2f7a4f;--warn:#b5462a;
+  --jp:"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  --round:"BIZ UDPGothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  --en:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kinari);color:var(--ink);font-family:var(--jp);font-size:18px;line-height:1.85;letter-spacing:.02em}
+a{color:var(--ai)}
+h1,h2,h3{font-family:var(--round);font-weight:700;line-height:1.5;color:var(--ai-deep);letter-spacing:.04em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+.grid-bg{background-image:linear-gradient(rgba(36,70,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(36,70,107,.045) 1px,transparent 1px);background-size:28px 28px}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:50}
+/* ヘッダー（HP と同じ形） */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,251,244,.95);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;position:relative}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.logo svg{flex:none}
+.logo b{font-family:var(--round);font-size:23px;color:var(--ai);letter-spacing:.12em;line-height:1.2}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;line-height:1.2}
+.gnav{display:flex;gap:6px}
+.gnav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;padding:8px 14px;border-radius:999px}
+.gnav a:hover,.gnav a[aria-current="page"]{background:var(--ai);color:var(--kinari)}
+.menu-btn{display:none;font:inherit;background:none;border:1.5px solid var(--ai);color:var(--ai);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;white-space:nowrap;font-size:16px}
+@media (max-width:760px){.menu-btn{display:block}.gnav{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 16px 18px;display:none}.gnav.open{display:flex}.gnav a{padding:14px 16px;font-size:17px}}
+@media (max-width:440px){.logo small{display:none}.logo b{font-size:21px}}
+/* 見出し */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;color:var(--muted);padding-top:24px}
+.crumbs b{font-weight:500}
+.page-head{padding:20px 0 24px}
+.page-head h1{font-size:clamp(26px,4.4vw,38px);margin:0;overflow-wrap:anywhere}
+.eyebrow{font-family:var(--en);font-style:italic;color:var(--shu);font-size:15px;letter-spacing:.18em;display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--shu)}
+.lead{color:var(--muted);max-width:720px;margin:12px 0 0}
+/* 道具のカード */
+.tools{display:grid;gap:22px;max-width:860px}
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 26px;min-width:0}
+.tool h2{font-size:22px;margin:0 0 6px;padding-left:12px;border-left:5px solid var(--shu)}
+.tool .how{color:var(--muted);font-size:15.5px;margin:0 0 14px}
+@media (max-width:600px){.tool{padding:20px 16px;border-radius:18px}}
+.f{display:block;font-weight:700;color:var(--ai-deep);margin:12px 0 4px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row>.cell{flex:1 1 230px;min-width:0}
+input.t,select.t{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);min-height:52px}
+select.t{background:var(--pale)}
+input.t:focus,select.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:16.5px;cursor:pointer}
+.chk input{width:24px;height:24px;margin:3px 0 0;flex:none;accent-color:var(--ai)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 0;min-width:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;border:2px solid var(--ai);border-radius:12px;padding:10px 6px;font-weight:700;color:var(--ai);background:#fff;cursor:pointer;line-height:1.3;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seg span small{font-size:13px;font-weight:500}
+.seg input:checked+span{background:var(--ai);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #9cc0e6}
+.btn{appearance:none;font:inherit;font-weight:700;border-radius:999px;border:2px solid var(--ai);background:#fff;color:var(--ai);padding:8px 16px;cursor:pointer;min-height:44px;font-size:16px}
+.btn:hover{background:var(--ai-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.result{background:#fff;border:3px solid var(--ai);border-radius:18px;padding:14px 18px;margin:16px 0 0;min-width:0}
+.result .big{font-family:var(--round);font-size:clamp(24px,6vw,32px);font-weight:700;color:var(--ai-deep);line-height:1.4;margin:0;overflow-wrap:anywhere}
+.result .big small{font-size:.6em;color:var(--muted);font-weight:700}
+.result .sub{margin:6px 0 0;color:var(--ink);font-size:16.5px;overflow-wrap:anywhere}
+.result .err{color:var(--warn);font-weight:700;margin:0}
+.result .warn{color:var(--warn);font-weight:700;margin:8px 0 0;font-size:16px}
+.facts{list-style:none;margin:6px 0 0;padding:0}
+.facts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:1px dashed var(--line);padding:8px 0}
+.facts li:last-child{border-bottom:0}
+.facts li span{color:var(--muted);font-size:16px}
+.facts li b{font-size:19px;color:var(--ai-deep);overflow-wrap:anywhere;text-align:right}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0}
+.privacy{font-size:14.5px;color:var(--ok);font-weight:700;margin:10px 0 0}
+/* 表 */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.table-wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
+table.hy{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+.hy th,.hy td{border-bottom:1px solid #eee5d6;padding:8px 8px;text-align:left;vertical-align:top}
+.hy thead th{position:sticky;top:0;background:var(--ai);color:var(--kinari);font-weight:700;z-index:1;font-size:14.5px}
+.hy td.num{text-align:right;white-space:nowrap}
+.hy tr.now td{background:#fff1b8;font-weight:700}
+.hy tr.kaigen td{background:#eef3f8}
+.hy tr.now.kaigen td{background:#fff1b8}
+.hy .two{display:block;font-size:14px;color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:0 8px;margin:1px 2px 1px 0;border:1.5px solid var(--shu);color:var(--shu);white-space:nowrap}
+.tag.hon{background:var(--shu);color:#fff}
+@media (max-width:420px){table.hy{font-size:14.5px}.hy th,.hy td{padding:7px 5px}}
+/* 説明の枠（HP の .prose に合わせる） */
+.prose{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 30px;margin:28px 0 0;max-width:860px;overflow-wrap:anywhere}
+.prose h2{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--shu)}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{color:#47433c}
+.prose ul{padding-left:1.3em}
+.prose .table-wrap{max-height:none;margin:10px 0}
+@media (max-width:600px){.prose{padding:22px 16px;border-radius:18px}}
+.src-list{font-size:14.5px;line-height:1.75;padding-left:1.2em}
+.src-list li{margin:8px 0}
+.rel-cards{display:grid;gap:14px;margin-top:14px}
+.rel-card{background:var(--kinari);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.rel-card h3{margin:0;font-size:18px}
+.rel-card h3 a{text-decoration:none}
+.rel-card h3 a:hover{text-decoration:underline}
+.prose .rel-card p{margin:2px 0 0;font-size:15.5px;color:var(--muted)}
+.more{list-style:none;padding:0;display:grid;gap:8px}
+.more a{font-weight:700}
+details.hol{margin:14px 0 0}
+details.hol summary{cursor:pointer;font-weight:700;color:var(--ai);min-height:44px;display:flex;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1120px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.card .en{font-family:var(--en);font-style:italic;color:var(--shu);font-size:14px;letter-spacing:.14em}
+.card h2{margin:0;font-size:21px}
+.card h2 a{text-decoration:none;color:inherit}
+.card h2 a:hover{text-decoration:underline}
+.card p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
+.card .go{margin-top:10px;font-weight:700}
+main{padding-bottom:80px}
+/* フッター（HP と同じ形） */
+.site-footer{background:var(--ai-deep);color:#d9e0e8;padding:56px 0 28px}
+.site-footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.site-footer .logo b{color:var(--kinari)}
+.site-footer .logo small{color:#aebccb}
+.site-footer p{font-size:14px;line-height:1.9;margin:16px 0 0;color:#c4cfdb}
+.fnav{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 24px;align-content:start}
+.fnav a{color:#e9eef3;text-decoration:none;font-size:15px;padding:6px 0}
+.fnav a:hover{text-decoration:underline}
+.copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px;color:#9fb0c2;font-family:var(--en)}
+@media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
+@media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
+textarea.t{min-height:250px;line-height:1.7;resize:vertical;width:100%}.pt{width:100%;border-collapse:collapse;margin:10px 0 0;table-layout:fixed}.pt caption{text-align:left;font-weight:700;color:var(--ai-deep);padding:6px 0}.pt th,.pt td{padding:9px 4px;border-bottom:1px dashed var(--line);text-align:right;font-weight:400;overflow-wrap:anywhere}.pt thead th{white-space:nowrap;font-size:15px}.pt th:first-child{text-align:left;width:40%}.big small{white-space:nowrap}.pt tr.w th,.pt tr.w td{background:#fff6dc}
+.sp{display:flex;flex-wrap:wrap;gap:12px 14px;margin:12px 0 0;padding:0;list-style:none}.sp li{display:flex}.sp div{width:62px;height:88px;border:1px solid var(--line);background:#fff;padding:5px 4px;font-size:12px;line-height:1.35;overflow:hidden;overflow-wrap:anywhere}.sp div+div{border-left:2px solid var(--ai-deep)}.sp div b{display:block;font-size:14px;color:var(--ai-deep)}.sp div.s{background:#e6eef6}.sp div.w{background:#fff6dc}.sp div.x{background:transparent;border-style:dashed}
+.warn{margin:12px 0 0;padding:10px 12px;background:#fff6dc;border-radius:10px;font-size:15.5px}.cp{margin-top:14px}.lk{background:none;border:0;padding:6px 0;font:inherit;color:var(--ai);text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO — くらしと仕事のひな形屋</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav">メニュー</button>
+    <nav class="gnav" id="gnav" aria-label="サイトのメニュー">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../about.html">このお店</a>
+      <a href="../contact.html">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="grid-bg">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../index.html">ホーム</a><span>›</span><a href="index.html">計算の道具</a><span>›</span><b>同人誌のページ割り（台割）の計算</b></nav>
+    <div class="page-head"><p class="eyebrow">Layout</p><h1>同人誌のページ割り（台割）の計算</h1>
+      <p class="lead">章の頭は左右どちらのページ？ 白ページはどこに要る？ 目次には何ページと書く？ 章ごとのページ数を並べるだけで、まとめて出します。</p></div>
+    <div class="tools">
+      <section class="tool" aria-labelledby="h-pw1">
+        <h2 id="h-pw1">本の中身を、上から順に書く</h2>
+        <p class="how" id="pw-h">1行に1つ、「名前 ページ数」の形で書きます。表紙は入れません。<b>奇数ページから始めたい物は、頭に「＊」</b>を付けてください（章の頭を、見開きのいつも同じ側にそろえる時に使います）。</p>
+        <label class="f" for="pw-t">本の中身</label><textarea class="t" id="pw-t" spellcheck="false" aria-describedby="pw-h">＊扉 1
+＊目次 1
+＊第一章 24
+＊第二章 31
+＊第三章 28
+あとがき 2
+奥付 1</textarea>
+        <p class="how">入っているのは例です。<button type="button" class="lk" id="pw-x">例を消して書き始める</button></p>
+        <div class="row"><div class="cell"><label class="f" for="pw-d">文字の向き</label><select class="t" id="pw-d"><option value="v" selected>縦書き（右とじ）</option><option value="h">横書き（左とじ）</option></select></div><div class="cell"><label class="f" for="pw-o">奇数ページから始める物</label><select class="t" id="pw-o"><option value="mark" selected>「＊」を付けた行だけ</option><option value="all">全部</option><option value="none">なし（続けて入れる）</option></select></div></div>
+        <div class="row"><div class="cell"><label class="f" for="pw-m">本文の紙の総ページ数（表紙は別）</label><select class="t" id="pw-m"><option value="1">決まりなし</option><option value="2">2の倍数</option><option value="4" selected>4の倍数</option><option value="8">8の倍数</option></select></div><div class="cell"><label class="f" for="pw-s">はじめのページの番号</label><select class="t" id="pw-s"><option value="1" selected>1（本文の紙の1枚目から）</option><option value="3">3（表紙を1・2と数える）</option></select></div></div>
+        <div class="row"><div class="cell"><label class="f" for="pw-l">最後の行（奥付など）</label><select class="t" id="pw-l"><option value="1" selected>いちばん最後のページに置く</option><option value="0">前の物に続けて置く</option></select></div></div>
+      </section>
+      <section class="tool" aria-labelledby="h-pw2">
+        <h2 id="h-pw2">できあがりのページ割り</h2>
+        <div class="result" id="pw-out" aria-live="polite"></div>
+        <div id="pw-tb"></div>
+        <button type="button" class="btn btn-main cp" id="pw-c">表を写す</button> <span id="pw-cm" role="status"></span>
+      </section>
+      <section class="tool" aria-labelledby="h-pw3">
+        <h2 id="h-pw3">見開きで見る</h2>
+        <p class="how" id="pw-vh"></p>
+        <ul class="sp" id="pw-v"></ul>
+      </section>
+    </div>
+    <div class="prose">
+      <h2>右ページと左ページの決まり方</h2>
+      <p>ここでいう1ページ目は、表紙を開いて最初に出てくる、本文の紙の1枚目の表です。</p>
+      <ul>
+        <li><b>縦書き（右とじ）</b>：表紙をめくって最初の1ページ目は<b>左</b>です。奇数ページはいつも左、偶数ページはいつも右になります。</li>
+        <li><b>横書き（左とじ）</b>：最初の1ページ目は<b>右</b>です。奇数ページはいつも右、偶数ページはいつも左になります。</li>
+        <li><b>表紙を1・2ページと数える時</b>：本文の紙の1枚目は3ページ目です。1も3も奇数なので、左右は変わりません。</li>
+      </ul>
+      <p>印刷所によって、ページ番号の数え方（表紙を数えるか）や、番号を入れるページの決まりが違います。入稿先の案内を先に見て、「はじめのページの番号」を合わせてください。</p>
+      <h2>白ページの入れ方</h2>
+      <ul>
+        <li><b>章の頭をそろえるための白ページ</b>：前の章が奇数ページで終わると、次は偶数ページです。次の章を奇数ページから始めたい時は、間に白いページが1つ入ります。</li>
+        <li><b>総ページ数を合わせるための白ページ</b>：何の倍数にするかは、とじ方と印刷所で違います。奥付を最後に置く形なら、白ページは奥付の前に入ります。気になる時は、あとがき・既刊の紹介・次の本のお知らせを入れて埋めても作れます。</li>
+        <li><b>章を続けて入れる作り方もあります</b>：ページを増やしたくない時は、「なし（続けて入れる）」を選ぶと、章のための白ページが無くなります。</li>
+      </ul>
+      <h2>Word やPDFで作る時の注意</h2>
+      <ul>
+        <li><b>白ページも1ページ</b>：章ごとに PDF を作って後でつなぐ時は、白いページも1ページ分の PDF として、表の順番どおりにはさみます。</li>
+        <li><b>章の途中でページが増えたら</b>：後ろの章の番号も、左右も、全部動きます。原稿が固まってから目次の番号を書き、入稿の前にもう一度この表と見くらべてください。</li>
+        <li><b>番号を見せないページも数える</b>：扉や白ページに番号を印刷しなくても、ページとしては数えます。</li>
+      </ul>
+      <p>まだ章のページ数が分からない時は、<a href="page-su.html">小説の文字数・ページ数の計算</a>で、字数から見積もれます。奥付に書くことは<a href="../articles/doujinshi-okuzuke-kakikata.html">同人誌の奥付の書き方</a>にまとめています。</p>
+      <h2>本文を作る時に使うもの</h2>
+      <div class="rel-cards">
+        <div class="rel-card"><h3><a href="../items/shosetsu-honbun-lite.html">【無料お試し版】小説同人誌 本文テンプレート（Word）</a></h3><p>文庫サイズの縦書き。余白・ページ番号・章の見出しを決めてあります</p></div>
+        <div class="rel-card"><h3><a href="../items/shosetsu-okuzuke-lite.html">【無料お試し版】奥付のテンプレート</a></h3><p>最後のページに置く、発行日や連絡先の1枚を作れます</p></div>
+      </div>
+      <h2>ほかの計算の道具</h2>
+      <ul class="more"><li><a href="page-su.html">小説の文字数・ページ数の計算 →</a></li><li><a href="hyoshi-size.html">同人誌の表紙サイズの計算 →</a></li><li><a href="hanpu-kakaku.html">同人誌の頒布価格と部数の計算 →</a></li><li><a href="index.html">計算の道具の一覧へ →</a></li></ul>
+      <p class="note">まちがいに気づいたら、<a href="../contact.html">お問い合わせ</a>からお知らせください。</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO</small></span></a>
+      <p>くらしと仕事を少しラクにする「ひな形」と、<br>ちょっと楽しいデジタルの小物をつくる小さなお店です。</p>
+    </div>
+    <nav class="fnav" aria-label="サイトの案内">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../keisan/index.html">計算の道具</a>
+      <a href="../kurashi/index.html">くらしのアプリ</a>
+      <a href="../play/index.html">無料ゲーム</a>
+      <a href="../about.html">このお店について</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../studio/index.html">ホームページ制作（制作室）</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+    <div class="copy">© <span data-year>2026</span> HINAGADO</div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),n=document.querySelector('.gnav');
+if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'閉じる':'メニュー';});}
+document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});})();
+</script>
+<script>
+(function(){'use strict';
+// 1行＝「＊名前 ページ数」。＊は奇数ページから始める印。戻り {items:[{name,pages,odd}],bad:[行番号]}
+function readRows(t){var o={items:[],bad:[]};t.replace(/\r\n?/g,'\n').split('\n').forEach(function(l,i){var s=l.trim();if(!s)return;var m=/^([＊*]?)\s*(.*?)[\s,，、:：…]*([0-9０-９]{1,4})\s*(?:ページ|頁|[pPｐＰ])?$/.exec(s),n=m?+m[3].normalize('NFKC'):0;if(!m||!m[2]||/[0-9０-９]$/.test(m[2])&&!/[\s,，、:：…]/.test(s.slice(s.indexOf(m[2],m[1].length)+m[2].length).charAt(0))||n<1)o.bad.push(i+1);else o.items.push({name:m[2],pages:n,odd:!!m[1]})});return o}
+// mode: mark=＊の行だけ奇数ページから all=全部 none=続ける。mult=総ページの倍数。last=最後の行をいちばん最後のページに（奇数の決まりより先）。start=最初のページの番号（1か3）
+function plan(items,mode,mult,last,start){var p=[],pos=0;function blank(n,why){if(n>0){p.push({name:'白ページ',from:pos,pages:n,blank:why});pos+=n}}
+items.forEach(function(it,i){var end=last&&i===items.length-1;if(end)blank(Math.ceil((pos+it.pages)/mult)*mult-it.pages-pos,'end');else if(mode==='all'||mode==='mark'&&it.odd)blank(pos%2,'odd');p.push({name:it.name,from:pos,pages:it.pages});pos+=it.pages});
+blank(Math.ceil(pos/mult)*mult-pos,'end');
+return{rows:p.map(function(r){return{name:r.name,a:r.from+start,b:r.from+r.pages-1+start,n:r.pages,blank:r.blank||''}}),total:pos,white:p.reduce(function(s,r){return s+(r.blank?r.pages:0)},0)}}
+var $=function(i){return document.getElementById(i)},copy='';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function run(){var b=$('pw-out'),q=$('pw-tb'),v=$('pw-v'),ta=$('pw-t');b.textContent=q.textContent=v.textContent=$('pw-cm').textContent=$('pw-vh').textContent='';copy='';$('pw-c').hidden=true;
+var R=readRows(ta.value),L=R.items,bad=R.bad;if(bad.length)ta.setAttribute('aria-invalid','true');else ta.removeAttribute('aria-invalid');
+if(bad.length)b.appendChild(el('p','err',bad.slice(0,5).join('・')+'行目'+(bad.length>5?'ほか':'')+'が読めません。「名前 ページ数」の形で、ページ数は1以上にしてください。直るまで、その行は数えていません（表を写すボタンも出ません）。'));
+if(!L.length){if(!bad.length)b.appendChild(el('p','err','本の中身を、1行に1つ書いてください。'));return}
+if(L.length>300){b.appendChild(el('p','err','300行までにしてください。'));return}
+var V=$('pw-d').value==='v',st=+$('pw-s').value,P=plan(L,$('pw-o').value,+$('pw-m').value,$('pw-l').value==='1',st),side=function(n){return (n%2===1)===V?'左':'右'};
+var B=el('p','big','ぜんぶで '+P.total.toLocaleString('ja-JP')+'ページ');B.appendChild(el('small','',P.white?'（うち白ページ '+P.white+'）':'（白ページなし）'));b.appendChild(B);
+if(st===3)b.appendChild(el('p','sub','本文の紙だけのページ数です。番号は3から始まるので、最後のページの番号は '+(P.total+2)+' です。表紙（表・裏と、その内側で4ページ）は、この数に入っていません。'));
+var w=P.rows.filter(function(r){return r.blank});if(w.length)b.appendChild(el('p','sub','白ページは '+w.map(function(r){return r.n>1?r.a+'〜'+r.b:r.a}).join('・')+' ページ目です。'));
+var t=el('table','pt'),h=el('tr'),th=el('thead'),tb=el('tbody');t.appendChild(el('caption','','始まるページと、左右'));['名前','始まり','終わり','頭は'].forEach(function(x){var e=el('th','',x);e.scope='col';h.appendChild(e)});th.appendChild(h);t.appendChild(th);
+P.rows.forEach(function(r){var e=el('tr',r.blank?'w':''),d=el('th','',r.name);d.scope='row';e.appendChild(d);[r.a,r.b,side(r.a)].forEach(function(x){e.appendChild(el('td','',x))});tb.appendChild(e)});t.appendChild(tb);q.appendChild(t);
+copy='名前\t始まり\t終わり\tページ数\t頭の側\n'+P.rows.map(function(r){return[r.name,r.a,r.b,r.n,side(r.a)].join('\t')}).join('\n');$('pw-c').hidden=!!bad.length;
+// 見開き：1つ目は片側だけ。始まりか白ページのある見開きだけ描く
+var end=st+P.total-1,at={},need={};P.rows.forEach(function(r){for(var i=r.a;i<=r.b;i++)if(i===r.a||r.blank){at[i]=r;need[Math.floor(i/2)]=1}});
+var keys=Object.keys(need).map(Number).sort(function(a,b){return a-b}),max=120;$('pw-vh').textContent='何かが始まる所と、白ページのある見開きだけを並べています。青は始まりのページ、黄色は白ページ、点線は表紙の側です。'+(keys.length>max?'はじめの'+max+'組だけ出しています。':'');
+function pg(n){if(n<st||n>end){return el('div','x',n<st?'表紙の内側':'裏表紙の内側')}var r=at[n],e=el('div',r?(r.blank?'w':'s'):'');e.appendChild(el('b','',n));if(r)e.appendChild(document.createTextNode(r.blank?'白':r.name));return e}
+keys.slice(0,max).forEach(function(k){var li=el('li'),ev=pg(k*2),od=pg(k*2+1);if(V){li.appendChild(od);li.appendChild(ev)}else{li.appendChild(ev);li.appendChild(od)}v.appendChild(li)})}
+$('pw-x').addEventListener('click',function(){$('pw-t').value='';this.parentNode.hidden=true;run();$('pw-t').focus()});
+$('pw-c').addEventListener('click',function(){var ok=function(){$('pw-cm').textContent='写しました。Excel やメモに貼れます。'},no=function(){$('pw-cm').textContent='写せませんでした。表を選んで写してください。'};if(navigator.clipboard&&copy)navigator.clipboard.writeText(copy).then(ok,no);else no()});
+['pw-t','pw-d','pw-o','pw-m','pw-s','pw-l'].forEach(function(i){$(i).addEventListener('input',run)});run()})();
+</script>
+<!-- hinagado-count --><script>(function(){try{var n=navigator;if(location.hostname!=='hinagado.github.io'||n.webdriver||n.doNotTrack==='1'||n.globalPrivacyControl)return;var r='';try{if(document.referrer){var h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h;}}catch(e){}fetch('https://script.google.com/macros/s/AKfycbwpjqQ1_9-8B6BsPATjMock46vFV-kEBeAFLwIxgC08nu0j3bL2VAwZVcjbeewVziDgoA/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:"/keisan/page-wari.html",r:r})}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>
