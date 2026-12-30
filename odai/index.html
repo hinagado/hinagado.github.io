@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src https://script.google.com https://script.googleusercontent.com">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>小説のお題くじ（書き出しの1文つき）｜ひなが堂</title>
+<meta name="description" content="小説のお題を1つ引くくじ。場面・書き出しの1文・3つの問い・ひとひねりつき。5分・15分・1時間から選べて、その場で書いて字数も数えられます。登録なし・無料。">
+<meta property="og:title" content="小説のお題くじ（書き出しの1文つき）｜ひなが堂">
+<meta property="og:description" content="小説のお題を1つ引くくじ。場面・書き出しの1文・3つの問い・ひとひねりつき。5分・15分・1時間から選べて、その場で書いて字数も数えられます。登録なし・無料。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hinagado.github.io/assets/img/og.jpg">
+<meta property="og:site_name" content="ひなが堂">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://hinagado.github.io/odai/">
+<meta property="og:url" content="https://hinagado.github.io/odai/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://hinagado.github.io/"}, {"@type": "ListItem", "position": 2, "name": "小説のお題くじ（書き出しの1文つき）"}]}</script>
+<meta name="theme-color" content="#24466b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='42' height='42' aria-hidden='true' focusable='false'%3E%3Crect x='12' y='12' width='96' height='96' rx='30' fill='%23fffbf4' stroke='%2324466b' stroke-width='9'/%3E%3Ccircle cx='45' cy='62' r='5.2' fill='%2324466b'/%3E%3Ccircle cx='75' cy='62' r='5.2' fill='%2324466b'/%3E%3Cpath d='M53.5 71 Q60 77 66.5 71' fill='none' stroke='%2324466b' stroke-width='4.2' stroke-linecap='round'/%3E%3Cellipse cx='33.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3Cellipse cx='86.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+:root{--ai:#24466b;--ai-deep:#172f4b;--ai-soft:#e4ebf2;--kinari:#f6efe2;--paper:#fffbf4;--shu:#d9573a;--ink:#2b2a28;--muted:#6e675c;--line:#e6dccb;--pale:#fff8d6;--ok:#2f7a4f;--warn:#b5462a;
+  --jp:"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  --round:"BIZ UDPGothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  --en:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kinari);color:var(--ink);font-family:var(--jp);font-size:18px;line-height:1.85;letter-spacing:.02em}
+a{color:var(--ai)}
+h1,h2,h3{font-family:var(--round);font-weight:700;line-height:1.5;color:var(--ai-deep);letter-spacing:.04em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+.grid-bg{background-image:linear-gradient(rgba(36,70,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(36,70,107,.045) 1px,transparent 1px);background-size:28px 28px}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:50}
+/* ヘッダー（HP と同じ形） */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,251,244,.95);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;position:relative}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.logo svg{flex:none}
+.logo b{font-family:var(--round);font-size:23px;color:var(--ai);letter-spacing:.12em;line-height:1.2}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;line-height:1.2}
+.gnav{display:flex;gap:6px}
+.gnav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;padding:8px 14px;border-radius:999px}
+.gnav a:hover,.gnav a[aria-current="page"]{background:var(--ai);color:var(--kinari)}
+.menu-btn{display:none;font:inherit;background:none;border:1.5px solid var(--ai);color:var(--ai);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;white-space:nowrap;font-size:16px}
+@media (max-width:760px){.menu-btn{display:block}.gnav{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 16px 18px;display:none}.gnav.open{display:flex}.gnav a{padding:14px 16px;font-size:17px}}
+@media (max-width:440px){.logo small{display:none}.logo b{font-size:21px}}
+/* 見出し */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;color:var(--muted);padding-top:24px}
+.crumbs b{font-weight:500}
+.page-head{padding:20px 0 24px}
+.page-head h1{font-size:clamp(26px,4.4vw,38px);margin:0;overflow-wrap:anywhere}
+.eyebrow{font-family:var(--en);font-style:italic;color:var(--shu);font-size:15px;letter-spacing:.18em;display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--shu)}
+.lead{color:var(--muted);max-width:720px;margin:12px 0 0}
+/* 道具のカード */
+.tools{display:grid;gap:22px;max-width:860px}
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 26px;min-width:0}
+.tool h2{font-size:22px;margin:0 0 6px;padding-left:12px;border-left:5px solid var(--shu)}
+.tool .how{color:var(--muted);font-size:15.5px;margin:0 0 14px}
+@media (max-width:600px){.tool{padding:20px 16px;border-radius:18px}}
+.f{display:block;font-weight:700;color:var(--ai-deep);margin:12px 0 4px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row>.cell{flex:1 1 230px;min-width:0}
+input.t,select.t{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);min-height:52px}
+select.t{background:var(--pale)}
+input.t:focus,select.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:16.5px;cursor:pointer}
+.chk input{width:24px;height:24px;margin:3px 0 0;flex:none;accent-color:var(--ai)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 0;min-width:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;border:2px solid var(--ai);border-radius:12px;padding:10px 6px;font-weight:700;color:var(--ai);background:#fff;cursor:pointer;line-height:1.3;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seg span small{font-size:13px;font-weight:500}
+.seg input:checked+span{background:var(--ai);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #9cc0e6}
+.btn{appearance:none;font:inherit;font-weight:700;border-radius:999px;border:2px solid var(--ai);background:#fff;color:var(--ai);padding:8px 16px;cursor:pointer;min-height:44px;font-size:16px}
+.btn:hover{background:var(--ai-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.result{background:#fff;border:3px solid var(--ai);border-radius:18px;padding:14px 18px;margin:16px 0 0;min-width:0}
+.result .big{font-family:var(--round);font-size:clamp(24px,6vw,32px);font-weight:700;color:var(--ai-deep);line-height:1.4;margin:0;overflow-wrap:anywhere}
+.result .big small{font-size:.6em;color:var(--muted);font-weight:700}
+.result .sub{margin:6px 0 0;color:var(--ink);font-size:16.5px;overflow-wrap:anywhere}
+.result .err{color:var(--warn);font-weight:700;margin:0}
+.result .warn{color:var(--warn);font-weight:700;margin:8px 0 0;font-size:16px}
+.facts{list-style:none;margin:6px 0 0;padding:0}
+.facts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:1px dashed var(--line);padding:8px 0}
+.facts li:last-child{border-bottom:0}
+.facts li span{color:var(--muted);font-size:16px}
+.facts li b{font-size:19px;color:var(--ai-deep);overflow-wrap:anywhere;text-align:right}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0}
+.privacy{font-size:14.5px;color:var(--ok);font-weight:700;margin:10px 0 0}
+/* 表 */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.table-wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
+table.hy{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+.hy th,.hy td{border-bottom:1px solid #eee5d6;padding:8px 8px;text-align:left;vertical-align:top}
+.hy thead th{position:sticky;top:0;background:var(--ai);color:var(--kinari);font-weight:700;z-index:1;font-size:14.5px}
+.hy td.num{text-align:right;white-space:nowrap}
+.hy tr.now td{background:#fff1b8;font-weight:700}
+.hy tr.kaigen td{background:#eef3f8}
+.hy tr.now.kaigen td{background:#fff1b8}
+.hy .two{display:block;font-size:14px;color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:0 8px;margin:1px 2px 1px 0;border:1.5px solid var(--shu);color:var(--shu);white-space:nowrap}
+.tag.hon{background:var(--shu);color:#fff}
+@media (max-width:420px){table.hy{font-size:14.5px}.hy th,.hy td{padding:7px 5px}}
+/* 説明の枠（HP の .prose に合わせる） */
+.prose{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 30px;margin:28px 0 0;max-width:860px;overflow-wrap:anywhere}
+.prose h2{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--shu)}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{color:#47433c}
+.prose ul{padding-left:1.3em}
+.prose .table-wrap{max-height:none;margin:10px 0}
+@media (max-width:600px){.prose{padding:22px 16px;border-radius:18px}}
+.src-list{font-size:14.5px;line-height:1.75;padding-left:1.2em}
+.src-list li{margin:8px 0}
+.rel-cards{display:grid;gap:14px;margin-top:14px}
+.rel-card{background:var(--kinari);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.rel-card h3{margin:0;font-size:18px}
+.rel-card h3 a{text-decoration:none}
+.rel-card h3 a:hover{text-decoration:underline}
+.prose .rel-card p{margin:2px 0 0;font-size:15.5px;color:var(--muted)}
+.more{list-style:none;padding:0;display:grid;gap:8px}
+.more a{font-weight:700}
+details.hol{margin:14px 0 0}
+details.hol summary{cursor:pointer;font-weight:700;color:var(--ai);min-height:44px;display:flex;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1120px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.card .en{font-family:var(--en);font-style:italic;color:var(--shu);font-size:14px;letter-spacing:.14em}
+.card h2{margin:0;font-size:21px}
+.card h2 a{text-decoration:none;color:inherit}
+.card h2 a:hover{text-decoration:underline}
+.card p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
+.card .go{margin-top:10px;font-weight:700}
+main{padding-bottom:80px}
+/* フッター（HP と同じ形） */
+.site-footer{background:var(--ai-deep);color:#d9e0e8;padding:56px 0 28px}
+.site-footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.site-footer .logo b{color:var(--kinari)}
+.site-footer .logo small{color:#aebccb}
+.site-footer p{font-size:14px;line-height:1.9;margin:16px 0 0;color:#c4cfdb}
+.fnav{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 24px;align-content:start}
+.fnav a{color:#e9eef3;text-decoration:none;font-size:15px;padding:6px 0}
+.fnav a:hover{text-decoration:underline}
+.copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px;color:#9fb0c2;font-family:var(--en)}
+@media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
+@media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
+.od-no{font-size:30px;color:#a5690c;font-weight:700;margin-right:12px}.od-k{background:#fdf0c8;border-left:6px solid #c8841a;border-radius:0 12px 12px 0;padding:12px 18px;margin:14px 0;font-size:20px}.od-k small{display:block;color:#7d4f08;font-weight:700;font-size:14px}.od-q{margin:0 0 12px 1.4em;padding:0}.od-h b{background:#7d4f08;color:#fff;font-size:14px;border-radius:6px;padding:3px 9px;margin-right:8px}.od-h{margin:8px 0}
+textarea.t{width:100%;font:inherit;font-size:18px;line-height:1.9;padding:12px 14px;border:2px solid #c9bda6;border-radius:12px;background:#fff;color:var(--ink);min-height:220px;resize:vertical}textarea.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}.od-s{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:8px;font-weight:700}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO — くらしと仕事のひな形屋</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav">メニュー</button>
+    <nav class="gnav" id="gnav" aria-label="サイトのメニュー">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../about.html">このお店</a>
+      <a href="../contact.html">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="grid-bg">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../index.html">ホーム</a><span>›</span><b>小説のお題くじ（書き出しの1文つき）</b></nav>
+    <div class="page-head"><p class="eyebrow">Writing prompts</p><h1>小説のお題くじ（書き出しの1文つき）</h1>
+      <p class="lead">今日は1行も出てこない日に。ボタンを押すと、場面・書き出しの1文・3つの問いがそろったお題が1つ出ます。書き出しを写して、問いに1つ答えるところから始めてください。</p></div>
+    <div class="tools">
+      <section class="tool" aria-labelledby="h-od1">
+        <h2 id="h-od1">お題を引く</h2>
+        <p class="how">使える時間か、今日の止まり方で選べます。全部で10題です。</p>
+        <div class="seg" role="radiogroup" aria-label="お題の種類"><label><input type="radio" name="od-c" value="0" checked><span>おまかせ</span></label><label><input type="radio" name="od-c" value="1"><span>5分</span></label><label><input type="radio" name="od-c" value="2"><span>15分</span></label><label><input type="radio" name="od-c" value="3"><span>1時間</span></label><label><input type="radio" name="od-c" value="4"><span>ふたり</span></label><label><input type="radio" name="od-c" value="5"><span>止まった原稿</span></label></div>
+        <div class="btns"><button class="btn" type="button" id="od-go" style="background:var(--ai);color:#fff;font-size:19px;padding:12px 30px">お題を引く</button></div>
+        <div class="result" id="od-out" aria-live="polite"></div>
+      </section>
+      <section class="tool" aria-labelledby="h-od2">
+        <h2 id="h-od2">ここで書いてみる</h2>
+        <p class="how">字数は空白と改行を数えません。書いた文は保存も送信もしないので、閉じる前に写してください。</p>
+        <label class="f" for="od-tx">書く所</label><textarea class="t" id="od-tx" autocomplete="off"></textarea>
+        <div class="od-s"><span id="od-n">0字</span><span id="od-tm" aria-live="off">5:00</span></div>
+        <div class="btns"><button class="btn" type="button" id="od-cp">書き出しの1文を入れる</button><button class="btn" type="button" data-min="5">5分をはかる</button><button class="btn" type="button" data-min="15">15分をはかる</button><button class="btn" type="button" id="od-st">止める</button><button class="btn" type="button" id="od-cb">書いた文をコピー</button></div>
+        <p class="note" id="od-ms" role="status"></p>
+      </section>
+    </div>
+    <div class="prose">
+      <h2>お題の使い方</h2>
+      <ol><li>書き出しの1文を写します。言葉や人の名前は、変えてかまいません。</li><li>3つの問いのうち、答えやすい物に1つだけ答えます。</li><li>答えを文にして、書き出しにつなげます。</li><li>もう少し書けそうなら、「ひとひねり」の条件を足します。</li></ol>
+      <p>時間は、そこで手を止めるための目安です。とちゅうで終わっても、1行目はもうできています。</p>
+      <h2>書いてみた例</h2>
+      <p>「まちがえた傘」（店を出て少し歩いてから、手の中の傘が自分のではないと気づく）というお題なら、こうなります。</p>
+      <ul><li><b>書き出し</b>：柄のところに、知らない名前が書いてあった。</li><li><b>問い「自分の傘と、どこがちがう？」の答え</b>：自分のは骨が1本曲がっている。</li><li><b>つなげた文</b>：柄のところに、知らない名前が書いてあった。骨は八本とも、まっすぐだった。わたしのは一本曲がっていて、開くたびに少しだけ左が下がる。この傘の人は今ごろ、左の肩をぬらしている。</li></ul>
+      <h2>書いた作品の使い方</h2>
+      <p>このお題と書き出しの例で書いた作品は、ウェブにのせる、本にして頒布する、賞に出す、どれも自由です。連絡も、ページの名前を書くことも要りません。賞に出す時は、その賞の決まりも読んでください。お題の文をまとめて写して配ることは、ご遠慮ください。</p>
+      <h2>100題まとめて使うなら</h2>
+      <p>このページの10題は、「書けない日のお題集」の中の物です。本には100題と、お題から書いた見本5本、場所・季節・気持ちから引く索引が入っています。</p>
+      <div class="rel-cards">
+        <div class="rel-card"><h3><a href="../items/odai100-lite.html">【無料お試し版】書けない日のお題集 10題（PDF）</a></h3><p>印刷して、そのまま書きこめます</p></div>
+        <div class="rel-card"><h3><a href="../items/odai100.html">書けない日のお題集 100題（PDF）</a></h3><p>1ページに1題、書きこむ線つき</p></div>
+      </div>
+      <h2>書いたあとに読むもの</h2>
+      <ul class="more"><li><a href="../articles/shosetsu-jisuu-page-meyasu.html">書いた字数は、文庫で何ページ？ →</a></li><li><a href="../articles/index.html">読みものの一覧へ →</a></li></ul>
+      <p class="note">まちがいに気づいたら、<a href="../contact.html">お問い合わせ</a>からお知らせください。</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO</small></span></a>
+      <p>くらしと仕事を少しラクにする「ひな形」と、<br>ちょっと楽しいデジタルの小物をつくる小さなお店です。</p>
+    </div>
+    <nav class="fnav" aria-label="サイトの案内">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../keisan/index.html">計算の道具</a>
+      <a href="../kurashi/index.html">くらしのアプリ</a>
+      <a href="../play/index.html">無料ゲーム</a>
+      <a href="../about.html">このお店について</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../studio/index.html">ホームページ制作（制作室）</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+    <div class="copy">© <span data-year>2026</span> HINAGADO</div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),n=document.querySelector('.gnav');
+if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'閉じる':'メニュー';});}
+document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});})();
+</script>
+<script>
+(function(){'use strict';
+var D=[{"n": "001", "t": "最後の一個", "b": "二人の前に、同じお菓子がひとつだけ残っている。どちらも手を出さない。", "k": "「どうぞ」が三回、机の上を行ったり来たりした。", "q": ["「どうぞ」と言いながら、手はどこにあった？", "本当に食べたいのは、どちら？", "食べなかったほうは、何と言う？"], "h": "第三の人物が来て、何も知らずに食べる。", "m": "", "c": "1", "j": "5分・140字くらい"}, {"n": "016", "t": "半額のシール", "b": "閉店前の店。シールを貼る人のうしろを、一定の間をあけて歩く。", "k": "わたしと店員さんは、三歩の距離を保っていた。", "q": ["狙っている物は何？", "同じ物を狙っている人が、ほかにいる？", "店員は、気づいている？"], "h": "店員がシールを貼らずに、こちらへ差し出す。", "m": "", "c": "1", "j": "5分・140字くらい"}, {"n": "023", "t": "席ゆずり合戦", "b": "電車で席をゆずったら、相手もゆずり返してきた。空いた席の前に、二人が立っている。", "k": "席はひとつ空いているのに、だれも座れなくなった。", "q": ["二人は、それぞれ何歳くらい？", "相手が座れない理由は？", "まわりの人は、何をしている？"], "h": "三駅先まで、だれも座らない。", "m": "", "c": "2", "j": "15分・400字くらい"}, {"n": "038", "t": "なおした茶わん", "b": "割れた茶わんを、だれかがこっそり継いで棚に戻していた。", "k": "朝の棚に、昨日こわれたはずの茶わんがいた。", "q": ["割ったのは、だれ？", "継ぎ目は、上手？ 下手？", "気づいたことを、伝える？"], "h": "継いだ人は、割った人をまちがえている。", "m": "", "c": "2", "j": "15分・400字くらい"}, {"n": "050", "t": "落とし物の持ち主", "b": "駅の忘れ物の係。毎月同じ日に、同じ人が同じ物を受け取りに来る。", "k": "「また、ですか」と言いかけて、わたしは帳面に日付だけを書いた。", "q": ["毎月忘れる物は、何？", "その人は、どの駅からどの駅まで乗っている？", "係の人が、はじめていつもとちがうことをしたのは何月？"], "h": "ある月、届いた物の中に係への物が入っている。", "m": "", "c": "3", "j": "1時間・1,000〜2,000字"}, {"n": "057", "t": "直らない時計の客", "b": "時計屋に、直らないとわかっている時計を持ってくる客がいる。", "k": "「直らなくて結構です。みてもらえれば」と、客は時計を置いた。", "q": ["時計は、何時何分で止まっている？", "店の人は、中を開けて何を見つけた？", "客が最後に来た日、時計はどうなる？"], "h": "店の人は、本当は一度で直せた。", "m": "", "c": "3", "j": "1時間・1,000〜2,000字"}, {"n": "066", "t": "けんかの次の朝", "b": "昨日けんかした二人が、朝、同じ台所にいる。まだ、どちらもあやまっていない。", "k": "トースターが鳴るまで、二人とも黙っていた。", "q": ["けんかのもとは、どんな小さなこと？", "いつもの朝と、ちがう手順は何？", "先に口をきいた人は、何の用事のふりをした？"], "h": "けんかの原因は、二人とも覚えちがいをしている。", "m": "", "c": "4", "j": "ふたりで・長さは自由"}, {"n": "075", "t": "伝わらない合図", "b": "目くばせで通じ合うはずの二人が、今日だけ全部すれちがう。", "k": "右目をつぶったら、相手は塩を取ってくれた。", "q": ["本当に伝えたかったことは？", "すれちがいは、何回つづいた？", "言葉で言うしかなくなった時、何と言う？"], "h": "第三者にだけ、全部伝わっている。", "m": "", "c": "4", "j": "ふたりで・長さは自由"}, {"n": "086", "t": "主人公の昼ごはん", "b": "止まっている場面の少し前。主人公は、何を食べた？", "k": "食べ終わるまで、どちらも本当の用事を言わなかった。", "q": ["だれと、どこで食べた？", "残した物は何？ なぜ？", "食べながら、言わなかったことは？"], "h": "食べた物が、次の場面で役に立つ。", "m": "食べ終わって席を立つ動作を、止まった場面の1行目に置く。", "c": "5", "j": "自分の原稿・長さは自由"}, {"n": "090", "t": "せりふ禁止", "b": "止まった場面を、せりふなしで書く。言いたいことは、全部手と物にさせる。", "k": "湯のみを置く音で、返事のかわりにした。", "q": ["今、その人の手は何に触れている？", "言うはずだったせりふを、どの動作に変える？", "相手は、その動作をどう読みちがえる？"], "h": "一言だけ許すなら、だれの何の言葉にする？", "m": "書いた動作を1つ残し、せりふを1つだけ戻して、次の行へ進む。", "c": "5", "j": "自分の原稿・長さは自由"}],$=function(i){return document.getElementById(i)},cur=null,seen=[],tm=null,end=0;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function show(o){cur=o;var b=$('od-out');b.textContent='';var h=el('p','big');h.appendChild(el('span','od-no',o.n));h.appendChild(document.createTextNode(o.t));b.appendChild(h);b.appendChild(el('p','note',o.j));b.appendChild(el('p','',o.b));
+var k=el('div','od-k');k.appendChild(el('small','','書き出しの例'));k.appendChild(document.createTextNode(o.k));b.appendChild(k);var q=el('ol','od-q');o.q.forEach(function(x){q.appendChild(el('li','',x))});b.appendChild(q);
+[['ひとひねり',o.h],['戻り方',o.m]].forEach(function(x){if(!x[1])return;var p=el('p','od-h');p.appendChild(el('b','',x[0]));p.appendChild(document.createTextNode(x[1]));b.appendChild(p)})}
+function draw(){var c=document.querySelector('input[name="od-c"]:checked').value,a=D.filter(function(o){return c==='0'||o.c===c}),r=a.filter(function(o){return seen.indexOf(o.n)<0});if(!r.length){a.forEach(function(o){var i=seen.indexOf(o.n);if(i>=0)seen.splice(i,1)});r=a.filter(function(o){return !cur||o.n!==cur.n})}var o=r[Math.floor(Math.random()*r.length)];seen.push(o.n);show(o)}
+function count(){$('od-n').textContent=Array.from($('od-tx').value.replace(/\s/g,'')).length+'字'}
+function fmt(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function stop(){if(tm){clearInterval(tm);tm=null}}
+$('od-go').addEventListener('click',draw);document.querySelectorAll('input[name="od-c"]').forEach(function(e){e.addEventListener('change',draw)});$('od-tx').addEventListener('input',count);
+$('od-cp').addEventListener('click',function(){var t=$('od-tx');t.value=t.value?t.value+'\n'+cur.k:cur.k;count();t.focus()});
+document.querySelectorAll('[data-min]').forEach(function(b){b.addEventListener('click',function(){stop();end=Date.now()+b.dataset.min*60000;$('od-ms').textContent=b.dataset.min+'分をはかり始めました。';$('od-tm').textContent=fmt(b.dataset.min*60);tm=setInterval(function(){var s=Math.max(0,Math.ceil((end-Date.now())/1000));$('od-tm').textContent=fmt(s);if(!s){stop();$('od-ms').textContent='時間です。とちゅうでも、手を止めてかまいません。'}},250);$('od-tx').focus()})});
+$('od-st').addEventListener('click',function(){stop();$('od-ms').textContent='止めました。'});
+$('od-cb').addEventListener('click',function(){var t=$('od-tx');if(!t.value){$('od-ms').textContent='まだ何も書いてありません。';return}t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}$('od-ms').textContent=ok?'コピーしました。':'コピーできませんでした。文を選んで、写してください。'});
+draw();})();
+</script>
+<!-- hinagado-count --><script>(function(){try{var n=navigator;if(location.hostname!=='hinagado.github.io'||n.webdriver||n.doNotTrack==='1'||n.globalPrivacyControl)return;var r='';try{if(document.referrer){var h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h;}}catch(e){}fetch('https://script.google.com/macros/s/AKfycbwpjqQ1_9-8B6BsPATjMock46vFV-kEBeAFLwIxgC08nu0j3bL2VAwZVcjbeewVziDgoA/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:"/odai/index.html",r:r})}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>
