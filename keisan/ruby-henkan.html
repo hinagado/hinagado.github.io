@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src https://script.google.com https://script.googleusercontent.com">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>小説のルビ・傍点の書き方を変換（なろう・カクヨム・pixiv）｜ひなが堂</title>
+<meta name="description" content="小説のルビ（ふりがな）と傍点の書き方を、小説家になろう・カクヨム・pixiv・青空文庫・HTMLなどの形に、まとめて変えます。ルビを外した文も作れます。貼った文は送信しません。登録なし・無料。">
+<meta property="og:title" content="小説のルビ・傍点の書き方を変換（なろう・カクヨム・pixiv）｜ひなが堂">
+<meta property="og:description" content="小説のルビ（ふりがな）と傍点の書き方を、小説家になろう・カクヨム・pixiv・青空文庫・HTMLなどの形に、まとめて変えます。ルビを外した文も作れます。貼った文は送信しません。登録なし・無料。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hinagado.github.io/assets/img/og.jpg">
+<meta property="og:site_name" content="ひなが堂">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://hinagado.github.io/keisan/ruby-henkan.html">
+<meta property="og:url" content="https://hinagado.github.io/keisan/ruby-henkan.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://hinagado.github.io/"}, {"@type": "ListItem", "position": 2, "name": "計算の道具", "item": "https://hinagado.github.io/keisan/"}, {"@type": "ListItem", "position": 3, "name": "小説のルビ・傍点の書き方を変換（なろう・カクヨム・pixiv）"}]}</script>
+<meta name="theme-color" content="#24466b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='42' height='42' aria-hidden='true' focusable='false'%3E%3Crect x='12' y='12' width='96' height='96' rx='30' fill='%23fffbf4' stroke='%2324466b' stroke-width='9'/%3E%3Ccircle cx='45' cy='62' r='5.2' fill='%2324466b'/%3E%3Ccircle cx='75' cy='62' r='5.2' fill='%2324466b'/%3E%3Cpath d='M53.5 71 Q60 77 66.5 71' fill='none' stroke='%2324466b' stroke-width='4.2' stroke-linecap='round'/%3E%3Cellipse cx='33.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3Cellipse cx='86.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+:root{--ai:#24466b;--ai-deep:#172f4b;--ai-soft:#e4ebf2;--kinari:#f6efe2;--paper:#fffbf4;--shu:#d9573a;--ink:#2b2a28;--muted:#6e675c;--line:#e6dccb;--pale:#fff8d6;--ok:#2f7a4f;--warn:#b5462a;
+  --jp:"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  --round:"BIZ UDPGothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  --en:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kinari);color:var(--ink);font-family:var(--jp);font-size:18px;line-height:1.85;letter-spacing:.02em}
+a{color:var(--ai)}
+h1,h2,h3{font-family:var(--round);font-weight:700;line-height:1.5;color:var(--ai-deep);letter-spacing:.04em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+.grid-bg{background-image:linear-gradient(rgba(36,70,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(36,70,107,.045) 1px,transparent 1px);background-size:28px 28px}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:50}
+/* ヘッダー（HP と同じ形） */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,251,244,.95);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;position:relative}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.logo svg{flex:none}
+.logo b{font-family:var(--round);font-size:23px;color:var(--ai);letter-spacing:.12em;line-height:1.2}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;line-height:1.2}
+.gnav{display:flex;gap:6px}
+.gnav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;padding:8px 14px;border-radius:999px}
+.gnav a:hover,.gnav a[aria-current="page"]{background:var(--ai);color:var(--kinari)}
+.menu-btn{display:none;font:inherit;background:none;border:1.5px solid var(--ai);color:var(--ai);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;white-space:nowrap;font-size:16px}
+@media (max-width:760px){.menu-btn{display:block}.gnav{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 16px 18px;display:none}.gnav.open{display:flex}.gnav a{padding:14px 16px;font-size:17px}}
+@media (max-width:440px){.logo small{display:none}.logo b{font-size:21px}}
+/* 見出し */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;color:var(--muted);padding-top:24px}
+.crumbs b{font-weight:500}
+.page-head{padding:20px 0 24px}
+.page-head h1{font-size:clamp(26px,4.4vw,38px);margin:0;overflow-wrap:anywhere}
+.eyebrow{font-family:var(--en);font-style:italic;color:var(--shu);font-size:15px;letter-spacing:.18em;display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--shu)}
+.lead{color:var(--muted);max-width:720px;margin:12px 0 0}
+/* 道具のカード */
+.tools{display:grid;gap:22px;max-width:860px}
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 26px;min-width:0}
+.tool h2{font-size:22px;margin:0 0 6px;padding-left:12px;border-left:5px solid var(--shu)}
+.tool .how{color:var(--muted);font-size:15.5px;margin:0 0 14px}
+@media (max-width:600px){.tool{padding:20px 16px;border-radius:18px}}
+.f{display:block;font-weight:700;color:var(--ai-deep);margin:12px 0 4px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row>.cell{flex:1 1 230px;min-width:0}
+input.t,select.t{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);min-height:52px}
+select.t{background:var(--pale)}
+input.t:focus,select.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:16.5px;cursor:pointer}
+.chk input{width:24px;height:24px;margin:3px 0 0;flex:none;accent-color:var(--ai)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 0;min-width:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;border:2px solid var(--ai);border-radius:12px;padding:10px 6px;font-weight:700;color:var(--ai);background:#fff;cursor:pointer;line-height:1.3;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seg span small{font-size:13px;font-weight:500}
+.seg input:checked+span{background:var(--ai);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #9cc0e6}
+.btn{appearance:none;font:inherit;font-weight:700;border-radius:999px;border:2px solid var(--ai);background:#fff;color:var(--ai);padding:8px 16px;cursor:pointer;min-height:44px;font-size:16px}
+.btn:hover{background:var(--ai-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.result{background:#fff;border:3px solid var(--ai);border-radius:18px;padding:14px 18px;margin:16px 0 0;min-width:0}
+.result .big{font-family:var(--round);font-size:clamp(24px,6vw,32px);font-weight:700;color:var(--ai-deep);line-height:1.4;margin:0;overflow-wrap:anywhere}
+.result .big small{font-size:.6em;color:var(--muted);font-weight:700}
+.result .sub{margin:6px 0 0;color:var(--ink);font-size:16.5px;overflow-wrap:anywhere}
+.result .err{color:var(--warn);font-weight:700;margin:0}
+.result .warn{color:var(--warn);font-weight:700;margin:8px 0 0;font-size:16px}
+.facts{list-style:none;margin:6px 0 0;padding:0}
+.facts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:1px dashed var(--line);padding:8px 0}
+.facts li:last-child{border-bottom:0}
+.facts li span{color:var(--muted);font-size:16px}
+.facts li b{font-size:19px;color:var(--ai-deep);overflow-wrap:anywhere;text-align:right}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0}
+.privacy{font-size:14.5px;color:var(--ok);font-weight:700;margin:10px 0 0}
+/* 表 */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.table-wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
+table.hy{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+.hy th,.hy td{border-bottom:1px solid #eee5d6;padding:8px 8px;text-align:left;vertical-align:top}
+.hy thead th{position:sticky;top:0;background:var(--ai);color:var(--kinari);font-weight:700;z-index:1;font-size:14.5px}
+.hy td.num{text-align:right;white-space:nowrap}
+.hy tr.now td{background:#fff1b8;font-weight:700}
+.hy tr.kaigen td{background:#eef3f8}
+.hy tr.now.kaigen td{background:#fff1b8}
+.hy .two{display:block;font-size:14px;color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:0 8px;margin:1px 2px 1px 0;border:1.5px solid var(--shu);color:var(--shu);white-space:nowrap}
+.tag.hon{background:var(--shu);color:#fff}
+@media (max-width:420px){table.hy{font-size:14.5px}.hy th,.hy td{padding:7px 5px}}
+/* 説明の枠（HP の .prose に合わせる） */
+.prose{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 30px;margin:28px 0 0;max-width:860px;overflow-wrap:anywhere}
+.prose h2{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--shu)}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{color:#47433c}
+.prose ul{padding-left:1.3em}
+.prose .table-wrap{max-height:none;margin:10px 0}
+@media (max-width:600px){.prose{padding:22px 16px;border-radius:18px}}
+.src-list{font-size:14.5px;line-height:1.75;padding-left:1.2em}
+.src-list li{margin:8px 0}
+.rel-cards{display:grid;gap:14px;margin-top:14px}
+.rel-card{background:var(--kinari);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.rel-card h3{margin:0;font-size:18px}
+.rel-card h3 a{text-decoration:none}
+.rel-card h3 a:hover{text-decoration:underline}
+.prose .rel-card p{margin:2px 0 0;font-size:15.5px;color:var(--muted)}
+.more{list-style:none;padding:0;display:grid;gap:8px}
+.more a{font-weight:700}
+details.hol{margin:14px 0 0}
+details.hol summary{cursor:pointer;font-weight:700;color:var(--ai);min-height:44px;display:flex;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1120px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.card .en{font-family:var(--en);font-style:italic;color:var(--shu);font-size:14px;letter-spacing:.14em}
+.card h2{margin:0;font-size:21px}
+.card h2 a{text-decoration:none;color:inherit}
+.card h2 a:hover{text-decoration:underline}
+.card p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
+.card .go{margin-top:10px;font-weight:700}
+main{padding-bottom:80px}
+/* フッター（HP と同じ形） */
+.site-footer{background:var(--ai-deep);color:#d9e0e8;padding:56px 0 28px}
+.site-footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.site-footer .logo b{color:var(--kinari)}
+.site-footer .logo small{color:#aebccb}
+.site-footer p{font-size:14px;line-height:1.9;margin:16px 0 0;color:#c4cfdb}
+.fnav{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 24px;align-content:start}
+.fnav a{color:#e9eef3;text-decoration:none;font-size:15px;padding:6px 0}
+.fnav a:hover{text-decoration:underline}
+.copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px;color:#9fb0c2;font-family:var(--en)}
+@media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
+@media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
+textarea.t{width:100%;font:inherit;font-size:17px;line-height:1.8;padding:12px 14px;border:2px solid #c9bda6;border-radius:12px;background:#fff;color:var(--ink);min-height:180px;resize:vertical}textarea.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}#rb-o{background:#f7f4ec}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:16.5px}.ck input{width:22px;height:22px;margin:3px 0 0;flex:none}.warn{margin:12px 0 0;padding:10px 12px;background:#fff6dc;border-radius:10px;font-size:15.5px;overflow-wrap:anywhere}
+.prose .table-wrap table{width:100%;border-collapse:collapse;min-width:560px}.prose .table-wrap th,.prose .table-wrap td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:15.5px;vertical-align:top}.prose code{font-family:inherit;background:#f4eee0;padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO — くらしと仕事のひな形屋</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav">メニュー</button>
+    <nav class="gnav" id="gnav" aria-label="サイトのメニュー">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../about.html">このお店</a>
+      <a href="../contact.html">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="grid-bg">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../index.html">ホーム</a><span>›</span><a href="index.html">計算の道具</a><span>›</span><b>小説のルビ・傍点の書き方を変換（なろう・カクヨム・pixiv）</b></nav>
+    <div class="page-head"><p class="eyebrow">Ruby</p><h1>小説のルビ・傍点の書き方を変換（なろう・カクヨム・pixiv）</h1>
+      <p class="lead">同じ小説を別のサイトにものせる時、ルビの印を1つずつ直さなくてすみます。貼った文は、保存も送信もしません。</p></div>
+    <div class="tools">
+      <section class="tool" aria-labelledby="h-rb1">
+        <h2 id="h-rb1">まとめて変換する</h2>
+        <p class="how">《》・[[rb: ]]・rubyタグ・青空文庫の注記は、自動で見分けます。混ざっていてもかまいません。</p>
+        <label class="f" for="rb-i">もとの文</label><textarea class="t" id="rb-i" autocomplete="off" spellcheck="false"></textarea>
+        <label class="ck"><input type="checkbox" id="rb-p"><span>「漢字（かんじ）」のような、かっこ書きのよみもルビとして読む</span></label>
+        <label class="ck"><input type="checkbox" id="rb-d"><span>でんでんマークダウンの {漢字|かんじ} もルビとして読む</span></label>
+        <label class="f" for="rb-k">変える先</label>
+        <select class="t" id="rb-k"><option value="narou" selected>小説家になろう</option><option value="kakuyomu">カクヨム</option><option value="pixiv">pixiv 小説</option><option value="aozora">青空文庫の形</option><option value="denden">でんでんマークダウン（電子書籍）</option><option value="html">HTML（rubyタグ）</option><option value="paren">かっこ書き：漢字（かんじ）</option><option value="none">ルビと傍点を外す</option></select>
+        <div class="btns"><button class="btn" type="button" id="rb-ex">例の文を入れる</button><button class="btn" type="button" id="rb-cl">空にする</button></div>
+        <div class="result" id="rb-r" aria-live="polite"></div>
+        <label class="f" for="rb-o">変換した文</label><textarea class="t" id="rb-o" readonly></textarea>
+        <div class="btns"><button class="btn" type="button" id="rb-cp">変換した文をコピー</button></div>
+      </section>
+    </div>
+    <div class="prose">
+      <h2>サイトごとの書き方</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="ルビと傍点の書き方の表"><table><thead><tr><th>変える先</th><th>ルビ</th><th>傍点</th></tr></thead><tbody>
+        <tr><td>小説家になろう</td><td><code>｜漢字《かんじ》</code></td><td>1字ずつ「・」のルビにします <code>｜文字《・・》</code></td></tr>
+        <tr><td>カクヨム</td><td><code>｜漢字《かんじ》</code></td><td><code>《《文字》》</code></td></tr>
+        <tr><td>pixiv 小説</td><td><code>[[rb:漢字 &gt; かんじ]]</code><br>（公式の文では未確認）</td><td>「・」のルビにします <code>[[rb:文字 &gt; ・・]]</code></td></tr>
+        <tr><td>青空文庫</td><td><code>｜漢字《かんじ》</code></td><td><code>文字［＃「文字」に傍点］</code></td></tr>
+        <tr><td>でんでんマークダウン</td><td><code>{漢字|かんじ}</code></td><td>「・」のルビにします <code>{文字|・|・}</code></td></tr>
+        <tr><td>HTML</td><td><code>&lt;ruby&gt;漢字&lt;rt&gt;かんじ&lt;/rt&gt;&lt;/ruby&gt;</code></td><td>「・」のルビにします</td></tr>
+      </tbody></table></div>
+      <p>縦棒（｜）は、漢字だけなら省けるサイトもありますが、どこからルビが付くかがはっきりするように、《》を使う形では、いつも付けます。</p>
+      <h2>投稿の前に知っておくこと</h2>
+      <ul>
+        <li><b>小説家になろう</b>：1つのルビは、もとの字もよみも10字までです。こえた所は、直さずに知らせます。2つに分けてください。「漢字（かんじ）」と書くだけでもルビになるため、かっこのまま見せたい所には、縦棒を1本足します（<code>漢字｜（かんじ）</code>）。</li>
+        <li><b>カクヨム</b>：もとの字は20字まで、よみは50字までです。<code>｜《</code> と書くと、《 をそのままの字として出せます（ほかの形へ変える時は、この縦棒を外します）。1つの字に、ルビと傍点の両方は付けられません。</li>
+        <li><b>ひらがなやカタカナに付いたルビ</b>：縦棒がないと、どこから付くかが決まらないので、変換せずに残して知らせます。もとの文に ｜ を足してください。</li>
+        <li><b>投稿する前に、必ずプレビューで見る</b>：書き方は、サイトの変更で変わることがあります。</li>
+      </ul>
+      <p class="note">小説家になろう（<a href="https://syosetu.com/helpcenter/helppage/helppageid/42" rel="noopener">ルビの挿入</a>）、カクヨム（<a href="https://kakuyomu.jp/help/entry/notation" rel="noopener">記法の案内</a>）、青空文庫（<a href="https://www.aozora.gr.jp/annotation/etc.html" rel="noopener">注記一覧</a>）、でんでんマークダウン（<a href="https://conv.denshochan.com/markdown" rel="noopener">書き方</a>）は、2026年12月30日に公式の案内を読んで確かめました。pixiv の案内は開けず、公式の文では確かめられていません。このページは、どのサイトの運営とも関係ありません。</p>
+      <h2>Word で本にする時は</h2>
+      <p>Word に《》の印を貼っても、ルビにはなりません。「かっこ書き」か「ルビと傍点を外す」に変えてから流し、付けたい所だけ Word の「ルビ」で付けると、印の消し忘れを防げます。</p>
+      <div class="rel-cards">
+        <div class="rel-card"><h3><a href="../items/shosetsu-honbun-lite.html">【無料お試し版】小説同人誌 本文テンプレート（Word）</a></h3><p>ウェブにのせた小説を、縦書きの本の形にする時に</p></div>
+        <div class="rel-card"><h3><a href="../items/shosetsu-honbun.html">小説同人誌 本文テンプレート（Word）</a></h3><p>文庫・新書・B6・A5。ルビを付けても行の間が広がりません</p></div>
+        <div class="rel-card"><h3><a href="../items/shosetsu-sample-lite.html">【無料お試し版】新刊サンプル画像メーカー</a></h3><p>ルビつきの縦書きで、SNSにのせる本文の画像を作る時に</p></div>
+      </div>
+      <h2>ほかの道具</h2>
+      <ul class="more"><li><a href="page-su.html">小説の文字数・ページ数の計算 →</a></li><li><a href="hyoshi-size.html">同人誌の表紙サイズの計算 →</a></li><li><a href="../articles/word-tategaki-ruby-gyokan.html">Word の縦書きで、ルビの行だけ間が広がる時 →</a></li><li><a href="index.html">計算の道具の一覧へ →</a></li></ul>
+      <p class="note">まちがいに気づいたら、<a href="../contact.html">お問い合わせ</a>からお知らせください。</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO</small></span></a>
+      <p>くらしと仕事を少しラクにする「ひな形」と、<br>ちょっと楽しいデジタルの小物をつくる小さなお店です。</p>
+    </div>
+    <nav class="fnav" aria-label="サイトの案内">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../keisan/index.html">計算の道具</a>
+      <a href="../kurashi/index.html">くらしのアプリ</a>
+      <a href="../play/index.html">無料ゲーム</a>
+      <a href="../about.html">このお店について</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../studio/index.html">ホームページ制作（制作室）</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+    <div class="copy">© <span data-year>2026</span> HINAGADO</div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),n=document.querySelector('.gnav');
+if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'閉じる':'メニュー';});}
+document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});})();
+</script>
+<script>
+(function(){'use strict';
+var KJ='\u3400-\u9fff\uf900-\ufaff々〆〇仝ヶ',KN='ぁ-ゖァ-ヺーゝゞヽヾ・';
+var SRC=[
+['esc','[｜|](《)'],
+['bou','《《([^》\\n]+)》》'],
+['bouA','［＃傍点］([^［\\n]+)［＃傍点終わり］'],
+['bouB','([^［］\\n]{1,60}?)［＃「([^」\\n]+)」に傍点］'],
+['html','<ruby>([\\s\\S]*?)<\\/ruby>'],
+['pix','\\[\\[rb:\\s*([^\\]>\\n]+?)\\s*(?:>|&gt;)\\s*([^\\]\\n]*?)\\s*\\]\\]'],
+['den','\\{([^{}|\\n]+)\\|([^{}\\n]+)\\}'],
+['bar','[｜|]([^｜|《》（）()\\n]+)《([^《》\\n]+)》'],
+['barp','[｜|]([^｜|《》（）()\\n]+)[（(](['+KN+'\\s]+)[）)]'],
+['kan','(['+KJ+']+)《([^《》\\n]+)》'],
+['kanp','(['+KJ+']+)[（(](['+KN+']+)[）)]']];
+function isDot(b,r){return /^[・﹅●﹆．]+$/.test(r)&&Array.from(r).length===Array.from(b).length}
+// 本文を [種類, 字, よみ] の並びに分ける。t=ふつうの字 r=ルビ b=傍点 l=字としての《
+function parse(s,paren,den){s=s.replace(/\r\n?/g,'\n');var use=SRC.filter(function(x){return(x[0]!=='kanp'||paren)&&(x[0]!=='den'||den)}),re=use.map(function(x){return new RegExp(x[1],'iy')}),out=[],buf='',i=0;
+function flush(){if(buf)out.push(['t',buf]);buf=''}
+function bo(x){flush();var e=out[out.length-1];if(e&&e[0]==='b')e[1]+=x;else out.push(['b',x])}
+function put(b,r){flush();isDot(b,r)?bo(b):out.push(['r',b,r])}
+while(i<s.length){var hit=false;if(/[｜|《［<\[{]/.test(s[i])||new RegExp('['+KJ+']').test(s[i])&&(i===0||!new RegExp('['+KJ+']').test(s[i-1])||s[i-1]===undefined||!buf)){
+for(var k=0;k<re.length;k++){if(use[k][0]==='bouB')continue;re[k].lastIndex=i;var m=re[k].exec(s);if(!m)continue;var n=use[k][0];
+if(n==='esc'){flush();out.push(['l','《'])}else if(n==='bou'||n==='bouA'){bo(m[1])}
+else if(n==='html'){var h=m[1].replace(/<rp>[\s\S]*?<\/rp>/gi,'').replace(/<\/?rb>/gi,''),q=/([^<]*)<rt>([^<]*)(?:<\/rt>)?/gi,x,ok=false;while((x=q.exec(h))){ok=true;put(x[1].trim(),x[2].trim())}if(!ok){buf+=h.replace(/<[^>]*>/g,'')}}
+else if(n==='den')put(m[1],m[2].split('|').join(''));else put(m[1],m[2].trim());
+i+=m[0].length;hit=true;break}}
+if(hit)continue;
+if(s[i]==='［'){var a=/^［＃「([^」\n]+)」に傍点］/.exec(s.slice(i,i+80));if(a&&buf.endsWith(a[1])){buf=buf.slice(0,-a[1].length);bo(a[1]);i+=a[0].length;continue}}
+buf+=s[i++]}
+flush();return out}
+function len(x){return Array.from(x).length}
+function dots(x){return Array.from(x).map(function(){return '・'})}
+function chunk(x,n){var a=Array.from(x),o=[];for(var i=0;i<a.length;i+=n)o.push(a.slice(i,i+n).join(''));return o}
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var OUT={
+narou:{n:'小説家になろう',r:function(b,r){return '｜'+b+'《'+r+'》'},b:function(x){return chunk(x,10).map(function(c){return '｜'+c+'《'+dots(c).join('')+'》'}).join('')},t:function(x){return x.replace(new RegExp('(['+KJ+'])([（(]['+KN+']+[）)])','g'),'$1｜$2')},l:'《',max:[10,10]},
+kakuyomu:{n:'カクヨム',r:function(b,r){return '｜'+b+'《'+r+'》'},b:function(x){return '《《'+x+'》》'},l:'｜《',max:[20,50]},
+pixiv:{n:'pixiv 小説',r:function(b,r){return '[[rb:'+b+' > '+r+']]'},b:function(x){return '[[rb:'+x+' > '+dots(x).join('')+']]'},l:'《'},
+aozora:{n:'青空文庫の形',r:function(b,r){return '｜'+b+'《'+r+'》'},b:function(x){return x+'［＃「'+x+'」に傍点］'},l:'《'},
+denden:{n:'でんでんマークダウン',r:function(b,r){return '{'+b+'|'+r+'}'},b:function(x){return '{'+x+'|'+dots(x).join('|')+'}'},l:'《'},
+html:{n:'HTML',r:function(b,r){return '<ruby>'+esc(b)+'<rt>'+esc(r)+'</rt></ruby>'},b:function(x){return '<ruby>'+Array.from(x).map(function(c){return esc(c)+'<rt>・</rt>'}).join('')+'</ruby>'},t:esc,l:'《'},
+paren:{n:'かっこ書き',r:function(b,r){return b+'（'+r+'）'},b:function(x){return x},l:'《'},
+none:{n:'ルビなし',r:function(b){return b},b:function(x){return x},l:'《'}};
+function conv(s,to,paren,den){var P=parse(s,paren,den),o=OUT[to],long=[],c={r:0,b:0},x=P.map(function(p){if(p[0]==='t')return o.t?o.t(p[1]):p[1];if(p[0]==='l')return o.l;c[p[0]]++;if(p[0]==='b')return o.b(p[1]);if(o.max&&(len(p[1])>o.max[0]||len(p[2])>o.max[1]))long.push(p[1]+'《'+p[2]+'》');return o.r(p[1],p[2])}).join('');
+return{text:x,ruby:c.r,bou:c.b,long:long,left:(P.filter(function(p){return p[0]==='t'}).map(function(p){return p[1]}).join('\n').match(/《|\[\[rb:|<ruby|［＃/g)||[]).length}}
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function go(){var b=$('rb-r'),s=$('rb-i').value,k=$('rb-k').value;b.textContent='';if(!s){$('rb-o').value='';b.appendChild(el('p','sub','ここに、見つけたルビと傍点の数が出ます。'));return}
+var o=conv(s,k,$('rb-p').checked,$('rb-d').checked);$('rb-o').value=o.text;b.appendChild(el('p','big','ルビ '+o.ruby.toLocaleString('ja-JP')+'か所・傍点 '+o.bou.toLocaleString('ja-JP')+'か所'));b.appendChild(el('p','sub',OUT[k].n+'の書き方にしました。'));
+if(o.long.length)b.appendChild(el('p','warn',OUT[k].n+'の字数の上限（もとの字 '+OUT[k].max[0]+'字・よみ '+OUT[k].max[1]+'字）をこえた所が '+o.long.length+'か所あります：'+o.long.slice(0,5).join('、')+(o.long.length>5?' ほか':'')));
+if(o.left)b.appendChild(el('p','warn','読み取れずに残した印が '+o.left+'か所あります。ひらがなやカタカナのルビは、もとの字の前に ｜ を足してください。'))}
+var tm;$('rb-i').addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(go,200)});$('rb-k').addEventListener('input',go);$('rb-p').addEventListener('change',go);$('rb-d').addEventListener('change',go);
+$('rb-cl').addEventListener('click',function(){$('rb-i').value='';go();$('rb-i').focus()});
+$('rb-ex').addEventListener('click',function(){if($('rb-i').value.trim()&&!confirm('いまの文を、例の文に入れかえますか？'))return;$('rb-i').value='　終電《しゅうでん》の一本前に、わたしは｜置き傘《おきがさ》を持って店を出た。\n　柄のところに、《《知らない名前》》が書いてあった。';go()});
+$('rb-cp').addEventListener('click',function(){var t=$('rb-o'),b=this,m=function(x){b.textContent=x;setTimeout(function(){b.textContent='変換した文をコピー'},1800)};if(!t.value)return m('まだ文がありません');function old(){t.focus();t.select();m(document.execCommand('copy')?'コピーしました':'選んだので、手でコピーしてください')}
+if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t.value).then(function(){m('コピーしました')},old);else old()});go()})();
+</script>
+<!-- hinagado-count --><script>(function(){try{var n=navigator;if(location.hostname!=='hinagado.github.io'||n.webdriver||n.doNotTrack==='1'||n.globalPrivacyControl)return;var r='';try{if(document.referrer){var h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h;}}catch(e){}fetch('https://script.google.com/macros/s/AKfycbwpjqQ1_9-8B6BsPATjMock46vFV-kEBeAFLwIxgC08nu0j3bL2VAwZVcjbeewVziDgoA/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:"/keisan/ruby-henkan.html",r:r})}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>
