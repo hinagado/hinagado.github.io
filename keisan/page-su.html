@@ -309,7 +309,7 @@ function hyo(n){return '表紙の4ページ（表と裏、それぞれの内側�
 var G={bunko:['文庫（A6）',38,16,1,[75,80,85,90,68]],shinsho:['新書',44,16,1,[73,78,83,88,62]],b6:['B6',42,17,1,[74,79,83,89,63]],a5:['A5 1段',46,17,1,[73,78,83,88,60]],a52:['A5 2段',27,22,2,[80,85,88,92,75]]};
 function cap(k){var g=G[k];return g[1]*g[2]*g[3]}
 // 書き方の印を外す: 青空文庫の注記、ルビ、傍点
-function clean(s){return s.replace(/\r\n?/g,'\n').replace(/<rp>[^<]*<\/rp>|<rt>[^<]*<\/rt>|<\/?(?:ruby|rb)>/gi,'').replace(/\[\[rb:\s*([^\]>\n]+?)\s*>[^\]\n]*\]\]/g,'$1').replace(/[｜|]([^｜|《》（）()\n]{1,20})[（(][ぁ-ゖァ-ヺー・\s]+[）)]/g,'$1').replace(/［＃[^］\n]*］/g,'').replace(/《《([^》\n]*)》》/g,'$1').replace(/[｜|]([^｜|《\n]+)《[^》\n]*》/g,'$1').replace(/([\u3400-\u9fff々〆ヶ])《[ぁ-ゖァ-ヺー・\s]+》/g,'$1')}
+function clean(s){return s.replace(/\r\n?/g,'\n').replace(/<rp(?:\s[^>]*)?>[^<]*<\/rp>|<rt(?:\s[^>]*)?>[^<]*<\/rt>|<\/?(?:ruby|rb)(?:\s[^>]*)?>/gi,'').replace(/\[\[rb:\s*([^\]>\n]+?)\s*>[^\]\n]*\]\]/g,'$1').replace(/[｜|]([^｜|《》（）()\n]{1,20})[（(][ぁ-ゖァ-ヺー・\s]+[）)]/g,'$1').replace(/［＃[^］\n]*］/g,'').replace(/《《([^》\n]*)》》/g,'$1').replace(/[｜|]([^｜|《\n]+)《[^》\n]*》/g,'$1').replace(/([\u3400-\u9fff\uf900-\ufaff\u{20000}-\u{323af}\u{e0100}-\u{e01ef}々〆〇仝ヶ])《[ぁ-ゖァ-ヺー・\s]+》/gu,'$1')}
 function width(s){var n=0;for(var c of s)n+=(c>=' '&&c<='~')?.5:1;return n}
 function rows(p,n){var L=width(p)+(/^[「『（〈《【]/.test(p)?0:1),r=Math.ceil(L/n);if(r>1&&L-(r-1)*n<=1&&/[。、]$/.test(p))r--;return r}
 function analyze(raw,keep){var a=clean(raw).split('\n').map(function(x){return x.trim()});while(a.length&&!a[a.length-1])a.pop();while(a.length&&!a[0])a.shift();
@@ -343,7 +343,7 @@ var tm;$('ps-tx').addEventListener('input',function(){clearTimeout(tm);tm=setTim
 $('ps-fm').addEventListener('input',function(){if(!rkHand)$('ps-rk').value=fm();one();two();four()});$('ps-rk').addEventListener('input',function(){rkHand=this.value!==fm()});
 $('ps-p').addEventListener('input',function(){hand=true;three()});$('ps-use').addEventListener('click',function(){hand=false;fill();$('ps-p').focus()});
 [['ps-ch',two],['ps-av',two],['ps-ot',three],['ps-m',three],['ps-rp',four],['ps-ro',four],['ps-rk',four],['ps-ra',four]].forEach(function(x){$(x[0]).addEventListener('input',x[1])});
-$('ps-cl').addEventListener('click',function(){$('ps-tx').value='';one();$('ps-tx').focus()});
+$('ps-cl').addEventListener('click',function(){if($('ps-tx').value.trim()&&!confirm('本文を空にしますか？'))return;$('ps-tx').value='';one();$('ps-tx').focus()});
 $('ps-ex').addEventListener('click',function(){if($('ps-tx').value.trim()&&!confirm('いまの文を、例の文に入れかえますか？'))return;$('ps-tx').value='　終電の一本前に、わたしは傘を持って店を出た。柄のところに、知らない名前が書いてあった。\n「それ、ぼくの傘です」\n「お名前、書いてありますね」\n　骨は八本とも、まっすぐだった。わたしのは一本曲《ま》がっていて、開くたびに少しだけ左が下がる。この傘の人は今ごろ、左の肩をぬらしている。';one()});
 $('ps-rk').value=fm();one();two();four();})();
 </script>

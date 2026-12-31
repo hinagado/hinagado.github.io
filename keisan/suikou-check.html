@@ -259,7 +259,7 @@ var C='(?=[がをはもにだで、。と])',W=[
 ['できる',[['出来る','出来(?=[るなたまてれずそ])'],['できる','でき(?=[るなたまてれずそ])']]],
 ['わかる',[['分る','(?<![一-龠])分[るりっ]'],['分かる','(?<![一-龠])分か[るりらっれろ]'],['判る','判[るりらっれ]'],['解る','解[るらっ]'],['わかる','わか[るりらっれろ]']]],
 ['すべて',[['全て','全て'],['すべて','すべて']]],
-['ひとり',[['一人','一人(?!前|称|娘|息子)'],['1人','[1１]人'],['ひとり','ひとり(?!でに|言|ごと)']]],
+['ひとり',[['一人','(?<![第一二三四五六七八九十百千万〇])一人(?!前|称|娘|息子)'],['1人','(?<![0-9０-９.．,，])[1１]人(?!前|称|娘|息子)'],['ひとり','ひとり(?!でに|言|ごと)']]],
 ['ふたり',[['二人','(?<![十百])二人'],['2人','(?<![0-9０-９])[2２]人'],['ふたり','ふたり']]],
 ['ひとつ',[['一つ','(?<!十)一つ'],['1つ','(?<![0-9０-９])[1１]つ'],['ひとつ','ひとつ(?![きひ])']]],
 ['こども',[['子供','子供'],['子ども','子ども'],['こども','こども']]],
@@ -344,7 +344,7 @@ var pre=null;S.forEach(function(x){if(!x){pre=null;end();return}o.n++;var m=/(�
 if(Array.from(x.t).length>=lng)o.longs.push([x.i,x.n,Array.from(x.t).length]);var h=(/^(そして|しかし|だが|でも|それから|すると|けれど|だから|また|[^\s、。「」『』（）]{1,6}?[はがも])/.exec(x.t)||[])[1]||'';if(h&&h===pre)o.heads.push([x.i,h.length]);pre=h});end();o.runs.sort(function(a,b){return b.h.length-a.h.length});o.longs.sort(function(a,b){return b[2]-a[2]});
 o.no=hits(s,'(?:[^の。、！？「」『』\\s]{1,6}の){4,}');return o}
 // ルビと傍点の印を外す（page-su/calc.js と同じ物）
-function clean(s){return s.replace(/\r\n?/g,'\n').replace(/<rp>[^<]*<\/rp>|<rt>[^<]*<\/rt>|<\/?(?:ruby|rb)>/gi,'').replace(/\[\[rb:\s*([^\]>\n]+?)\s*>[^\]\n]*\]\]/g,'$1').replace(/[｜|]([^｜|《》（）()\n]{1,20})[（(][ぁ-ゖァ-ヺー・\s]+[）)]/g,'$1').replace(/［＃[^］\n]*］/g,'').replace(/《《([^》\n]*)》》/g,'$1').replace(/[｜|]([^｜|《\n]+)《[^》\n]*》/g,'$1').replace(/([\u3400-\u9fff々〆ヶ])《[ぁ-ゖァ-ヺー・\s]+》/g,'$1')}
+function clean(s){return s.replace(/\r\n?/g,'\n').replace(/<rp(?:\s[^>]*)?>[^<]*<\/rp>|<rt(?:\s[^>]*)?>[^<]*<\/rt>|<\/?(?:ruby|rb)(?:\s[^>]*)?>/gi,'').replace(/\[\[rb:\s*([^\]>\n]+?)\s*>[^\]\n]*\]\]/g,'$1').replace(/[｜|]([^｜|《》（）()\n]{1,20})[（(][ぁ-ゖァ-ヺー・\s]+[）)]/g,'$1').replace(/［＃[^］\n]*］/g,'').replace(/《《([^》\n]*)》》/g,'$1').replace(/[｜|]([^｜|《\n]+)《[^》\n]*》/g,'$1').replace(/([\u3400-\u9fff\uf900-\ufaff\u{20000}-\u{323af}\u{e0100}-\u{e01ef}々〆〇仝ヶ])《[ぁ-ゖァ-ヺー・\s]+》/gu,'$1')}
 var $=function(i){return document.getElementById(i)},MAX=50;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function f(n){return n.toLocaleString('ja-JP')}

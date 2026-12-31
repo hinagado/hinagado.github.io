@@ -159,6 +159,7 @@ textarea.t{display:block;width:100%;font:inherit;font-size:18px;line-height:1.8;
 .crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.more{gap:2px}.more a{display:flex;align-items:center;min-height:44px}.ck{padding:7px 0;margin:6px 0 0}.lk{min-height:44px}.how.t2{margin:8px 0 0}
 .tsugi{margin:18px 0 0;max-width:860px}.tsugi a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 18px;border-radius:999px;background:var(--ai);color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.5}.tsugi a:hover{background:var(--ai-deep)}.tsugi a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}
 @media print{.jb,.tsugi{display:none}}
+.kotae{position:fixed;left:0;right:0;bottom:0;z-index:19;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;box-sizing:border-box;min-height:56px;padding:8px 16px;border:0;border-top:3px solid var(--ai);background:#fff;color:var(--ai-deep);font:inherit;font-size:17px;font-weight:700;line-height:1.45;text-align:left;cursor:pointer;box-shadow:0 -4px 14px rgba(23,47,75,.14)}.kotae.ng{color:var(--warn);border-color:var(--warn)}.kotae b{font-size:14px;white-space:nowrap;text-decoration:underline}.kotae span{overflow-wrap:anywhere}@media print{.kotae{display:none}}
 </style>
 </head>
 <body>
@@ -321,6 +322,16 @@ if(u<1){b2.appendChild(el('p','err','冊数が少なくて計算できません�
 if(!T1||!isNaN(v2)||K1)b2.appendChild(el('p','sub',y(u)+'冊売れた時に、かかった '+y(cost)+'円が戻る、いちばん低い値段です。'));
 if(T1&&!isNaN(v2))b2.appendChild(el('p','sub','通販の '+y(v2)+'円は、手数料 '+y(fee(v2,r,f,e))+'円を引いて、手取り '+y(net(v2,r,f,e))+'円です'+(e?'（送料 '+y(e)+'円は、値段とは別に受け取る時）':'')+'。'))}
 ID.concat('hp-w','hp-s','hp-k').forEach(function(i){$(i).addEventListener('input',run)});run()})();
+</script>
+<script>
+// 答えの欄がまだ下にあって見えない間だけ、答えの1行を画面の下に出す。押すと答えへ進む
+(function(){var o=document.getElementById('hp-out'),t=document.querySelector('.tools');if(!o||!t)return;
+var b=document.createElement('button'),x=document.createElement('span'),g=document.createElement('b'),v=window.visualViewport,q=0;b.type='button';b.className='kotae';b.hidden=true;b.tabIndex=-1;b.setAttribute('aria-hidden','true');g.textContent='くわしく ↓';b.appendChild(x);b.appendChild(g);document.body.appendChild(b);
+function draw(){q=0;var e=o.querySelector('.err'),k=[].map.call(o.querySelectorAll('.big'),function(n){return n.firstChild?n.firstChild.textContent:''}),s=(k.length?k.join('・'):e?e.textContent:''),h=v?v.height+v.offsetTop:innerHeight;
+x.textContent=s;b.classList.toggle('ng',!k.length);b.style.bottom=Math.max(0,Math.round(innerHeight-h))+'px';b.hidden=!s||o.getBoundingClientRect().top<h-56||t.getBoundingClientRect().top>h-160}
+function ask(){if(!q)q=requestAnimationFrame(draw)}
+new MutationObserver(ask).observe(o,{childList:true,subtree:true,characterData:true});addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);if(v){v.addEventListener('resize',ask);v.addEventListener('scroll',ask)}
+b.addEventListener('click',function(){if(document.activeElement)document.activeElement.blur();o.scrollIntoView({block:'center'})});ask()})();
 </script>
 <!-- hinagado-count --><script>(function(){try{var n=navigator;if(location.hostname!=='hinagado.github.io'||n.webdriver||n.doNotTrack==='1'||n.globalPrivacyControl)return;var r='';try{if(document.referrer){var h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h;}}catch(e){}fetch('https://script.google.com/macros/s/AKfycbwpjqQ1_9-8B6BsPATjMock46vFV-kEBeAFLwIxgC08nu0j3bL2VAwZVcjbeewVziDgoA/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:"/keisan/hanpu-kakaku.html",r:r})}).catch(function(){});}catch(e){}})();</script>
 </body>

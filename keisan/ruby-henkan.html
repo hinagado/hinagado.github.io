@@ -261,13 +261,13 @@ document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new D
 </script>
 <script>
 (function(){'use strict';
-var KJ='\u3400-\u9fff\uf900-\ufaff々〆〇仝ヶ',KN='ぁ-ゖァ-ヺーゝゞヽヾ・';
+var KJ='\u3400-\u9fff\uf900-\ufaff\u{20000}-\u{323af}\u{e0100}-\u{e01ef}々〆〇仝ヶ',KN='ぁ-ゖァ-ヺーゝゞヽヾ・';
 var SRC=[
 ['esc','[｜|](《)'],
 ['bou','《《([^》\\n]+)》》'],
 ['bouA','［＃傍点］([^［\\n]+)［＃傍点終わり］'],
 ['bouB','([^［］\\n]{1,60}?)［＃「([^」\\n]+)」に傍点］'],
-['html','<ruby>([\\s\\S]*?)<\\/ruby>'],
+['html','<ruby(?:\\s[^>]*)?>([\\s\\S]*?)<\\/ruby>'],
 ['pix','\\[\\[rb:\\s*([^\\]>\\n]+?)\\s*(?:>|&gt;)\\s*([^\\]\\n]*?)\\s*\\]\\]'],
 ['den','\\{([^{}|\\n]+)\\|([^{}\\n]+)\\}'],
 ['bar','[｜|]([^｜|《》（）()\\n]+)《([^《》\\n]+)》'],
@@ -275,27 +275,28 @@ var SRC=[
 ['kan','(['+KJ+']+)《([^《》\\n]+)》'],
 ['kanp','(['+KJ+']+)[（(](['+KN+']+)[）)]']];
 function isDot(b,r){return /^[・﹅●﹆．]+$/.test(r)&&Array.from(r).length===Array.from(b).length}
+var ISK=new RegExp('^['+KJ+']$','u');
 // 本文を [種類, 字, よみ] の並びに分ける。t=ふつうの字 r=ルビ b=傍点 l=字としての《
-function parse(s,paren,den){s=s.replace(/\r\n?/g,'\n');var use=SRC.filter(function(x){return(x[0]!=='kanp'||paren)&&(x[0]!=='den'||den)}),re=use.map(function(x){return new RegExp(x[1],'iy')}),out=[],buf='',i=0;
+function parse(s,paren,den){s=s.replace(/\r\n?/g,'\n');var use=SRC.filter(function(x){return(x[0]!=='kanp'||paren)&&(x[0]!=='den'||den)}),re=use.map(function(x){return new RegExp(x[1],'iyu')}),out=[],buf='',i=0,pk=false;
 function flush(){if(buf)out.push(['t',buf]);buf=''}
 function bo(x){flush();var e=out[out.length-1];if(e&&e[0]==='b')e[1]+=x;else out.push(['b',x])}
 function put(b,r){flush();isDot(b,r)?bo(b):out.push(['r',b,r])}
-while(i<s.length){var hit=false;if(/[｜|《［<\[{]/.test(s[i])||new RegExp('['+KJ+']').test(s[i])&&(i===0||!new RegExp('['+KJ+']').test(s[i-1])||s[i-1]===undefined||!buf)){
+while(i<s.length){var hit=false,ch=String.fromCodePoint(s.codePointAt(i)),ck=ISK.test(ch);if(/[｜|《［<\[{]/.test(ch)||ck&&(!pk||!buf)){
 for(var k=0;k<re.length;k++){if(use[k][0]==='bouB')continue;re[k].lastIndex=i;var m=re[k].exec(s);if(!m)continue;var n=use[k][0];
 if(n==='esc'){flush();out.push(['l','《'])}else if(n==='bou'||n==='bouA'){bo(m[1])}
-else if(n==='html'){var h=m[1].replace(/<rp>[\s\S]*?<\/rp>/gi,'').replace(/<\/?rb>/gi,''),q=/([^<]*)<rt>([^<]*)(?:<\/rt>)?/gi,x,ok=false;while((x=q.exec(h))){ok=true;put(x[1].trim(),x[2].trim())}if(!ok){buf+=h.replace(/<[^>]*>/g,'')}}
+else if(n==='html'){var h=m[1].replace(/<rp(?:\s[^>]*)?>[\s\S]*?<\/rp>/gi,'').replace(/<\/?rb(?:\s[^>]*)?>/gi,''),q=/([^<]*)<rt(?:\s[^>]*)?>([^<]*)(?:<\/rt>)?/gi,x,ok=false;while((x=q.exec(h))){ok=true;put(x[1].trim(),x[2].trim())}if(!ok){buf+=h.replace(/<[^>]*>/g,'')}}
 else if(n==='den')put(m[1],m[2].split('|').join(''));else put(m[1],m[2].trim());
-i+=m[0].length;hit=true;break}}
+i+=m[0].length;hit=true;pk=false;break}}
 if(hit)continue;
-if(s[i]==='［'){var a=/^［＃「([^」\n]+)」に傍点］/.exec(s.slice(i,i+80));if(a&&buf.endsWith(a[1])){buf=buf.slice(0,-a[1].length);bo(a[1]);i+=a[0].length;continue}}
-buf+=s[i++]}
+if(s[i]==='［'){var a=/^［＃「([^」\n]+)」に傍点］/.exec(s.slice(i,i+80));if(a&&buf.endsWith(a[1])){buf=buf.slice(0,-a[1].length);bo(a[1]);i+=a[0].length;pk=false;continue}}
+buf+=ch;i+=ch.length;pk=ck}
 flush();return out}
 function len(x){return Array.from(x).length}
 function dots(x){return Array.from(x).map(function(){return '・'})}
 function chunk(x,n){var a=Array.from(x),o=[];for(var i=0;i<a.length;i+=n)o.push(a.slice(i,i+n).join(''));return o}
 function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 var OUT={
-narou:{n:'小説家になろう',r:function(b,r){return '｜'+b+'《'+r+'》'},b:function(x){return chunk(x,10).map(function(c){return '｜'+c+'《'+dots(c).join('')+'》'}).join('')},t:function(x){return x.replace(new RegExp('(['+KJ+'])([（(]['+KN+']+[）)])','g'),'$1｜$2')},l:'《',max:[10,10]},
+narou:{n:'小説家になろう',r:function(b,r){return '｜'+b+'《'+r+'》'},b:function(x){return chunk(x,10).map(function(c){return '｜'+c+'《'+dots(c).join('')+'》'}).join('')},t:function(x){return x.replace(new RegExp('(['+KJ+'])([（(]['+KN+']+[）)])','gu'),'$1｜$2')},l:'《',max:[10,10]},
 kakuyomu:{n:'カクヨム',r:function(b,r){return '｜'+b+'《'+r+'》'},b:function(x){return '《《'+x+'》》'},l:'｜《',max:[20,50]},
 pixiv:{n:'pixiv 小説',r:function(b,r){return '[[rb:'+b+' > '+r+']]'},b:function(x){return '[[rb:'+x+' > '+dots(x).join('')+']]'},l:'《'},
 aozora:{n:'青空文庫の形',r:function(b,r){return '｜'+b+'《'+r+'》'},b:function(x){return x+'［＃「'+x+'」に傍点］'},l:'《'},
@@ -312,7 +313,7 @@ var o=conv(s,k,$('rb-p').checked,$('rb-d').checked);$('rb-o').value=o.text;b.app
 if(o.long.length)b.appendChild(el('p','warn',OUT[k].n+'の字数の上限（もとの字 '+OUT[k].max[0]+'字・よみ '+OUT[k].max[1]+'字）をこえた所が '+o.long.length+'か所あります：'+o.long.slice(0,5).join('、')+(o.long.length>5?' ほか':'')));
 if(o.left)b.appendChild(el('p','warn','読み取れずに残した印が '+o.left+'か所あります。ひらがなやカタカナのルビは、もとの字の前に ｜ を足してください。'))}
 var tm;$('rb-i').addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(go,200)});$('rb-k').addEventListener('input',go);$('rb-p').addEventListener('change',go);$('rb-d').addEventListener('change',go);
-$('rb-cl').addEventListener('click',function(){$('rb-i').value='';go();$('rb-i').focus()});
+$('rb-cl').addEventListener('click',function(){if($('rb-i').value.trim()&&!confirm('本文を空にしますか？'))return;$('rb-i').value='';go();$('rb-i').focus()});
 $('rb-ex').addEventListener('click',function(){if($('rb-i').value.trim()&&!confirm('いまの文を、例の文に入れかえますか？'))return;$('rb-i').value='　終電《しゅうでん》の一本前に、わたしは｜置き傘《おきがさ》を持って店を出た。\n　柄のところに、《《知らない名前》》が書いてあった。';go()});
 $('rb-cp').addEventListener('click',function(){var t=$('rb-o'),b=this,m=function(x){b.textContent=x;setTimeout(function(){b.textContent='変換した文をコピー'},1800)};if(!t.value)return m('まだ文がありません');function old(){t.focus();t.select();m(document.execCommand('copy')?'コピーしました':'選んだので、手でコピーしてください')}
 if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t.value).then(function(){m('コピーしました')},old);else old()});go()})();
