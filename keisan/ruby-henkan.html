@@ -212,7 +212,7 @@ textarea.t{display:block;width:100%;font:inherit;font-size:18px;line-height:1.8;
       <p>縦棒（｜）は、漢字だけなら省けるサイトもありますが、どこからルビが付くかがはっきりするように、《》を使う形では、いつも付けます。</p>
       <h2>投稿の前に知っておくこと</h2>
       <ul>
-        <li><b>小説家になろう</b>：1つのルビは、もとの字もよみも10字までです。こえた所は、直さずに知らせます。2つに分けてください。「漢字（かんじ）」と書くだけでもルビになるため、かっこのまま見せたい所には、縦棒を1本足します（<code>漢字｜（かんじ）</code>）。</li>
+        <li><b>小説家になろう</b>：1つのルビは、もとの字もよみも10字までです。こえた所は、直さずに知らせます。2つに分けてください。「漢字（かんじ）」と書くだけでもルビになるため、かっこのまま見せたい所には、縦棒を1本足します（<code>漢字｜（かんじ）</code>）。ほかの形へ変える時は、この縦棒を外します。</li>
         <li><b>カクヨム</b>：もとの字は20字まで、よみは50字までです。<code>｜《</code> と書くと、《 をそのままの字として出せます（ほかの形へ変える時は、この縦棒を外します）。1つの字に、ルビと傍点の両方は付けられません。</li>
         <li><b>ひらがなやカタカナに付いたルビ</b>：縦棒がないと、どこから付くかが決まらないので、変換せずに残して知らせます。もとの文に ｜ を足してください。</li>
         <li><b>投稿する前に、必ずプレビューで見る</b>：書き方は、サイトの変更で変わることがあります。</li>
@@ -264,7 +264,8 @@ document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new D
 var KJ='\u3400-\u9fff\uf900-\ufaff\u{20000}-\u{323af}\u{e0100}-\u{e01ef}々〆〇仝ヶ',KN='ぁ-ゖァ-ヺーゝゞヽヾ・';
 var SRC=[
 ['esc','[｜|](《)'],
-['bou','《《([^》\\n]+)》》'],
+['escp','[｜|](?=[（(]['+KN+'\\s]+[）)])'],
+['bou','《《([^《》\\n]+)》》'],
 ['bouA','［＃傍点］([^［\\n]+)［＃傍点終わり］'],
 ['bouB','([^［］\\n]{1,60}?)［＃「([^」\\n]+)」に傍点］'],
 ['html','<ruby(?:\\s[^>]*)?>([\\s\\S]*?)<\\/ruby>'],
@@ -280,17 +281,21 @@ var ISK=new RegExp('^['+KJ+']$','u');
 function parse(s,paren,den){s=s.replace(/\r\n?/g,'\n');var use=SRC.filter(function(x){return(x[0]!=='kanp'||paren)&&(x[0]!=='den'||den)}),re=use.map(function(x){return new RegExp(x[1],'iyu')}),out=[],buf='',i=0,pk=false;
 function flush(){if(buf)out.push(['t',buf]);buf=''}
 function bo(x){flush();var e=out[out.length-1];if(e&&e[0]==='b')e[1]+=x;else out.push(['b',x])}
-function put(b,r){flush();isDot(b,r)?bo(b):out.push(['r',b,r])}
+function put(b,r){if(!b||!r){buf+=b||r;return}flush();isDot(b,r)?bo(b):out.push(['r',b,r])}
 while(i<s.length){var hit=false,ch=String.fromCodePoint(s.codePointAt(i)),ck=ISK.test(ch);if(/[｜|《［<\[{]/.test(ch)||ck&&(!pk||!buf)){
 for(var k=0;k<re.length;k++){if(use[k][0]==='bouB')continue;re[k].lastIndex=i;var m=re[k].exec(s);if(!m)continue;var n=use[k][0];
-if(n==='esc'){flush();out.push(['l','《'])}else if(n==='bou'||n==='bouA'){bo(m[1])}
-else if(n==='html'){var h=m[1].replace(/<rp(?:\s[^>]*)?>[\s\S]*?<\/rp>/gi,'').replace(/<\/?rb(?:\s[^>]*)?>/gi,''),q=/([^<]*)<rt(?:\s[^>]*)?>([^<]*)(?:<\/rt>)?/gi,x,ok=false;while((x=q.exec(h))){ok=true;put(x[1].trim(),x[2].trim())}if(!ok){buf+=h.replace(/<[^>]*>/g,'')}}
+if(n==='esc'){flush();out.push(['l','《'])}else if(n==='escp'){flush();out.push(['p','｜'])}else if(n==='bou'||n==='bouA'){bo(m[1])}
+else if(n==='html')rubyIn(m[1]).forEach(function(x){put(x[0],x[1])})
 else if(n==='den')put(m[1],m[2].split('|').join(''));else put(m[1],m[2].trim());
 i+=m[0].length;hit=true;pk=false;break}}
 if(hit)continue;
 if(s[i]==='［'){var a=/^［＃「([^」\n]+)」に傍点］/.exec(s.slice(i,i+80));if(a&&buf.endsWith(a[1])){buf=buf.slice(0,-a[1].length);bo(a[1]);i+=a[0].length;pk=false;continue}}
 buf+=ch;i+=ch.length;pk=ck}
 flush();return out}
+// <ruby> の中を [もとの字, よみ] の並びに。飾りのタグは外し、よみの後に残った字も落とさない
+function rubyIn(h){var B=[],T=[],m='',o=[],lo=false;function end(){var b=B.map(function(x){return x.trim()}),t=T.map(function(x){return x.trim()});B=[];T=[];lo=false;if(b.length>1&&b.length===t.length)b.forEach(function(x,i){o.push([x,t[i]])});else if(b.length||t.length)o.push([b.join(''),t.join('')])}
+h.replace(/<!--[\s\S]*?-->/g,'').split(/(<\/?[a-zA-Z](?:"[^"]*"|'[^']*'|[^"'<>])*>)/).forEach(function(x,i){if(i%2){var g=/^<(\/?)([a-z0-9]+)/i.exec(x),n=g[2].toLowerCase();if(n==='rt'||n==='rp'||n==='rb'){m=g[1]?'':n;if(m==='rt')T.push('');if(m==='rb'){if(T.length||lo)end();B.push('')}}return}
+if(!x.trim()||m==='rp')return;if(m==='rt'){T[T.length-1]+=x;return}if(T.length)end();if(!B.length)B.push('');B[B.length-1]+=x;if(m!=='rb')lo=true});end();return o}
 function len(x){return Array.from(x).length}
 function dots(x){return Array.from(x).map(function(){return '・'})}
 function chunk(x,n){var a=Array.from(x),o=[];for(var i=0;i<a.length;i+=n)o.push(a.slice(i,i+n).join(''));return o}
@@ -304,14 +309,16 @@ denden:{n:'でんでんマークダウン',r:function(b,r){return '{'+b+'|'+r+'}
 html:{n:'HTML',r:function(b,r){return '<ruby>'+esc(b)+'<rt>'+esc(r)+'</rt></ruby>'},b:function(x){return '<ruby>'+Array.from(x).map(function(c){return esc(c)+'<rt>・</rt>'}).join('')+'</ruby>'},t:esc,l:'《'},
 paren:{n:'かっこ書き',r:function(b,r){return b+'（'+r+'）'},b:function(x){return x},l:'《'},
 none:{n:'ルビなし',r:function(b){return b},b:function(x){return x},l:'《'}};
-function conv(s,to,paren,den){var P=parse(s,paren,den),o=OUT[to],long=[],c={r:0,b:0},x=P.map(function(p){if(p[0]==='t')return o.t?o.t(p[1]):p[1];if(p[0]==='l')return o.l;c[p[0]]++;if(p[0]==='b')return o.b(p[1]);if(o.max&&(len(p[1])>o.max[0]||len(p[2])>o.max[1]))long.push(p[1]+'《'+p[2]+'》');return o.r(p[1],p[2])}).join('');
-return{text:x,ruby:c.r,bou:c.b,long:long,left:(P.filter(function(p){return p[0]==='t'}).map(function(p){return p[1]}).join('\n').match(/《|\[\[rb:|<ruby|［＃/g)||[]).length}}
+function conv(s,to,paren,den){var P=parse(s,paren,den),o=OUT[to],long=[],lit=0,c={r:0,b:0},x=P.map(function(p){if(p[0]==='t')return o.t?o.t(p[1]):p[1];if(p[0]==='l'){lit++;return o.l}if(p[0]==='p')return to==='narou'?'｜':'';c[p[0]]++;if(p[0]==='b')return o.b(p[1]);if(o.max&&(len(p[1])>o.max[0]||len(p[2])>o.max[1]))long.push(p[1]+'《'+p[2]+'》');return o.r(p[1],p[2])}).join('');
+return{text:x,ruby:c.r,bou:c.b,long:long,lit:lit,note:(P.filter(function(p){return p[0]==='t'}).map(function(p){return p[1]}).join('\n').match(/［＃/g)||[]).length,left:(P.filter(function(p){return p[0]==='t'}).map(function(p){return p[1]}).join('\n').match(/《|\[\[rb:|<ruby/g)||[]).length}}
 var $=function(i){return document.getElementById(i)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function go(){var b=$('rb-r'),s=$('rb-i').value,k=$('rb-k').value;b.textContent='';if(!s){$('rb-o').value='';b.appendChild(el('p','sub','ここに、見つけたルビと傍点の数が出ます。'));return}
 var o=conv(s,k,$('rb-p').checked,$('rb-d').checked);$('rb-o').value=o.text;b.appendChild(el('p','big','ルビ '+o.ruby.toLocaleString('ja-JP')+'か所・傍点 '+o.bou.toLocaleString('ja-JP')+'か所'));b.appendChild(el('p','sub',k==='none'?'ルビと傍点を外しました。':OUT[k].n+'の書き方にしました。'));
 if(o.long.length)b.appendChild(el('p','warn',OUT[k].n+'の字数の上限（もとの字 '+OUT[k].max[0]+'字・よみ '+OUT[k].max[1]+'字）をこえた所が '+o.long.length+'か所あります：'+o.long.slice(0,5).join('、')+(o.long.length>5?' ほか':'')));
-if(o.left)b.appendChild(el('p','warn','読み取れずに残した印が '+o.left+'か所あります。ひらがなやカタカナのルビは、もとの字の前に ｜ を足してください。'))}
+if(o.left)b.appendChild(el('p','warn','読み取れずに残した印が '+o.left+'か所あります。ひらがなやカタカナのルビは、もとの字の前に ｜ を足してください。'));
+if(o.note)b.appendChild(el('p','warn','青空文庫の注記（［＃ ］）が '+o.note+'か所、そのまま残っています。要らなければ消してください。'));
+if(o.lit&&(k==='narou'||k==='aozora'))b.appendChild(el('p','warn','字として見せる《 が '+o.lit+'か所あります。変える先では、ルビになることがあります。プレビューで確かめてください。'))}
 var tm;$('rb-i').addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(go,200)});$('rb-k').addEventListener('input',go);$('rb-p').addEventListener('change',go);$('rb-d').addEventListener('change',go);
 $('rb-cl').addEventListener('click',function(){if($('rb-i').value.trim()&&!confirm('本文を空にしますか？'))return;$('rb-i').value='';go();$('rb-i').focus()});
 $('rb-ex').addEventListener('click',function(){if($('rb-i').value.trim()&&!confirm('いまの文を、例の文に入れかえますか？'))return;$('rb-i').value='　終電《しゅうでん》の一本前に、わたしは｜置き傘《おきがさ》を持って店を出た。\n　柄のところに、《《知らない名前》》が書いてあった。';go()});

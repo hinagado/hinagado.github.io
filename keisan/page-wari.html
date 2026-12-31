@@ -298,6 +298,7 @@ var V=$('pw-d').value==='v',st=+$('pw-s').value,P=plan(L,$('pw-o').value,+$('pw-
 var B=el('p','big','ぜんぶで '+P.total.toLocaleString('ja-JP')+'ページ');B.appendChild(el('small','',P.white?'（うち白ページ '+P.white+'）':'（白ページなし）'));b.appendChild(B);
 if(st===3)b.appendChild(el('p','sub','番号は3から始まるので、最後のページの番号は '+(P.total+2)+' です。'));
 var w=P.rows.filter(function(r){return r.blank});if(w.length)b.appendChild(el('p','sub','白ページは '+w.map(function(r){return r.n>1?r.a+'〜'+r.b:r.a}).join('・')+' ページ目です。'));
+var Z=L[L.length-1],O=$('pw-o').value,za=st+P.total-Z.pages;if($('pw-l').value==='1'&&za%2===0&&(O==='mark'&&Z.odd||O==='all'&&Z.pages>1))b.appendChild(el('p','warn','最後の行「'+Z.name+'」は、いちばん最後のページに置くので、偶数の '+za+'ページから始まります。奇数ページから始めたい時は、その下に奥付などの行を足すか、「最後の行」を「前の物に続けて置く」にしてください。'));
 var t=el('table','pt'),h=el('tr'),th=el('thead'),tb=el('tbody');t.appendChild(el('caption','','始まるページと、左右'));['名前','始まり','終わり','頭は'].forEach(function(x){var e=el('th','',x);e.scope='col';h.appendChild(e)});th.appendChild(h);t.appendChild(th);
 b.appendChild(el('p','sub','これは本文の紙のページ数です（扉・目次・奥付もふくむ）。'+hyo(P.total)));
 P.rows.forEach(function(r){var e=el('tr',r.blank?'w':''),d=el('th','',r.name);d.scope='row';e.appendChild(d);[r.a,r.b,side(r.a)].forEach(function(x){e.appendChild(el('td','',x))});tb.appendChild(e)});t.appendChild(tb);q.appendChild(t);
