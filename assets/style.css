@@ -437,3 +437,6 @@ h1,h2,h3,.sec-title,.card-title,.game-catch,.book-sub{text-wrap:balance}
   *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
   .btn:hover,.card:hover,.game-card:hover,.vcard:hover .vthumb,.btn:hover .arrow{transform:none!important}
 }
+
+/* 幅の狭いスマホ（320px ほど）: 長いボタンは折り返して画面からはみ出させない（2026-12-31） */
+@media (max-width:370px){.btn{white-space:normal;max-width:100%;text-align:center;justify-content:center;line-height:1.6}}
