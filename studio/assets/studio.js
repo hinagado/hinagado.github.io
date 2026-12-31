@@ -14,11 +14,12 @@
   // 画面に入ったら現れる
   if (!rm && io) {
     var vh = window.innerHeight || 800;
+    var UP = '100000px'; // 速く送って通り過ぎた物も「見えた」に数える（戻った時に空白を出さない）
     var ob = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('rv-on'); ob.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -6% 0px' });
+    }, { rootMargin: UP + ' 0px -6% 0px' });
     each('.rv', function (el) {
       if (el.getBoundingClientRect().top < vh * 0.94) { el.classList.add('rv-on'); return; }
       el.classList.add('rv-wait');
@@ -28,7 +29,7 @@
       es.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('stg-on'); ob2.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -30% 0px' });
+    }, { rootMargin: UP + ' 0px -30% 0px' });
     each('.stg', function (el) { el.classList.add('stg-wait'); ob2.observe(el); });
   }
 

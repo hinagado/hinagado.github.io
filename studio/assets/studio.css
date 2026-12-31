@@ -530,3 +530,21 @@ strong{font-weight:700}
 .jisseki-dl dd{margin:0}
 @media (max-width:480px){.jisseki-dl{grid-template-columns:1fr}.jisseki-dl dd{margin-bottom:6px}}
 .t-hayami td:first-child{font-weight:700;white-space:nowrap}
+
+/* 2026-12-31 入口の実績の帯・料金の早見・スマホの下の申し込みの帯 */
+.hero-js{display:block;margin:20px 0 14px;padding:12px 16px;background:var(--paper);border:1px solid var(--line2);border-radius:12px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.7;max-width:34em}
+.hero-js b{display:block;color:var(--ai)}
+.hero-js:hover{background:var(--wash)}
+.p-quick{margin:0 0 18px;display:grid;gap:10px}
+.p-quick div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;padding:12px 18px;background:var(--paper);border:1px solid var(--line2);border-radius:12px}
+.p-quick dt{font-size:15.5px;color:var(--ink2)}
+.p-quick dd{margin:0;font-size:20px;font-weight:700;color:var(--sumi)}
+.p-quick-go{margin:0 0 28px}
+@media (min-width:860px){.p-quick{grid-template-columns:repeat(3,1fr)}.p-quick div{display:block}}
+.sp-bar{display:none}
+@media (max-width:859px){
+  .sp-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--ai);color:var(--paper);font-weight:700;font-size:16px;text-align:center;text-decoration:none;box-shadow:0 -4px 16px rgba(21,40,60,.18)}
+  body:has(.sp-bar) .ft{padding-bottom:84px}
+}
+@media print{.sp-bar{display:none}}
+@media (min-width:860px){.ft-in{grid-template-columns:1.5fr 1fr 1fr 1fr}}
