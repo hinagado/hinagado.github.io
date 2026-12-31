@@ -292,6 +292,7 @@ strong{font-weight:700}
 .ft-nav a:hover{text-decoration:underline}
 .ft-bottom{max-width:1120px;margin:0 auto;padding:16px 16px 30px;border-top:1px solid rgba(185,174,152,.3);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:#D9D0BE}
 .ft-zakka{color:#E4DCCB;font-size:13px}
+.ft-more{display:flex;flex-wrap:wrap;gap:4px 18px}.ft-more .ft-zakka{display:inline-block;padding:8px 0}
 @media (min-width:860px){.ft-in{grid-template-columns:1.6fr 1fr 1fr}}
 @media (max-width:600px){.sec-b .work-fl h3{font-size:17px}.work-fl p{font-size:14px}}
 
