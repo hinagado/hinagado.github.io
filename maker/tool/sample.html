@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ひなが堂 新刊サンプル画像メーカー</title>
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#282520;--muted:#716a61;--ui:#f3eee5;--panel:#fffdf8;--line:#d3c8b9;--green:#365c54;--danger:#a12c2c}
+*{box-sizing:border-box}html{color-scheme:light;max-width:100%;overflow-x:hidden}body{max-width:100%;margin:0;overflow-x:hidden;background:var(--ui);color:var(--ink);font-family:"游ゴシック",YuGothic,"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.55}
+header{background:#263d38;color:#fff;padding:18px max(18px,calc((100vw - 1320px)/2));border-bottom:5px solid #b79c6b}header h1{margin:0;font-family:"游明朝",YuMincho,"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:clamp(19px,3vw,27px);letter-spacing:.07em}header p{margin:4px 0 0;font-size:12px;opacity:.82}
+.guide{max-width:1320px;margin:14px auto 0;padding:0 18px}.guide details{background:#fffaf1;border:1px solid #d8c9ad;border-radius:7px;padding:10px 14px;font-size:13px}.guide summary{font-weight:700;cursor:pointer}.guide p{margin:7px 0 0}.phone-guide{margin-top:9px!important;padding-top:8px;border-top:1px dashed #d8c9ad;font-size:12px}.phone-guide strong{color:#3f574f}.lite-link{display:none;margin:10px 0 0;padding:10px;background:#fff0cd;border-radius:5px;font-weight:700}.lite .lite-link{display:block}
+.app{max-width:1320px;margin:14px auto 36px;padding:0 18px;display:grid;grid-template-columns:minmax(320px,410px) 1fr;gap:18px}.controls,.preview-panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:0 4px 16px #523d2410}.controls{padding:16px 18px}.preview-panel{min-width:0;padding:16px;background:#ded8ce;position:sticky;top:10px;align-self:start}
+fieldset{border:0;border-top:1px solid var(--line);margin:0 0 15px;padding:12px 0 0}fieldset:first-child{border-top:0;padding-top:0}legend{font-size:13px;font-weight:700;padding-right:9px;color:#493e34}.field{margin:0 0 10px}.field>label{display:block;font-size:12px;font-weight:700;margin-bottom:3px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}input,textarea,select,button{font:inherit}input[type=text],input[type=number],textarea,select{width:100%;background:#fff;color:#25221f;border:1px solid #aaa195;border-radius:4px;padding:7px 8px}textarea{min-height:230px;resize:vertical;line-height:1.65}.check{display:flex;align-items:center;gap:6px;font-size:12px}.check input{width:17px;height:17px}.micro{font-size:11px;color:var(--muted);margin:3px 0}.format-help{background:#f4f0e9;border-radius:5px;padding:8px 10px;font-size:11px;color:#5f574e}.format-help code{background:#e8e0d4;padding:1px 3px;border-radius:2px}
+.sample-note{font-size:12px;border:1px solid #dec78f;background:#fff0cd;padding:9px 10px;border-radius:5px;margin:8px 0}.sample-note[hidden],body:not([data-mobile-tab="preview"]) #sampleNotePreview{display:none}.sample-note p{margin:0 0 7px}.sample-note button{border:1px solid #b79a55;border-radius:5px;background:#fff;color:#5a4414;font-weight:700;padding:8px 12px;cursor:pointer}.estimate{font-size:12px;background:#e8f0ed;padding:9px 10px;border-radius:5px;margin:5px 0 10px}.status{font-size:12px;border:1px solid #b8c9c4;background:#eff6f3;padding:9px 10px;border-radius:5px;margin:8px 0 12px}.status.overflow{border-color:#d89b94;background:#fff0ed;color:var(--danger);font-weight:700}.status[data-overflow="true"]::before{content:"注意: ";font-weight:900}.actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}.actions button{border:0;border-radius:5px;background:var(--green);color:#fff;font-weight:700;padding:10px 14px;cursor:pointer}.actions button.secondary{background:#746b60}.actions button.ghost{background:#e7dfd2;color:#433c34}.actions button:disabled{opacity:.45;cursor:not-allowed}.sample-action{display:grid;gap:2px}.sample-action small{max-width:180px;color:var(--muted);font-size:10px;line-height:1.35}.privacy{font-size:11px;color:var(--muted);margin:11px 0 0}
+.preview-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 10px;font-size:12px}.preview-title strong{font-size:14px}.previews{min-width:0;max-width:100%;display:grid;gap:18px;justify-items:center}.preview-item{min-width:0;max-width:100%;width:100%;display:grid;justify-items:center;gap:7px}.preview-caption{font-size:11px;color:#4d4943}.preview-stage{position:relative;max-width:100%;overflow:hidden}.preview-scaler{transform-origin:top left}.empty-preview{padding:45px 20px;color:#655e55;text-align:center}.each-export{border:1px solid #766c60;background:#f7f3ec;color:#302c27;border-radius:4px;padding:6px 10px;font-weight:700;cursor:pointer}
+.sheet{position:relative;overflow:hidden;isolation:isolate;background:#e5e0d7;color:#25231f;font-family:"游明朝",YuMincho,"Hiragino Mincho ProN","Noto Serif JP",serif;--page:#fff;--page-ink:#24211d;--page-rule:#d7d0c7;--body-size:17px}.sheet.single{width:600px;height:850px}.sheet::before{content:"";position:absolute;inset:0;opacity:.18;background:radial-gradient(ellipse at 18% 24%,#fff9 0,#fff0 44%),radial-gradient(ellipse at 82% 76%,#6958460b 0,#fff0 48%)}
+.book-page{position:absolute;background:var(--page);color:var(--page-ink);box-shadow:0 8px 22px #382b1e30;border:1px solid #bdb5aa}.single .book-page{left:50px;top:50px;width:500px;height:730px}.single.band-top .book-page{top:105px;height:685px}.single.band-bottom .book-page{top:25px;height:700px}
+.page-rule{position:absolute;inset:25px 26px 46px;border:1px solid var(--page-rule);pointer-events:none}.text-frame{position:absolute;inset:47px 43px 58px;overflow:hidden;writing-mode:vertical-rl;text-orientation:mixed;font-size:var(--body-size);line-height:1.58;letter-spacing:.02em;line-break:strict;word-break:normal;overflow-wrap:break-word;hanging-punctuation:allow-end;text-align:justify;white-space:normal}.text-frame ruby{ruby-position:over;ruby-align:space-around}.text-frame rt{font-size:.5em;letter-spacing:0}.text-frame .latin-run{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}.text-frame .emphasis{-webkit-text-emphasis-style:filled sesame;text-emphasis-style:filled sesame;-webkit-text-emphasis-position:over right;text-emphasis-position:over right}.text-frame .tcy{text-combine-upright:all;-webkit-text-combine:horizontal}.text-frame br{line-height:inherit}
+.v-dash{position:relative;display:inline-block;inline-size:2em;block-size:1em;color:transparent;letter-spacing:0}.v-dash::after{content:"";position:absolute;left:50%;top:.04em;bottom:.04em;border-left:.09em solid currentColor;color:var(--page-ink);transform:translateX(-50%)}
+.folio{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:12px;line-height:1;letter-spacing:.1em}.sample-tag{position:absolute;right:18px;top:15px;z-index:5;width:134px;min-height:38px;padding:8px 6px;border:1px solid currentColor;background:color-mix(in srgb,var(--page) 90%,transparent);color:var(--page-ink);font-family:"游ゴシック",YuGothic,sans-serif;font-size:12px;font-weight:700;line-height:20px;text-align:center;letter-spacing:.08em}.band-top .sample-tag{top:18px}.band-bottom .sample-tag{top:auto;bottom:18px}
+.info-band{position:absolute;z-index:4;left:18px;right:170px;height:84px;padding:9px 15px;background:#263d38f2;color:#fff;display:grid;grid-template-columns:1fr auto;gap:3px 14px;align-content:center;border-left:7px solid #b79c6b;font-family:"游ゴシック",YuGothic,sans-serif;box-shadow:0 4px 12px #0002}.info-band.top{top:18px}.info-band.bottom{bottom:18px}.band-title{font-family:"游明朝",YuMincho,serif;font-size:20px;font-weight:700;letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.band-author{font-size:12px;white-space:nowrap;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}.band-event{grid-column:1/-1;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.closing{position:absolute;z-index:7;left:50%;bottom:20px;transform:translateX(-50%);background:#7d3e38eb;color:#fff;padding:8px 20px;border-radius:20px;font-family:"游ゴシック",YuGothic,sans-serif;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 3px 10px #0002}.trial-stamp{position:absolute;z-index:9;right:15px;bottom:12px;background:#fffdf4e8;color:#563d31;border:1px solid #70554a;padding:4px 8px;font-family:"游ゴシック",YuGothic,sans-serif;font-size:10px;font-weight:700}
+.paper-cream{--page:#f7f0dc;--page-ink:#29241d;--page-rule:#cfc2a7;background:#d8cfbd}.paper-night{--page:#202631;--page-ink:#f3efe5;--page-rule:#626d7d;background:#151b24}.paper-night::before{opacity:.1}.paper-night .book-page{border-color:#586171;box-shadow:0 8px 24px #0008}.paper-night .info-band{border-left-color:#895b50}.paper-night .closing{background:#d9c49e;color:#20242b}.paper-night .trial-stamp{background:#202631e8;color:#f3efe5;border-color:#c8b998}
+
+@media(max-width:880px){.app{grid-template-columns:1fr}.preview-panel{position:static}.controls{order:1}.preview-panel{order:2}}@media(max-width:520px){.app,.guide{padding-left:10px;padding-right:10px}.controls,.preview-panel{padding:12px}.grid2{grid-template-columns:1fr}.guide details{padding:9px 10px}}
+/* 第4版の可変キャンバスと調整項目 */
+.lite-link{display:block;margin:10px 0 0;padding:12px 14px;background:#fff0cd;border:1px solid #dec78f;border-radius:6px;font-weight:400}.lite-link strong,.lite-link a{font-weight:800}.lite-link ul{margin:6px 0 0;padding-left:1.4em;font-size:12px}.lite-link a{display:inline-block;color:#244f7a;margin-top:7px}
+.check{margin:3px 0}.mobile-tabs{display:none}
+.sheet,.sheet.single,.sheet.spread{position:relative;width:var(--sheet-w);height:var(--sheet-h);overflow:hidden;isolation:isolate;font-family:var(--book-font,"游明朝",YuMincho,"Hiragino Mincho ProN","Noto Serif JP",serif);--body-size:15px;--line-height:1.58;--letter-spacing:.02em;--band-color:#263d38;--band-ink:#fff}
+.single .book-page,.single.format-a5 .book-page{left:50%;transform:translateX(-50%);top:62px;width:calc(100% - 100px);height:calc(100% - 140px)}.single.format-b6 .book-page{width:calc(100% - 80px)}.single.format-a5 .book-page{width:calc(100% - 50px)}.single.band-top .book-page,.spread.band-top .book-page{top:112px;height:calc(100% - 180px)}.single.band-bottom .book-page,.spread.band-bottom .book-page{top:62px;height:calc(100% - 212px)}
+.text-frame{inset:40px 33px 52px;line-height:var(--line-height);letter-spacing:var(--letter-spacing);overflow-wrap:break-word}.text-frame rt{letter-spacing:0}
+.sheet .info-band{background:var(--band-color);color:var(--band-ink);border-left-color:#ffffff66}.band-title{font-family:inherit}.band-bottom .closing{bottom:106px}.band-bottom .trial-stamp{top:15px;bottom:auto}
+
+.measure-host{position:fixed;left:-12000px;top:0;visibility:hidden;pointer-events:none;z-index:-100}.measure-host .sheet{transform:none!important}
+@media(max-width:880px){.mobile-tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;max-width:1320px;margin:10px auto 0;padding:0 10px}.mobile-tabs button{border:1px solid #385d55;background:#fff;color:#29453f;padding:9px;font-weight:700}.mobile-tabs button.active{background:#365c54;color:#fff}.app{min-width:0;max-width:100%;margin-top:8px}.preview-panel{min-width:0;max-width:100%;overflow:hidden}body[data-mobile-tab="settings"] .preview-panel{display:none}body[data-mobile-tab="preview"] .controls{display:none}}
+/* 第9版: 告知カードは上詰めにし、表紙位置を選べる。 */
+
+</style>
+</head>
+<body><style>.hgbar{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;background:#fffbf4;border-bottom:1px solid #d9d2c3;padding:0 14px;font:14px/1.5 "Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}.hgbar a{color:#24466b;font-weight:bold;min-height:44px;display:inline-flex;align-items:center}</style><nav class="hgbar" aria-label="ひなが堂のサイト"><a href="../sample.html">← 小説の本文画像メーカーの使い方</a><a href="../index.html">ほかの無料メーカー</a></nav>
+<header><h1>ひなが堂　新刊サンプル画像メーカー</h1><p id="editionLabel"></p></header>
+<div class="guide"><details open><summary>はじめての方へ</summary><p>① 題名と本文を入れる　② 枚数を選ぶ　③ 「できあがり」を確認して書き出す。迷ったら、ほかの設定はおすすめのままで作れます。</p><p class="phone-guide"><strong>スマホで使う時：</strong> 書き出した画像は、共有から写真へ保存するか、ブラウザのダウンロードの一覧から開きます。端末とブラウザによって、保存先の名前は違います。</p></details><div class="lite-link"><strong>本品は200円。新刊告知の4枚を一度に作れます。</strong><ul><li>表紙とあらすじを入れた告知カード</li><li>画像1〜4枚、3:4など4比率、見開き16:9</li><li>文庫・新書・B6・A5二段、行間・字間・余白の調整</li><li>共有またはZIP保存、印なし</li></ul><a id="productLink" href="https://hinagado.booth.pm/items/9246601">本品を見る（200円）</a></div></div>
+<nav class="mobile-tabs" aria-label="スマホ表示"><button id="settingsTab" type="button" class="active">設定</button><button id="previewTab" type="button">できあがり</button></nav>
+<main class="app">
+<section class="controls">
+  
+  
+  <fieldset><legend>1. 本の情報</legend>
+    <div class="field"><label for="titleInput">題名</label><input id="titleInput" type="text" maxlength="80"></div>
+    <div class="grid2"><div class="field"><label for="authorInput">作者名</label><input id="authorInput" type="text" maxlength="40"></div><div class="field"><label for="circleInput">サークル名</label><input id="circleInput" type="text" maxlength="40"></div></div>
+    <div class="field"><label for="eventInput">頒布情報</label><input id="eventInput" type="text" maxlength="100"></div><div class="field"><label for="tagInput">札の文字</label><input id="tagInput" type="text" maxlength="20" value="新刊サンプル"></div>
+  </fieldset>
+  <fieldset><legend>2. 本文</legend><div class="field"><label for="bodyInput">本文</label><textarea id="bodyInput" spellcheck="false"></textarea></div><div class="format-help">ルビ：<code>｜漢字《かんじ》</code>・<code>漢字《かんじ》</code>・<code>[[rb:漢字 &gt; かんじ]]</code>　傍点：<code>《《言葉》》</code><br>2けたの半角数字は縦中横になります。通常の改行は新しい段落、空行は空き一行、<code>[newpage]</code> は強制改ページ、<code>[chapter:章の題名]</code> だけの行は題名の字だけを出します。</div></fieldset>
+  <fieldset><legend>3. ページと枚数</legend><div class="field"><label for="formatSelect">ページの形</label><select id="formatSelect"><option value="bunko">文庫・一段</option></select></div><div class="grid2"><div class="field"><label for="imageCount">出す枚数</label><select id="imageCount"><option>1</option></select></div><div class="field"><label for="fontAdjust">文字の大きさ</label><select id="fontAdjust"><option value="-2">かなり小さい</option><option value="-1">少し小さい</option><option value="0" selected>標準</option><option value="1">少し大きく</option><option value="2">かなり大きく</option></select></div></div><div id="estimate" class="estimate"></div><label class="check"><input id="indentCheck" type="checkbox" checked> 段落の頭を一字下げる</label><label class="check"><input id="folioCheck" type="checkbox" checked> ページ番号（ノンブル）を入れる</label></fieldset>
+  <fieldset><legend>4. 帯と見た目</legend><div class="grid2"><div><label class="check"><input id="bandCheck" type="checkbox" checked> 1枚目に情報の帯</label></div><div class="field"><select id="bandPosition" aria-label="帯の位置"><option value="top">上に置く</option><option value="bottom">下に置く</option></select></div></div><div class="grid2"><div><label class="check"><input id="closingCheck" type="checkbox" checked> 最後の枚に一言</label></div><div class="field"><input id="closingInput" type="text" maxlength="40" value="続きは本で" aria-label="最後の一言"></div></div><div class="field"><label for="paperSelect">紙の色</label><select id="paperSelect"><option value="white">白</option><option value="cream" selected>生成り</option><option value="night">夜（暗い紙に白い字）</option></select></div></fieldset>
+  
+  <div id="sampleNote" class="sample-note" hidden><p id="sampleNoteText" role="status"></p><button id="clearSampleBtn" type="button">見本の文字を消す</button></div>
+  <div id="status" class="status" role="status" data-overflow="false"></div>
+  <div class="actions"><button id="exportAllBtn">まとめて書き出す</button><span class="sample-action"><button id="sampleBtn" class="secondary">見本を入れる</button><small>本文と書誌だけを入れ、設定は変えません。</small></span><button id="clearSavedBtn" class="ghost" type="button">この端末の保存を消す</button></div>
+  <p class="privacy">処理はこのブラウザの中だけで行い、原稿と画像は外へ送りません。入力内容はこの端末内に自動保存します。<br>共用のパソコン・図書館や職場の端末では、使い終わったら「保存を消す」を押してください。<br>入力した文章・画像の権利が、この道具を使うことでひなが堂へ移ることはありません。ご自身が使ってよい文章・画像だけを入れてください。</p>
+</section>
+<section class="preview-panel"><div class="preview-title"><strong>できあがり見本</strong><span id="dimensionLabel"></span></div><p id="sampleNotePreview" class="sample-note" hidden></p><div id="previews" class="previews"></div></section>
+</main>
+<script>
+"use strict";
+const LITE=true;
+const $=id=>document.getElementById(id);
+const FORMATS={
+  bunko:{name:"文庫・一段",font:15},
+  
+};
+const SAMPLE={title:"月映え郵便局",author:"朝凪すず",circle:"硝子文庫",event:"冬の即売会 1日目 東A-01a",body:`　閉館後の水族館に、夜だけ開く郵便局があるという。新人飼育員の|汐見澪《しおみみお》は、消灯した回廊で銀色の封筒を拾った。宛名は海月《くらげ》、差出人は十年前の自分。切手には《《帰る場所》》と小さく刷られ、消印は23時だった。水槽の青い光の下で、見知らぬ局員が「返事は、満月までに」と告げた。澪が顔を上げると、そこには古い郵便鞄だけが残されていた。警備記録には誰も映っておらず、床の水滴だけが非常口とは反対へ続いていた。鞄の内側には、町の[[rb:灯台 > とうだい]]を描いた古い絵葉書と、青いガラスの鍵が入っていた。裏面の日付は、姉が亡くなる前日の夏だった。
+　寮へ戻っても眠れず、澪は机の引き出しから白い便箋を出した。十年前、海辺の町を出る朝に何を願ったのか、どうしても思い出せない。窓の外では冬の雲が速く流れ、遠い波の音だけが耳の奥に残った。――あなたは誰ですか。そう書くと、紙の上に淡い水紋が広がり、文字は潮にさらわれる砂のように消えた。代わりに「青い扉を探して」と一行が浮かんだ。続けて、幼いころ姉と決めた合図が三つの点になって現れた。澪は鍵を机に置いたが、夜明けまでそれは海の底のような冷たさを失わなかった。眠りに落ちる直前、誰かが窓を三度たたいた。カーテンを開けても鳥一羽おらず、ガラスに小さな波の跡が残っていた。その青い跡は朝日が昇るまで消えず、澪の指先をかすかに照らし続けた。
+　翌晩、澪は古い館内図を手に回廊を歩いた。青い扉など記されていない。ペンギン舎、機械室、閉鎖中の資料庫。どの扉も灰色だった。ところが零時前、海月の大水槽に月が映ると、壁の影に細い青が差した。押してみると扉は音もなく開き、潮の匂いを含んだ風が頬をなでた。向こうには、もうないはずの故郷の駅前通りが続いていた。
+　通りの店はすべて明かりを落としていたが、坂の上の小さな郵便局だけが灯っていた。窓口には、少女のころの澪が背を向けて座っている。少女は便箋に「町を出たら、ぜんぶ忘れられますように」と書き、赤い箱へ投函した。澪は思わず声をかけた。少女は振り返らず、「忘れるのは、なくすことじゃないよ」と答えた。その声は十年前に亡くした姉、汐見凪の声によく似ていた。壁には町の住人が出した手紙が無数に揺れ、それぞれが届かなかった言葉を小声で繰り返していた。謝りたかった、待っていた、元気でいて。澪の名を呼ぶ声も混じっていたが、振り向けば扉が閉じる気がして、前だけを見た。カウンターには空のインク瓶と、姉が大切にしていた貝殻の髪留めが置かれていた。澪が触れると潮騒が大きくなり、局舎の天井いっぱいに夏の星がひらいた。少女はその光を見上げ、「次はあなたが読む番」と静かに席を立った。扉の外では、海へ向かう石段が月明かりの中に一段ずつ現れていた。
+　澪と凪は毎夏、灯台の下で流星を数えた。けれど最後の夏、凪は病室から出られなかった。澪は見舞いを避け、ひとりで海へ行った。翌朝に凪が亡くなり、後悔だけが町の景色すべてに結びついた。だから逃げるように進学し、海のない場所を選んだはずだった。それでも卒業後、水族館で働き始めた理由を、澪は自分でも説明できなかった。
+　窓口の奥で古い時計が鳴った。局員が現れ、銀色の封筒を澪へ返した。「届かなかった手紙は、受取人が読むまで同じ夜を巡ります」。封を切ると、中には姉の丸い字があった。海へ行けない私の代わりに、たくさんの青を見てきて。怒っていないから、あなたも自分を怒り続けないで。最後の一行だけは水ににじみ、それでも「帰っておいで」と読めた。便箋には押し花になった浜昼顔が挟まれ、触れると病室の窓辺で交わした約束がよみがえった。いつか澪の案内で、世界中の海を見に行く。果たせなかった約束は形を変えて残り、水槽の魚や訪れる子どもたちへ続いていたのだ。澪が手紙を胸に当てると、長く凍っていた記憶がゆっくりほどけた。最後の見舞いの日、凪は笑って手を振っていた。逃げた自分の背中ではなく、見送る姉の笑顔を、澪はようやく思い出した。涙は一滴だけ便箋へ落ち、銀の魚になって余白を泳いだ。魚はやがて句点の隣で止まり、手紙に小さな光の封印を結んだ。
+　澪が顔を上げると、少女も郵便局も消え、月明かりの回廊に立っていた。手には姉の手紙と、宛名のない便箋が一枚ある。大水槽の海月は星図のように明滅し、進むべき道を指しているようだった。澪は床に座り、十年前の自分へ返事を書いた。悲しみは消えない。けれど、抱えたまま歩ける日が来る。あなたが選ぶ青の先で、私はちゃんと息をしている。
+　書き終えると、銀色の封筒は小さな泡になって水槽へ昇った。朝、回廊の隅には濡れた消印だけが残っていた。澪は休暇願を出し、海辺の町へ帰る列車を調べた。発車は23時。ホームで待っていると、鞄の底から見覚えのない切符が出てきた。行き先には「月映え郵便局」とある。——列車の窓に海が見えたら、今度こそ姉の名を声に出そう。車内には澪のほか誰もおらず、車掌は切符に銀の鋏を入れて「返事は確かに預かりました」と微笑んだ。トンネルを抜けるたび、窓の海は群青から薄青へ変わった。町の駅では母が眠そうな顔で待ち、何も尋ねず温かい缶のお茶を渡した。遠い灯台が一度だけ瞬き、夜明けの線が空と海を静かにつないだ。澪はその線の向こうに、水槽で待つ無数の命と、これから出会う青を思った。ポケットの鍵は朝日に溶け、掌に青い光だけを残した。その光は姉と数えた流星のように、しばらく澪の歩く先を照らしていた。駅前の郵便箱だけが、朝の風に古い旗を鳴らしていた。`};
+let state={pages:[],capacity:0,overflow:false,truncated:false,effectiveCount:0,bodyImageCount:0,cardEnabled:false,sourceText:"",rebalanced:0};
+function sanitizeInputText(value){
+  const text=String(value??"");let out="";
+  for(let i=0;i<text.length;i++){
+    const code=text.charCodeAt(i);
+    if(code>=0xd800&&code<=0xdbff){const next=text.charCodeAt(i+1);if(next>=0xdc00&&next<=0xdfff){out+=text[i]+text[++i]}continue}
+    if(code>=0xdc00&&code<=0xdfff)continue;
+    if((code<=0x1f&&code!==0x09&&code!==0x0a&&code!==0x0d)||code===0xfffe||code===0xffff)continue;
+    out+=text[i]
+  }
+  return out
+}
+function esc(s){return sanitizeInputText(s).replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function visibleLength(s){return [...String(s)].length}
+function markupToken(html,text,kind="text"){return {html,text,len:Math.max(1,visibleLength(text)),kind}}
+function rubyToken(base,reading,kind){const baseLength=Math.max(1,visibleLength(base)),readingLength=Math.max(1,visibleLength(reading)),spacing=Math.max(0,(readingLength*.5-baseLength)/baseLength);return markupToken(`<ruby class="${kind}" data-reading-length="${readingLength}" style="letter-spacing:${spacing.toFixed(3)}em">${esc(base)}<rt style="font-size:.5em">${esc(reading)}</rt></ruby>`,base,kind)}
+function latinToken(text){return markupToken(`<span class="latin-run">${esc(text)}</span>`,text,"latin")}
+const PIXIV_RUBY_PATTERN=/\[\[rb:([^>\]]+?)\s*>\s*([^\]]+?)\]\]/y,V_DASH_PATTERN=/([\u2015]{2,}|[\u2014]{2,}|[\u30fc]{2,})/y,URL_PATTERN=/https?:\/\/[A-Za-z0-9._~:/?#@!$&()*+,;=%-]+/iy,TCY_PATTERN=/[0-9]{2}(?![0-9])/y,LATIN_PATTERN=/[A-Za-z0-9]+(?:[._'-][A-Za-z0-9]+)*/y;
+// 縦棒のルビ（全角・半角）。親文字は20字まで。句読点・かっこ・別の縦棒をはさむ時と、すぐ後ろが空白の時は、縦棒を字として残す。
+const BAR_RUBY_PATTERN=/[|\uff5c]((?!\s)[^|\uff5c\u300a\u300b\n\u3001\u3002\uff01\uff1f!?\u300c\u300d\u300e\u300f]{1,20})\u300a([^\u300a\u300b\n]+)\u300b/uy;
+function inlineMatch(pattern,source,index){pattern.lastIndex=index;return pattern.exec(source)}
+function isKanjiRubyBaseChar(char){const code=char.charCodeAt(0);return code>=0x3400&&code<=0x9fff||char==="\u3005"||char==="\u3006"||char==="\u30f6"}
+function parseInline(source){
+  const out=[],text=String(source),hasRubyClose=text.includes("\u300b");let index=0,emphasisBlockedUntil=0,pixivBlockedUntil=0;
+  while(index<text.length){let m;
+    if(index>=pixivBlockedUntil&&text.startsWith("[[rb:",index)){
+      const end=text.indexOf("]]",index+5),separator=text.indexOf(">",index+5);if(end<0||separator<0||separator>end)pixivBlockedUntil=end<0?text.length:end;
+      else if((m=inlineMatch(PIXIV_RUBY_PATTERN,text,index))){out.push(rubyToken(m[1].trim(),m[2].trim(),"ruby-pixiv"));index+=m[0].length;continue}
+    }
+    if(hasRubyClose&&(text[index]==="|"||text[index]==="\uff5c")&&(m=inlineMatch(BAR_RUBY_PATTERN,text,index))){out.push(rubyToken(m[1],m[2],"ruby-bar"));index+=m[0].length;continue}
+    if(hasRubyClose&&index>=emphasisBlockedUntil&&text.startsWith("\u300a\u300a",index)){
+      const lineEnd=text.indexOf("\n",index+2),limit=lineEnd<0?text.length:lineEnd,close=text.indexOf("\u300b",index+2);
+      if(close>index+2&&close+1<limit&&text[close+1]==="\u300b"){const content=text.slice(index+2,close);out.push(markupToken(`<span class="emphasis">${esc(content)}</span>`,content,"emphasis"));index=close+2;continue}emphasisBlockedUntil=close<0||close>=limit?limit:close
+    }
+    if((m=inlineMatch(V_DASH_PATTERN,text,index))){out.push(markupToken(`<span class="v-dash" aria-label="${esc(m[1])}">${esc(m[1])}</span>`,m[1],"v-dash"));index+=m[0].length;continue}
+    if(isKanjiRubyBaseChar(text[index])){
+      let end=index+1;while(end<text.length&&isKanjiRubyBaseChar(text[end]))end++;
+      if(hasRubyClose&&text[end]==="\u300a"){const close=text.indexOf("\u300b",end+1),lineEnd=text.indexOf("\n",end+1),limit=lineEnd<0?text.length:lineEnd;if(close>end+1&&close<limit){out.push(rubyToken(text.slice(index,end),text.slice(end+1,close),"ruby-kanji"));index=close+1;continue}}
+      while(index<end){const ch=text[index++];out.push(markupToken(esc(ch),ch))}continue
+    }
+    if((m=inlineMatch(URL_PATTERN,text,index))){out.push(latinToken(m[0]));index+=m[0].length;continue}
+    if((m=inlineMatch(TCY_PATTERN,text,index))){out.push(markupToken(`<span class="tcy">${m[0]}</span>`,m[0],"tcy"));index+=2;continue}
+    if((m=inlineMatch(LATIN_PATTERN,text,index))){out.push(latinToken(m[0]));index+=m[0].length;continue}
+    const code=text.codePointAt(index),ch=String.fromCodePoint(code);out.push(markupToken(esc(ch),ch));index+=ch.length
+  }
+  return out
+}
+function tokensForText(text,indent){
+  const lines=String(text).replace(/\r\n?/g,"\n").split("\n"),tokens=[];
+  lines.forEach((line,i)=>{if(i)tokens.push({html:"<br>",text:"\n",len:1,kind:line===""?"blank":"break"});if(line==="")return;if(indent&&!/^[　 \t]/.test(line))tokens.push({html:"　",text:"",len:1,kind:"indent"});for(const token of parseInline(line))tokens.push(token)});
+  return tokens
+}
+function currentConfig(){return FORMATS[$("formatSelect").value]}
+function adjustedTokens(text){return tokensForText(text,$("indentCheck").checked)}
+function tokenHtml(tokens){return tokens.map(t=>t.html).join("")}
+const HEAD_PROHIBITED="ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶー々、。，．・：；？！‼⁉!?…‥ヽヾゝゞ〻―—）〕］｝〉》」』】〙〗〟’”».,";
+const END_PROHIBITED="（〔［｛〈《「『【〘〖〝‘“«";
+function boundaryCut(tokens,cut){
+  if(cut<=0||cut>=tokens.length)return cut;
+  while(cut>1&&HEAD_PROHIBITED.includes([...String(tokens[cut]?.text||"")][0]||""))cut--;
+  while(cut>1&&END_PROHIBITED.includes(tokens[cut-1]?.text?.slice(-1)||""))cut--;
+  return cut
+}
+function frameOverflow(frame){return frame.scrollWidth>frame.clientWidth||frame.scrollHeight>frame.clientHeight}
+function sheetPresentation(imageIndex){
+  const layout=layoutSpec(),opts=optionState(),hasBand=imageIndex===0&&!announcementEnabled()&&$("bandCheck").checked,bandClass=hasBand?` band-${$("bandPosition").value}`:"",paper=$("paperSelect").value;
+  return {layout,opts,hasBand,classes:sheetClassName(`${layout.className} ratio-${layout.key} format-${$("formatSelect").value} paper-${paper}${bandClass}`),style:sheetStyle(layout,opts)}
+}
+function measurementMarkup(tokens,pageIndex,frameIndex){
+  const presentation=sheetPresentation(Math.floor(pageIndex/layoutSpec().per)+bodyImageOffset()),side=presentation.layout.pair&&pageIndex%presentation.layout.per?"left":"right",body=measurementBody(tokens,frameIndex),band=presentation.hasBand?infoBand():"",tag=`<div class="sample-tag">${esc($("tagInput").value)}</div>`;
+  return `<div class="sheet ${presentation.classes}" style="${presentation.style}">${tag}<article class="book-page page-${side}"><div class="page-rule"></div>${body}</article>${band}</div>`
+}
+function largestFitting(tokens,pageIndex,frameIndex=0){
+  if(!tokens.length)return 0;
+  const host=document.createElement("div");host.className="measure-host";document.body.appendChild(host);
+  let low=0,high=tokens.length;
+  while(low<high){const mid=Math.ceil((low+high)/2);host.innerHTML=measurementMarkup(tokens.slice(0,mid),pageIndex,frameIndex);const frames=host.querySelectorAll(".text-frame"),frame=frames[currentConfig().columns?frameIndex:0];if(frame&&!frameOverflow(frame))low=mid;else high=mid-1}
+  host.remove();return boundaryCut(tokens,low)
+}
+function fittedPage(tokens,pageIndex){
+  let remaining=tokens.slice();const page=[];page.columns=[];
+  for(let frameIndex=0;frameIndex<(currentConfig().columns||1)&&remaining.length;frameIndex++){
+    let cut=largestFitting(remaining,pageIndex,frameIndex);
+    if(cut===0&&remaining[0]?.kind==="latin"&&visibleLength(remaining[0].text)>1){const expanded=[...remaining[0].text].map(ch=>markupToken(esc(ch),ch,"latin-break"));remaining=[...expanded,...remaining.slice(1)];cut=largestFitting(remaining,pageIndex,frameIndex)}
+    if(cut===0)cut=1;
+    const column=remaining.slice(0,cut);page.push(...column);page.columns.push(column);remaining=remaining.slice(cut)
+  }
+  return {page,remaining}
+}
+function renderedLineCount(tokens,pageIndex,frameIndex=0){
+  if(!tokens.length)return 0;
+  const host=document.createElement("div");host.className="measure-host";document.body.appendChild(host);host.innerHTML=measurementMarkup(tokens,pageIndex,frameIndex);
+  const frames=host.querySelectorAll(".text-frame"),frame=frames[currentConfig().columns?frameIndex:0],fontSize=frame?parseFloat(getComputedStyle(frame).fontSize):0,positions=[];
+  if(frame){const range=document.createRange();range.selectNodeContents(frame);for(const rect of range.getClientRects()){if(rect.width<fontSize*.8||rect.height<.5)continue;const center=rect.left+rect.width/2;if(!positions.some(value=>Math.abs(value-center)<2))positions.push(center)}}
+  host.remove();return positions.length
+}
+function pageLineCount(page,pageIndex){return (page.columns||[page]).reduce((sum,column,frameIndex)=>sum+renderedLineCount(column,pageIndex,frameIndex),0)}
+function rebalanceSparseTail(pages,startIndex,endIndex=pages.length){
+  if(endIndex-startIndex<2)return false;
+  const lastIndex=endIndex-1,previousIndex=lastIndex-1,last=pages[lastIndex],previous=pages[previousIndex];
+  if(pageLineCount(last,lastIndex)>2)return false;
+  let paragraphStart=-1;for(let i=0;i<previous.length;i++)if(previous[i].kind==="break"||previous[i].kind==="blank")paragraphStart=i;
+  if(paragraphStart<=0)return false;
+  const before=previous.slice(0,paragraphStart),paragraph=[...previous.slice(paragraphStart),...last],beforeFit=fittedPage(before,previousIndex),paragraphFit=fittedPage(paragraph,lastIndex);
+  if(beforeFit.remaining.length||paragraphFit.remaining.length||!beforeFit.page.length)return false;
+  pages[previousIndex]=beforeFit.page;pages[lastIndex]=paragraphFit.page;return true
+}
+function paginate(text,maxPages=Infinity){
+  const pages=[],ranges=[],sourceParts=[],forced=chapterText(sanitizeInputText(text).replace(/\r\n?/g,"\n")).split(/\[newpage\]/gi),tokenParts=forced.map(adjustedTokens),numericLimit=Number(maxPages),pageLimit=Number.isFinite(numericLimit)?Math.max(0,Math.floor(numericLimit)):Infinity;let rebalanced=0,truncated=false;
+  for(const tokens of tokenParts)for(const token of tokens)sourceParts.push(token.text);
+  outer:for(const tokens of tokenParts){
+    let remaining=tokens;const startIndex=pages.length;
+    if(!remaining.some(t=>t.kind!=="break"&&t.kind!=="blank"))continue;
+    if(pages.length>=pageLimit){truncated=true;break}
+    while(remaining.length){
+      const fitted=fittedPage(remaining,pages.length),page=fitted.page;remaining=fitted.remaining;
+      if(page.length)pages.push(page);else break;
+      if(pages.length>=pageLimit&&remaining.length){truncated=true;break outer}
+    }
+    ranges.push({startIndex,endIndex:pages.length})
+  }
+  for(const range of ranges)if(rebalanceSparseTail(pages,range.startIndex,range.endIndex))rebalanced++;
+  const capacity=pages.reduce((largest,page)=>Math.max(largest,page.reduce((n,t)=>n+t.len,0)),0);
+  return {pages,capacity,sourceText:sourceParts.join(""),rebalanced,truncated}
+}
+
+
+function layoutSpec(){return {pair:false,per:1,className:"single",key:"12x17",width:1200,height:1700,baseW:600,baseH:850}}
+function optionState(){return {}}
+function frameMarkup(tokens){return `<div class="text-frame" data-source-text="${esc(tokens.map(token=>token.text).join(""))}">${tokenHtml(tokens)}</div>`}
+function pageBody(tokens){return frameMarkup(tokens)}
+function measurementBody(tokens){return frameMarkup(tokens)}
+function sheetClassName(base){return base}
+function sheetStyle(layout){return `--sheet-w:${layout.baseW}px;--sheet-h:${layout.baseH}px;--body-size:${currentConfig().font+Number($("fontAdjust").value)}px;--line-height:1.58;--letter-spacing:.02em;--book-font:'游明朝',YuMincho,'Hiragino Mincho ProN','Noto Serif JP',serif;--band-color:#263d38;--band-ink:#fff`}
+function runningTitle(){return ""}
+function announcementEnabled(){return false}
+function bodyImageOffset(){return 0}
+function folioStartNumber(){return 1}
+function editionHandleInput(){}
+function editionPrepareRender(){}
+function editionResetExtras(){}
+function contentInputIds(){return ["titleInput","authorInput","circleInput","eventInput","bodyInput"]}
+function sampleContentKeys(){return ["title","author","circle","event","body"]}
+function editionStamp(){return `<div class="trial-stamp">ひなが堂 お試し版</div>`}
+function editionIds(){return []}
+
+function pageMarkup(tokens,pageIndex,side){const folio=folioStartNumber()+pageIndex;return `<article class="book-page page-${side}" data-page-index="${pageIndex}"><div class="page-rule"></div>${pageBody(tokens)}${$("folioCheck").checked?`<div class="folio">${folio}</div>`:""}</article>`}
+function infoBand(){return `<div class="info-band ${$("bandPosition").value}"><div class="band-title">${esc($("titleInput").value)}</div><div class="band-author">${esc($("authorInput").value)}「${esc($("circleInput").value)}」</div><div class="band-event">${esc($("eventInput").value)}</div></div>`}
+function sheetMarkup(imageIndex){
+  const layout=layoutSpec(),safeIndex=Math.max(0,Math.min(imageIndex,state.effectiveCount-1));if(announcementEnabled()&&safeIndex===0)return announcementCardMarkup();const bodyIndex=safeIndex-bodyImageOffset(),start=bodyIndex*layout.per,presentation=sheetPresentation(safeIndex);
+  const pages=layout.pair?pageMarkup(state.pages[start],start,"right")+(state.pages[start+1]?pageMarkup(state.pages[start+1],start+1,"left"):""):pageMarkup(state.pages[start],start,"right");
+  const band=presentation.hasBand?infoBand():"",tag=`<div class="sample-tag">${esc($("tagInput").value)}</div>`,last=safeIndex===state.effectiveCount-1&&$("closingCheck").checked?`<div class="closing">${esc($("closingInput").value)}</div>`:"";
+  return `<div class="sheet ${presentation.classes}" data-image="${safeIndex+1}" style="${presentation.style}">${tag}${pages}${band}${runningTitle(safeIndex)}${last}${editionStamp()}</div>`
+}
+function frameStyleSnapshot(frame){
+  const style=getComputedStyle(frame),rt=frame.querySelector("rt"),ruby=frame.querySelector("ruby");return {clientWidth:frame.clientWidth,clientHeight:frame.clientHeight,position:style.position,inset:style.inset,padding:style.padding,overflow:style.overflow,writingMode:style.writingMode,fontFamily:style.fontFamily,fontSize:style.fontSize,lineHeight:style.lineHeight,letterSpacing:style.letterSpacing,whiteSpace:style.whiteSpace,wordBreak:style.wordBreak,overflowWrap:style.overflowWrap,rubyPosition:ruby?getComputedStyle(ruby).rubyPosition:null,rtFontSize:rt?getComputedStyle(rt).fontSize:null,rtLineHeight:rt?getComputedStyle(rt).lineHeight:null}
+}
+function measurementLayoutAudit(pageIndex=0){
+  const page=state.pages[pageIndex],layout=layoutSpec(),presentation=sheetPresentation(Math.floor(pageIndex/layout.per)+bodyImageOffset()),side=layout.pair&&pageIndex%layout.per?"left":"right",band=presentation.hasBand?infoBand():"",tag=`<div class="sample-tag">${esc($("tagInput").value)}</div>`,host=document.createElement("div");
+  if(!page)return null;host.className="measure-host";document.body.appendChild(host);host.innerHTML=`<div class="sheet ${presentation.classes}" style="${presentation.style}">${tag}<article class="book-page page-${side}"><div class="page-rule"></div>${pageBody(page)}</article>${band}</div>`;
+  const measured=[...host.querySelectorAll(".text-frame")].map(frameStyleSnapshot),drawn=[...document.querySelectorAll(`.book-page[data-page-index="${pageIndex}"] .text-frame`)].map(frameStyleSnapshot);host.remove();return {measured,drawn}
+}
+// 2027-01-01: 切れている欄を、画面と同じ組み方で測って知らせる。
+const CUT_FIELDS=[[".band-title","帯の題名"],[".band-author","帯の著者名・サークル名"],[".band-event","帯の頒布の案内"],[".running-title","小さな題名"],[".closing","最後の一言"],[".sample-tag","札"]];
+function findCuts(){
+  const host=document.createElement("div"),cuts=[];host.className="measure-host";document.body.appendChild(host);
+  for(let i=0;i<state.effectiveCount;i++){
+    host.innerHTML=sheetMarkup(i);const sheet=host.firstElementChild,box=sheet.getBoundingClientRect(),inner=sheet.querySelector(".announcement-inner"),names=[];
+    for(const [selector,name] of CUT_FIELDS){const e=sheet.querySelector(selector);if(!e||!e.textContent.trim())continue;const q=e.getBoundingClientRect(),clipped=e.scrollWidth>e.clientWidth+(getComputedStyle(e).overflowX==="visible"?2:0),out=q.right>(inner?inner.getBoundingClientRect().right-4:box.right+1)||q.left<box.left-1||q.bottom>(inner?inner.getBoundingClientRect().bottom-4:box.bottom+1);if(clipped||out)names.push(name)}
+    
+    if(names.length)cuts.push({image:i+1,names})
+  }
+  host.remove();return cuts
+}
+function showCuts(){
+  state.cuts=findCuts();if(!state.cuts.length)return;const status=$("status");status.dataset.overflow="true";status.classList.add("overflow");
+  status.textContent+=` ${state.cuts.map(c=>`${c.image}枚目の「${c.names.join("」「")}」`).join("、")}が入りきらず、途中で切れるか、枠からはみ出します。短くしてください。`
+}
+function requestedImageCount(){return LITE?1:Number($("imageCount").value)}
+function outputDimensions(){const layout=layoutSpec();return {width:layout.width,height:layout.height}}
+function resizePreviews(){document.querySelectorAll(".preview-item").forEach(item=>{const scaler=item.querySelector(".preview-scaler"),sheet=scaler?.firstElementChild;if(!sheet||item.clientWidth<1)return;const viewport=document.documentElement.clientWidth,max=Math.max(1,Math.min(720,item.clientWidth,viewport-24)),scale=Math.min(1,max/sheet.offsetWidth),stage=item.querySelector(".preview-stage");scaler.style.transform=`scale(${scale})`;stage.style.width=`${Math.floor(sheet.offsetWidth*scale)}px`;stage.style.height=`${Math.floor(sheet.offsetHeight*scale)}px`})}
+function schedulePreviewResize(){requestAnimationFrame(()=>requestAnimationFrame(resizePreviews))}
+// 2026-11-29 第13版: 長い本文（2万字より多い）は、打ち終わって少し待ってから組み直す。短い本文と設定の変更はすぐ組み直す。
+const LONG_BODY_CHARS=20000,LONG_BODY_DELAY_MS=350;let renderTimer=0;
+function cancelRender(){clearTimeout(renderTimer);renderTimer=0}
+function scheduleRender(id){cancelRender();if(id==="bodyInput"&&$("bodyInput").value.length>LONG_BODY_CHARS){renderTimer=setTimeout(()=>{renderTimer=0;render();saveDraft()},LONG_BODY_DELAY_MS);$("exportAllBtn").disabled=false;return}render();saveDraft()}
+function flushRender(){if(renderTimer){clearTimeout(renderTimer);renderTimer=0;render();saveDraft()}}
+addEventListener("pagehide",flushRender);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveDraft()});
+function chapterText(text){return text.replace(/^[ \t\u3000]*\[chapter:(.+)\][ \t\u3000]*$/gim,"$1")}
+const SAMPLE_LABELS={title:"題名",author:"作者名",circle:"サークル名",event:"頒布情報",body:"本文"};
+function leftoverSampleKeys(){return sampleContentKeys().filter(key=>{const el=$(key+"Input");return el&&el.value!==""&&el.value===SAMPLE[key]})}
+function updateSampleNote(){const left=leftoverSampleKeys(),all=left.length===sampleContentKeys().length;$("sampleNote").hidden=!left.length;const text=!left.length?"":all?"いま入っているのは見本の文字です。「見本の文字を消す」を押して、ご自分の作品を入れてください。":`見本の文字が残っています：${left.map(key=>SAMPLE_LABELS[key]).join("・")}。このまま書き出すと画像に入ります。書きかえるか、「見本の文字を消す」を押してください。`;if($("sampleNoteText").textContent!==text)$("sampleNoteText").textContent=text;$("sampleNotePreview").hidden=!left.length;$("sampleNotePreview").textContent=!left.length?"":all?"いま出ているのは見本の文字です。「設定」で消してから、ご自分の作品を入れてください。":`見本の文字が残っています：${left.map(key=>SAMPLE_LABELS[key]).join("・")}。「設定」で書きかえるか、消してから書き出してください。`}
+function clearSampleText(){for(const key of leftoverSampleKeys())$(key+"Input").value="";render();saveDraft()}
+function render(){
+  updateSampleNote();
+  if(renderTimer){cancelRender();queueMicrotask(saveDraft)}state.renderSeq=(state.renderSeq||0)+1;editionPrepareRender();const layout=layoutSpec(),requested=requestedImageCount(),card=announcementEnabled(),bodySlots=Math.max(0,requested-(card?1:0)),available=bodySlots*layout.per,result=paginate($("bodyInput").value,Math.max(1,available+1));state.pages=result.pages;state.capacity=result.capacity;state.sourceText=result.sourceText;state.rebalanced=result.rebalanced;state.truncated=result.truncated;const needed=Math.ceil(state.pages.length/layout.per);state.cardEnabled=card;state.bodyImageCount=Math.min(bodySlots,needed);state.effectiveCount=(card?1:0)+state.bodyImageCount;state.overflow=result.truncated||state.pages.length>available;
+  $("estimate").textContent=result.truncated?`${currentConfig().name}：見えない実寸枠で${state.pages.length||0}ページ目まで組んで、あふれを確かめました。`:`${currentConfig().name}：見えない実寸枠で組版し、あふれを測って${state.pages.length||0}ページに分けました。`;
+  const status=$("status");status.dataset.overflow=String(state.overflow);status.classList.toggle("overflow",state.overflow);
+  if(!state.pages.length&&card)status.textContent="告知カードを1枚書き出します。本文を入れると2枚目以降も作れます。";
+  else if(!state.pages.length)status.textContent="本文がありません。本文を入れると画像を作れます。";
+  else if(state.overflow&&card&&available===0)status.textContent="1枚目が告知カードのため、本文を書き出す枚数がありません。枚数を増やしてください。";
+  else if(result.truncated)status.textContent=`本文は書き出せる${available}ページより長いので、${available}ページ目の後で切れます。枚数を増やすか、文字を小さくしてください。`;
+  else if(state.overflow)status.textContent=`本文は${state.pages.length}ページあります。書き出しは${available}ページ目の後で切れます。枚数を増やすか、文字を小さくしてください。`;
+  else if(state.effectiveCount<requested)status.textContent=`本文は${state.pages.length}ページ分なので${state.effectiveCount}枚にしました。空の画像は書き出しません。`;
+  else status.textContent=`本文は${state.pages.length}ページです。${state.effectiveCount}枚を書き出します。`;
+  $("exportAllBtn").disabled=state.effectiveCount===0;showCuts();
+  $("previews").innerHTML=state.effectiveCount?Array.from({length:state.effectiveCount},(_,i)=>`<div class="preview-item"><div class="preview-caption">${card&&i===0?"告知カード":"画像"} ${i+1} / ${state.effectiveCount}</div><div class="preview-stage"><div class="preview-scaler">${sheetMarkup(i)}</div></div><button class="each-export" data-index="${i}">この1枚を書き出す</button></div>`).join(""):`<div class="empty-preview">本文を入れると、ここに画像が表示されます。</div>`;
+  const d=outputDimensions();$("dimensionLabel").textContent=`${d.width} × ${d.height}px PNG`;
+  document.querySelectorAll(".each-export").forEach(b=>b.addEventListener("click",async()=>{try{await exportImage(Number(b.dataset.index),true)}catch(error){}}));schedulePreviewResize()
+}
+function cssText(){return [...document.querySelectorAll("style")].map(s=>s.textContent).join("\n")}
+function buildSVG(index){flushRender();if(!state.effectiveCount)throw new Error("書き出せる画像がありません");const safeIndex=LITE?0:Math.max(0,Math.min(Number(index)||0,state.effectiveCount-1)),original=document.querySelector(`.sheet[data-image="${safeIndex+1}"]`),clone=original.cloneNode(true),layout=layoutSpec(),d=outputDimensions(),baseW=layout.baseW,baseH=layout.baseH;clone.removeAttribute("data-image");const html=new XMLSerializer().serializeToString(clone),svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${d.width}" height="${d.height}" viewBox="0 0 ${baseW} ${baseH}"><foreignObject width="${baseW}" height="${baseH}"><div xmlns="http://www.w3.org/1999/xhtml"><style>${cssText()}</style>${html}</div></foreignObject></svg>`;return {svg,...d,baseW,baseH,index:safeIndex}}
+function safeTitle(){const title=sanitizeInputText($("titleInput").value||"新刊サンプル").replace(/[<>:"/\\|?*\u0000-\u001f]/g,"_").replace(/[. ]+$/g,"");return [...title].slice(0,70).join("")||"新刊サンプル"}
+function imageFilename(index,total=state.effectiveCount){return `${safeTitle()}_${index+1}of${total}.png`}
+function downloadUrl(url,name){const a=document.createElement("a");a.download=name;a.href=url;a.click()}
+function showExportFailure(){const status=$("status");status.dataset.overflow="false";status.classList.remove("overflow");status.textContent="画像を作れませんでした。特殊な文字が入っていないか確かめてください。"}
+async function exportImage(index,download=true){try{const built=buildSVG(index),img=new Image(),url="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(built.svg);await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});const canvas=document.createElement("canvas");canvas.width=built.width;canvas.height=built.height;const ctx=canvas.getContext("2d");if(!ctx)throw new Error("canvas");ctx.drawImage(img,0,0,built.width,built.height);const dataUrl=canvas.toDataURL("image/png"),result={index:built.index,width:canvas.width,height:canvas.height,dataUrl,svg:built.svg,filename:imageFilename(built.index)};window.__lastExport=result;if(download)downloadUrl(dataUrl,result.filename);return result}catch(error){showExportFailure();throw error}}
+async function exportAll(download=true){flushRender();if(!state.effectiveCount)return [];const seq=state.renderSeq,count=state.effectiveCount;try{const results=[];for(let i=0;i<count;i++){results.push(await exportImage(i,false));if(state.renderSeq!==seq){$("status").textContent="書き出しの途中で本文や設定が変わりました。もう一度書き出してください。";return []}}window.__lastExports=results;if(download)await editionSaveResults(results);return results}catch(error){showExportFailure();throw error}}
+
+
+async function editionSaveResults(results){if(results[0])downloadUrl(results[0].dataUrl,results[0].filename);return "png"}
+function bindEditionActions(){}
+
+const DRAFT_KEY=LITE?"hinagado-shinkan-lite-v4":"hinagado-shinkan-full-v4";
+const commonIds=["titleInput","authorInput","circleInput","eventInput","tagInput","bodyInput","formatSelect","imageCount","fontAdjust","indentCheck","folioCheck","bandCheck","bandPosition","closingCheck","closingInput","paperSelect"];
+function allInputIds(){return [...commonIds,...editionIds()]}
+function collectValues(includeBody=true){const values={};for(const id of allInputIds()){if(!includeBody&&id==="bodyInput")continue;const el=$(id);values[id]=el.type==="checkbox"?el.checked:el.value}return values}
+function setValues(values,options={}){const includeBody=options.includeBody!==false,strict=options.strict===true;for(const [id,value] of Object.entries(values||{})){if(!includeBody&&id==="bodyInput")continue;const el=$(id);if(!el)continue;if(el.type==="checkbox"){if(!strict||typeof value==="boolean")el.checked=strict?value:Boolean(value);continue}if(strict&&typeof value!=="string")continue;let next=String(value);if(el.hasAttribute("maxlength"))next=next.slice(0,Number(el.getAttribute("maxlength")));if(el.tagName!=="SELECT"||[...el.options].some(o=>o.value===next))el.value=next}}
+function saveDraft(){const status=$("draftStatus");try{localStorage.setItem(DRAFT_KEY,JSON.stringify({version:1,values:collectValues(true)}));if(status)status.textContent=""}catch(error){if(status)status.textContent="このブラウザでは自動保存できません（閉じると消えます）"}}
+function restoreDraft(){try{const saved=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null");if(saved&&saved.values){setValues(saved.values);return true}}catch(error){}return false}
+function resetElement(el){if(el.type==="checkbox")el.checked=el.defaultChecked;else if(el.tagName==="SELECT"){const selected=[...el.options].find(o=>o.defaultSelected);el.value=(selected||el.options[0]).value}else el.value=el.defaultValue}
+function clearSavedDraft(){cancelRender();try{localStorage.removeItem(DRAFT_KEY)}catch(error){}for(const id of allInputIds())resetElement($(id));editionResetExtras();render()}
+function resetSettings(){const contentIds=contentInputIds();for(const id of allInputIds())if(!contentIds.includes(id))resetElement($(id));editionPrepareRender();render();saveDraft()}
+function ensureDraftStatus(){if($("draftStatus"))return;const draftStatus=document.createElement("p");draftStatus.id="draftStatus";draftStatus.className="micro";draftStatus.setAttribute("role","status");$("clearSavedBtn").parentElement.after(draftStatus)}
+function applyEdition(){document.body.classList.toggle("lite",LITE);$("editionLabel").textContent=LITE?"無料お試し版（文庫・1枚、印入り）":"本文を貼るだけで、X掲載用の新刊告知画像を1〜4枚作れます";if(LITE){$("formatSelect").value="bunko";$("formatSelect").disabled=true;$("imageCount").value="1";$("imageCount").disabled=true;$("exportAllBtn").textContent="印入り PNG を書き出す"}else $("exportAllBtn").textContent="画像を共有／ZIPで保存"}
+function fillSample(){for(const key of sampleContentKeys()){const el=$(key+"Input");if(el)el.value=SAMPLE[key]||""}render();saveDraft()}
+function setMobileTab(name){if(name==="preview")flushRender();document.body.dataset.mobileTab=name;$("settingsTab").classList.toggle("active",name==="settings");$("previewTab").classList.toggle("active",name==="preview");schedulePreviewResize()}
+function init(){
+  applyEdition();ensureDraftStatus();for(const id of allInputIds()){const el=$(id);el.addEventListener(el.tagName==="SELECT"||el.type==="checkbox"?"change":"input",()=>{editionHandleInput(id);scheduleRender(id)})}
+  $("sampleBtn").addEventListener("click",fillSample);$("clearSampleBtn").addEventListener("click",clearSampleText);$("exportAllBtn").addEventListener("click",async()=>{try{await exportAll(true)}catch(error){}});$("clearSavedBtn").addEventListener("click",clearSavedDraft);$("settingsTab").addEventListener("click",()=>setMobileTab("settings"));$("previewTab").addEventListener("click",()=>setMobileTab("preview"));bindEditionActions();window.addEventListener("resize",schedulePreviewResize);window.addEventListener("orientationchange",schedulePreviewResize);if(window.visualViewport)window.visualViewport.addEventListener("resize",schedulePreviewResize);if("ResizeObserver" in window){window.__previewResizeObserver=new ResizeObserver(schedulePreviewResize);window.__previewResizeObserver.observe($("previews"))}setMobileTab("settings");if(restoreDraft())render();else fillSample()
+}
+window.MAKER={LITE,FORMATS,SAMPLE,parseInline,tokensForText,paginate,render,buildSVG,exportImage,exportAll,outputDimensions,imageFilename,collectValues,setValues,measurementLayoutAudit,get state(){return state}};
+init();
+</script>
+<!-- hinagado-count --><script>(function(){try{var n=navigator;if(location.hostname!=='hinagado.github.io'||n.webdriver||n.doNotTrack==='1'||n.globalPrivacyControl)return;var r='';try{if(document.referrer){var h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h;}}catch(e){}fetch('https://script.google.com/macros/s/AKfycbwpjqQ1_9-8B6BsPATjMock46vFV-kEBeAFLwIxgC08nu0j3bL2VAwZVcjbeewVziDgoA/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:"/maker/tool/sample.html",r:r})}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>

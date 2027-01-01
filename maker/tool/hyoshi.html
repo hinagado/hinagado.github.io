@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小説同人誌の表紙メーカー｜ひなが堂</title>
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ai:#24466b;--shu:#d9573a;--kinari:#f6efe2;--line:#d9d2c3;--ink:#2a2a33}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Yu Gothic UI","Hiragino Sans","Meiryo",sans-serif;color:var(--ink);background:var(--kinari);font-size:16px;line-height:1.6}
+header.top{background:var(--ai);color:#fff;padding:12px 18px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+header.top h1{font-size:20px;margin:0}
+header.top span{font-size:13px;opacity:.9}
+.wrap{display:grid;grid-template-columns:minmax(340px,470px) 1fr;gap:18px;padding:18px;max-width:1500px;margin:0 auto}
+#stage{position:sticky;top:10px;align-self:start;max-height:calc(100vh - 20px);overflow-y:auto;padding-right:4px}
+#stage .frame{background:#8e8a80;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+#preview{max-width:100%;max-height:50vh;height:auto;width:auto;display:block;margin:0 auto;box-shadow:0 2px 12px rgba(0,0,0,.35);background:#fff}
+#preview.gray{filter:grayscale(1)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 10px;color:var(--ai);display:flex;align-items:center;gap:8px}
+.card h2 b{background:var(--shu);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+label.f{display:block;font-size:14px;margin:8px 0 2px;font-weight:bold}
+input[type=text],input[type=number],select{width:100%;font:inherit;padding:8px 10px;border:1px solid #b9b2a2;border-radius:8px;background:#fffdf3}
+input:focus,select:focus{outline:3px solid #f2c230}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>div{flex:1;min-width:110px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--ai);background:#fff;color:var(--ai);padding:7px 12px}
+button:hover{background:#eef3f8}
+button.big{background:var(--shu);border-color:var(--shu);color:#fff;font-weight:bold;font-size:18px;padding:12px 18px;width:100%;margin-top:10px}
+button.big:hover{background:#c24a30}
+button.sub{width:100%;margin-top:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:6px 10px}
+.chips button.on{background:var(--ai);color:#fff}
+.chips button:disabled{opacity:.45;cursor:not-allowed}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #999;padding:0}
+.sw.on{box-shadow:0 0 0 3px var(--ai)}
+.note{font-size:13px;color:#5b5b66;margin:6px 0 0}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:6px}
+.chk input{width:20px;height:20px}
+details{font-size:14px}
+details summary{cursor:pointer;font-weight:bold;color:var(--ai)}
+#msg{min-height:1.6em;font-size:14px;color:var(--shu);margin-top:6px;font-weight:bold}
+#dims{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;text-align:left}
+#warn{font-size:14px;color:#a3321c;font-weight:bold;margin-top:6px;text-align:left}
+.mihon{display:none;font-size:14px;color:#5a3b00;background:#fff4cc;border:1px solid #e3bd4a;border-radius:8px;padding:8px 10px;margin:8px 0;text-align:left}
+.mihon button{margin-left:8px;padding:4px 10px}
+.legend{font-size:12px;color:#fff;margin-top:6px;text-align:left}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin:0 4px 0 10px}
+footer{padding:10px 18px 30px;font-size:12px;color:#6a6a72;text-align:center}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;padding:10px}#stage{position:static;order:-1;max-height:none;overflow:visible}#preview{max-height:44vh}}
+.zenbu{border:1px solid #b9b2a2;border-radius:8px;background:#fffdf3;color:var(--ink);padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.7;text-align:left}.zenbu p{margin:0 0 6px}.zenbu a{color:var(--ai);font-weight:bold}
+</style>
+</head>
+<body><style>.hgbar{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;background:#fffbf4;border-bottom:1px solid #d9d2c3;padding:0 14px;font:14px/1.5 "Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}.hgbar a{color:#24466b;font-weight:bold;min-height:44px;display:inline-flex;align-items:center}</style><nav class="hgbar" aria-label="ひなが堂のサイト"><a href="../hyoshi.html">← 小説の表紙メーカーの使い方</a><a href="../index.html">ほかの無料メーカー</a></nav>
+<header class="top"><h1>小説同人誌の表紙メーカー</h1><span id="edition"></span><span>ひなが堂 ｜ 題名と背幅を書くと、塗り足しつきの表紙画像になります（入力した文字と画像は、外へ送りません）</span></header>
+<div class="wrap">
+<section id="panel">
+  <div class="card"><h2><b>1</b>本の大きさ</h2>
+    <label class="f">判型（本の仕上がりの大きさ）</label><div class="chips" id="fmts"></div>
+    <div class="row" id="freeRow" style="margin-top:6px"><div><label class="f" for="freeW">よこ（mm）</label><input type="number" id="freeW" min="80" max="260" step="1"></div><div><label class="f" for="freeH">たて（mm）</label><input type="number" id="freeH" min="100" max="300" step="1"></div></div>
+    <div class="row"><div><label class="f" for="spine">背幅（mm）</label><input type="number" id="spine" min="0" max="50" step="0.1"></div>
+    <div><label class="f" for="bleed">塗り足し</label><select id="bleed"><option value="3">3mm</option><option value="5">5mm</option></select></div></div>
+    <p class="note">背幅と塗り足しは、<b>お使いの印刷所の案内（背幅の計算表・入稿の手引き）で出た数字</b>を入れてください。紙とページ数で変わるので、この道具では計算しません。背幅が 3.5mm より細いときは、背に字を入れません。</p>
+    <details style="margin-top:6px"><summary>背幅の調べ方（はじめての方へ）</summary>
+      <p>1. 印刷所と、本文の紙・表紙の紙・本文のページ数を決めます。<br>2. その印刷所のサイトにある「背幅の計算」「背幅表」のページで、紙とページ数から背幅（mm）を出します（わからないときは印刷所に聞けます）。<br>3. 出た数字を、上の「背幅（mm）」に入れます。ページ数や紙が変わったら、数字を入れ直して保存し直すだけです。<br>4. 塗り足しの幅（3mm か 5mm か）も、印刷所の入稿の手引きで確かめます。</p></details>
+    <label class="f">とじ方</label><div class="chips" id="binds"></div>
+    <label class="f">作る範囲</label><div class="chips" id="views"></div>
+    <div id="dims"></div>
+  </div>
+  <div class="card"><h2><b>2</b>文字</h2>
+    <p id="sampleBox" class="mihon"><span id="sampleText"></span><button type="button" id="clearSample">見本を消す</button></p>
+    <label class="f" for="title">題名（空白を入れると、そこで行を分けます）</label><input type="text" id="title" maxlength="40">
+    <label class="f" for="sub">副題（空でもよい）</label><input type="text" id="sub" maxlength="40">
+    <label class="f" for="author">著者名</label><input type="text" id="author" maxlength="30">
+    <label class="f" for="label">上の小さな字（レーベル名・シリーズ名など。空でもよい）</label><input type="text" id="label" maxlength="30">
+    <label class="f" for="circle">裏表紙：サークル名など（空でもよい）</label><input type="text" id="circle" maxlength="30">
+    <label class="f" for="back">裏表紙：ひとこと（空でもよい）</label><input type="text" id="back" maxlength="60">
+    <label class="chk"><input type="checkbox" id="spineText">背に題名と著者名を入れる</label>
+  </div>
+  <div class="card"><h2><b>3</b>見た目をえらぶ</h2>
+    <label class="f">デザイン</label><div class="chips" id="designs"></div>
+    <label class="f">地紋（うっすら入る模様）</label><div class="chips" id="patterns"></div>
+    <label class="f">インクの色</label><div class="row" id="inks"></div>
+    <div class="row" id="customRow" style="margin-top:8px"><label class="chk" style="margin:0"><input type="checkbox" id="useCustom">好きな色にする</label><input type="color" id="custom" value="#1f3a5f" style="width:56px;height:36px;padding:0;border:1px solid #999;border-radius:6px;flex:none"></div>
+    <label class="f">紙の色（刷る紙の見本。「色ベタ」はインクで全面を刷ります）</label><div class="chips" id="papers"></div>
+    <label class="f">題名の向き</label><div class="chips" id="dirs"></div>
+    <label class="f" for="titleScale">題名の大きさ（小さくできます）</label><input type="range" id="titleScale" min="50" max="100" step="1" style="width:100%">
+    <label class="f" for="titleY">題名の位置（上 ← → 下）</label><input type="range" id="titleY" min="-100" max="100" step="5" style="width:100%">
+    <label class="f" for="titleX">題名の位置（左 ← → 右）</label><input type="range" id="titleX" min="-100" max="100" step="5" style="width:100%">
+    <p class="note">題名は、ほかの字や枠に重ならない範囲の中で動きます（題名を小さくすると、動かせる幅が広がります）。</p>
+    <label class="f" for="font">字の形</label>
+    <select id="font"><option value="mincho">明朝（パソコンに入っている字）</option><option value="gothic">ゴシック（パソコンに入っている字）</option></select>
+    <p class="note" id="liteNote"></p>
+  </div>
+  <div class="card"><h2><b>4</b>表1 に絵・ロゴを重ねる（なくてもよい）</h2>
+    <div class="row"><input type="file" id="picFile" accept="image/*" style="flex:1;min-width:180px"><button type="button" id="picClear">外す</button></div>
+    <label class="f" for="imgScale">大きさ</label><input type="range" id="imgScale" min="10" max="300" step="1" style="width:100%">
+    <label class="f" for="imgX">位置（よこ）</label><input type="range" id="imgX" min="-50" max="50" step="1" style="width:100%">
+    <label class="f" for="imgY">位置（たて）</label><input type="range" id="imgY" min="-50" max="50" step="1" style="width:100%">
+    <p class="note">絵は、地紋の上・飾り枠と字の下に入ります。表1 の外（背・表4）にははみ出しません。大きくすると、塗り足しの端まで敷けます。絵の解像度はそのまま使うので、印刷には大きめの画像（表1 の大きさで 350dpi 以上）をお使いください。絵はこのパソコンの中だけで使い、ブラウザにはおぼえません（開き直したら、もう一度えらんでください。「入力した内容をファイルに保存」には絵も入ります）。</p>
+  </div>
+  <div class="card"><h2><b>5</b>のこす</h2>
+    <button type="button" class="sub" id="saveJson">入力した内容をファイルに保存</button>
+    <button type="button" class="sub" id="loadJsonBtn">保存したファイルを読みこむ</button>
+    <input type="file" id="loadJson" accept=".json,application/json" style="display:none">
+    <button type="button" class="sub" id="resetAll">はじめの状態にもどす</button>
+    <p class="note">入力した文字と見た目は、このブラウザの中にも自動でおぼえます（絵はおぼえません）。外へ送るしくみはありません。</p>
+    <details style="margin-top:8px"><summary>使い方とご注意</summary>
+      <p>1→3 の順に書くと、右（スマホでは上）の見本がすぐ変わります。見本の色つきの線は確認用で、「印刷用」の画像には入りません。</p>
+      <p>画像の大きさは「（本のよこ×2＋背幅＋塗り足し×2）×（本のたて＋塗り足し×2）」です。表1だけのときは「（本のよこ＋塗り足し×2）×（本のたて＋塗り足し×2）」です。</p>
+      <p>右とじ（縦書きの本）は、画像の左が表1（おもて表紙）・右が表4（うら表紙）です。左とじは逆です。印刷所のテンプレートと左右が合っているか、入稿の前に確かめてください。</p>
+      <p>色は RGB です（CMYK ではありません）。モノクロ印刷の表紙には「600dpi グレースケール」をえらべます。入稿できるファイルの形・色・解像度（1色刷りの受付の形もふくむ）は印刷所によってちがいます。</p>
+      <p>字が長いときは、枠に入るように小さくなり、入りきらない分は「…」になります。</p>
+      <p>絵やロゴは「表1 に絵・ロゴを重ねる」で入れられます。もっと細かく重ねたいときは「地を透明にして保存」で枠と文字だけの画像を作り、お手持ちの画像編集ソフトで重ねてください。</p>
+      <p>作った表紙は、同人誌・個人出版の本・その見本画像に自由に使えます（有料で頒布する本でも使えます。名前の表示はいりません）。このファイルそのものの再配布・転売はご遠慮ください。</p>
+    </details>
+  </div>
+</section>
+<section id="stage">
+  <div class="frame"><canvas id="preview" width="800" height="560" aria-label="できあがりの見本"></canvas>
+    <div class="legend"><i style="border-color:#00a0e9"></i>仕上がり（ここで切れます）<i style="border-color:#e4007f;border-top-style:dashed"></i>背の折り目<i style="border-color:#2ca02c;border-top-style:dotted"></i>字はこの内側に</div></div>
+  <label class="chk"><input type="checkbox" id="guide">見本に確認用の線を出す</label>
+  <details id="tplBox" style="margin-top:6px;text-align:left"><summary>印刷所のテンプレート画像を重ねて確かめる</summary>
+    <div class="row" style="margin-top:6px"><input type="file" id="tplFile" accept="image/*" style="flex:1;min-width:180px"><button type="button" id="tplClear">外す</button></div>
+    <label class="f" for="tplAlpha">テンプレートの濃さ</label><input type="range" id="tplAlpha" min="10" max="90" step="5" style="width:100%">
+    <div id="tplInfo" class="note"></div>
+    <p class="note">印刷所のテンプレートを PNG か JPEG にした画像（トンボや余白をふくまない、塗り足しまでの大きさの物）をえらぶと、見本の上にうすく重ねます。仕上がりの線・背の線・左右（表1・表4）が合っているかを目で確かめられます。重ねた画像は、保存する画像には入りません。</p></details>
+  <div id="warn" role="status"></div>
+  <label class="f" for="dpi">保存する画像のこまかさ</label>
+  <select id="dpi"><option value="c350">350dpi カラー（RGB）</option><option value="g600">600dpi グレースケール（モノクロ印刷向け）</option><option value="m600">600dpi モノクロ2階調（白と黒だけ。うすい所は細かい点になります）</option><option value="c600">600dpi カラー（RGB）</option></select>
+  <p class="note" style="text-align:left">1色刷り・モノクロの受付の形（グレースケール・モノクロ2階調・色の指定）や、PNG・PDF で入稿できるかは、印刷所によってちがいます。PSD などが要るときは、保存した PNG を画像編集ソフトで開いて、その形で保存し直してください。</p>
+  <p id="sampleNote2" class="mihon" role="status"></p>
+  <button type="button" class="big" id="savePng">印刷用の PNG を保存（線なし）</button>
+  <button type="button" class="sub" id="savePdf">印刷用の PDF を保存（画像を原寸で1ページに）</button>
+  <button type="button" class="sub" id="saveGuide">確認用の PNG を保存（線つき・入稿には使いません）</button>
+  <button type="button" class="sub" id="savePngT">地を透明にして保存（枠と文字だけ）</button>
+  <div id="msg" role="status"></div><div id="zenbuInfo" class="zenbu"><p>文庫（A6）の二重罫の表紙なら、このお試し版のまま何冊でも作れます。</p><p>新書・B6・A5 の本を作る時や、ほかのデザイン・地紋・色、600dpi や PDF での保存がいる時は、全部入り版（有料）があります。「入力した内容をファイルに保存」で残したファイルは、全部入り版でも読みこめます。</p><a href="https://hinagado.booth.pm/items/9170702" target="_blank" rel="noopener">全部入り版でできることを見る（BOOTH のページが開きます）</a></div>
+  <details style="margin-top:8px;text-align:left" open><summary>入稿の前に確かめること</summary>
+    <label class="chk"><input type="checkbox">背幅は、印刷所の計算ページ・背幅表で出した数字にした</label>
+    <label class="chk"><input type="checkbox">画像の大きさ（mm）が、印刷所のテンプレートと同じ</label>
+    <label class="chk"><input type="checkbox">とじ方と、表1・表4 の左右が合っている</label>
+    <label class="chk"><input type="checkbox">ファイルの形（PNG・PDF）・色（RGB・グレー）・解像度を、印刷所が受け付けている</label>
+  </details>
+</section>
+</div>
+<footer>ひなが堂 ― くらしと仕事の「ひな形」屋 ｜ hinagado.booth.pm<br><a href="../../tokushoho.html">特定商取引法に基づく表記</a></footer>
+<script>const HC_CONFIG={"lite": true};</script>
+<script>
+"use strict";
+(function(){
+const CFG=HC_CONFIG;
+const FORMATS={a6:{w:105,h:148,label:"A6（文庫）105×148"},shinsho:{w:105,h:173,label:"新書 105×173"},b6:{w:128,h:182,label:"B6 128×182"},a5:{w:148,h:210,label:"A5 148×210"},free:{w:0,h:0,label:"自由に入れる"}};
+const DESIGNS={kei:"二重罫",daisen:"題箋（だいせん）",obi:"上下の帯",mon:"丸紋",kado:"角かざり",sen:"細罫"};
+const PATTERNS={none:"なし",shippo:"七宝",ichimatsu:"市松",seigaiha:"青海波",shima:"たてじま",uroko:"うろこ",mizutama:"水玉"};
+const INKS={sumi:{label:"墨",c:"#222222"},kon:{label:"紺",c:"#1f3a5f"},ai:{label:"藍",c:"#2a5c8a"},enji:{label:"えんじ",c:"#8c2f39"},shu:{label:"朱",c:"#c8452c"},
+  fukamidori:{label:"深緑",c:"#2f5d43"},cha:{label:"茶",c:"#6b4a2b"},murasaki:{label:"紫",c:"#5b3a7a"},nezu:{label:"ねず",c:"#6b6f76"},kincha:{label:"金茶",c:"#9a7420"}};
+const PAPERS={white:"白",kinari:"生成り",usu:"うすい色",rev:"色ベタ（白ぬき字）"};
+const DPIS={c350:{dpi:350,gray:false},g600:{dpi:600,gray:true},m600:{dpi:600,gray:true,mono:true},c600:{dpi:600,gray:false}};
+const ALLOW={
+  fmts:CFG.lite?["a6"]:Object.keys(FORMATS),
+  designs:CFG.lite?["kei"]:Object.keys(DESIGNS),
+  patterns:CFG.lite?["none","shippo"]:Object.keys(PATTERNS),
+  inks:CFG.lite?["sumi","kon","enji"]:Object.keys(INKS),
+  papers:CFG.lite?["white","kinari"]:Object.keys(PAPERS),
+  dpis:CFG.lite?["c350"]:Object.keys(DPIS),
+  custom:!CFG.lite,pdf:!CFG.lite
+};
+const SPINE_MIN=3.5,SAFE=5;
+
+/* ---------- 色 ---------- */
+function hexToRgb(h){h=String(h).replace("#","");const n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255];}
+function rgbToHex(r,g,b){return "#"+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");}
+function mix(a,b,t){const A=hexToRgb(a),B=hexToRgb(b);return rgbToHex(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t);}
+function lum(h){const c=hexToRgb(h).map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];}
+function contrast(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
+function rgba(h,a){const c=hexToRgb(h);return "rgba("+c[0]+","+c[1]+","+c[2]+","+a+")";}
+function validHex(h){return /^#[0-9a-fA-F]{6}$/.test(String(h));}
+function palette(st){
+  let ink=st.useCustom?st.custom:INKS[st.ink].c;if(!validHex(ink))ink="#222222";
+  let bg=st.paper==="kinari"?"#f7f1e3":(st.paper==="usu"?mix(ink,"#ffffff",0.9):"#ffffff");
+  let t=0;let d=ink;
+  if(st.paper==="rev"){while(contrast(d,"#ffffff")<4.5&&t<1){t+=0.05;d=mix(ink,"#000000",t);}return {ink:d,bg:d,fg:"#ffffff",plate:"#ffffff",plateFg:d,rev:true};}
+  while(contrast(d,bg)<4.5&&t<1){t+=0.05;d=mix(ink,"#000000",t);}
+  return {ink:d,bg:bg,fg:d,plate:"#ffffff",plateFg:d,rev:false};
+}
+
+/* ---------- 状態 ---------- */
+function defaults(){
+  return {v:1,fmt:"a6",freeW:110,freeH:180,spine:8,bleed:3,bind:"right",view:"spread",
+    title:"星をかぞえる夜",sub:"",author:"日永 もち",label:"",circle:"",back:"",spineText:true,
+    design:"kei",pattern:"none",ink:"sumi",useCustom:false,custom:"#1f3a5f",paper:"white",dir:"tate",font:"mincho",guide:true,dpi:"c350",imgScale:60,imgX:0,imgY:0,titleScale:100,titleX:0,titleY:0,tplAlpha:50};
+}
+function str(v,max,d){return typeof v==="string"?v.replace(/[\r\n\t]/g," ").slice(0,max):(d===undefined?"":d);}
+function num(v,lo,hi,d){v=Number(v);return Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):d;}
+function sanitize(o){
+  const d=defaults();if(!o||typeof o!=="object")o={};
+  const pick=(v,list)=>list.includes(v)?v:list[0];
+  const s={v:1};
+  s.fmt=pick(o.fmt,ALLOW.fmts);
+  s.freeW=Math.round(num(o.freeW,80,260,d.freeW));s.freeH=Math.round(num(o.freeH,100,300,d.freeH));
+  s.spine=Math.round(num(o.spine,0,50,d.spine)*10)/10;
+  s.bleed=Number(o.bleed)===5?5:3;
+  s.bind=o.bind==="left"?"left":"right";
+  s.view=o.view==="front"?"front":"spread";
+  s.title=str(o.title,40,d.title);s.sub=str(o.sub,40);s.author=str(o.author,30,d.author);s.label=str(o.label,30);s.circle=str(o.circle,30);s.back=str(o.back,60);
+  s.spineText=o.spineText!==false;
+  s.design=pick(o.design,ALLOW.designs);s.pattern=pick(o.pattern,ALLOW.patterns);s.ink=pick(o.ink,ALLOW.inks);
+  s.useCustom=ALLOW.custom&&o.useCustom===true;s.custom=validHex(o.custom)?o.custom.toLowerCase():d.custom;
+  s.paper=pick(o.paper,ALLOW.papers);s.dir=o.dir==="yoko"?"yoko":"tate";s.font=o.font==="gothic"?"gothic":"mincho";
+  s.guide=o.guide!==false;s.dpi=pick(o.dpi,ALLOW.dpis);
+  s.imgScale=Math.round(num(o.imgScale,10,300,60));s.imgX=Math.round(num(o.imgX,-50,50,0));s.imgY=Math.round(num(o.imgY,-50,50,0));
+  s.titleScale=Math.round(num(o.titleScale,50,100,100));s.titleX=Math.round(num(o.titleX,-100,100,0));s.titleY=Math.round(num(o.titleY,-100,100,0));s.tplAlpha=Math.round(num(o.tplAlpha,10,90,50));
+  return s;
+}
+const KEY="hinagado_shosetsu_hyoshi_v1";
+let state=defaults();
+const images={pic:null,tpl:null};const imgData={pic:null};
+const IMG_RE=/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/;
+function setImage(url){return new Promise(res=>{if(typeof url!=="string"||!IMG_RE.test(url)){res(false);return;}const im=new Image();
+  im.onload=()=>{images.pic=im;imgData.pic=url;res(true);};im.onerror=()=>res(false);im.src=url;});}
+function clearImage(){images.pic=null;imgData.pic=null;}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(state));return true;}catch(e){return false;}}
+function loadLocal(){try{const t=localStorage.getItem(KEY);if(t)return sanitize(JSON.parse(t));}catch(e){}return null;}
+
+/* ---------- 大きさ（mm） ---------- */
+function layout(st){
+  const f=st.fmt==="free"?{w:st.freeW,h:st.freeH}:FORMATS[st.fmt];
+  const b=st.bleed,sp=st.view==="spread"?st.spine:0;
+  const W=st.view==="spread"?f.w*2+sp+b*2:f.w+b*2,H=f.h+b*2;
+  const L={W:W,H:H,bleed:b,tw:f.w,th:f.h,spineW:sp,view:st.view,front:null,back:null,spine:null};
+  if(st.view==="front"){L.front={x:b,y:b,w:f.w,h:f.h};}
+  else{const left={x:b,y:b,w:f.w,h:f.h},right={x:b+f.w+sp,y:b,w:f.w,h:f.h};
+    L.front=st.bind==="right"?left:right;L.back=st.bind==="right"?right:left;L.spine={x:b+f.w,y:b,w:sp,h:f.h};}
+  return L;
+}
+function pxSize(L,dpi){return {w:Math.round(L.W/25.4*dpi),h:Math.round(L.H/25.4*dpi)};}
+
+/* ---------- 字 ---------- */
+const STACK={mincho:'"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif JP","MS PMincho",serif',gothic:'"Yu Gothic","YuGothic","Hiragino Sans","Noto Sans CJK JP","Noto Sans JP","Meiryo",sans-serif'};
+function setFont(ctx,size,st,bold){ctx.font=(bold?"700 ":"500 ")+size+"px "+STACK[st.font];}
+function mw(ctx,text,size,st,bold){setFont(ctx,size*10,st,bold);return ctx.measureText(text).width/10;}
+const ROT="ー－―—–‐-〜～…‥（）()「」『』【】［］[]〈〉《》｛｝{}<>＜＞=＝:：;；";
+const PUNC="、。，．";
+const SMALL="ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ";
+function vchar(ctx,ch,cx,cy,size){ctx.save();ctx.translate(cx,cy);
+  if(ROT.indexOf(ch)>=0){ctx.rotate(Math.PI/2);if(ch==="ー")ctx.scale(1,-1);}
+  else if(PUNC.indexOf(ch)>=0)ctx.translate(size*0.6,-size*0.6);
+  else if(SMALL.indexOf(ch)>=0)ctx.translate(size*0.1,-size*0.1);
+  ctx.fillText(ch,0,size*0.03);ctx.restore();}
+const VP=1.06,HP=1.3;   /* 縦の字送り・列の間 */
+/* 横1行: まん中 (cx,cy)。入らなければ小さく、それでも入らなければ「…」 */
+function hLine(R,kind,face,text,cx,cy,maxW,maxS,minS,color,bold,plate){
+  const ctx=R.ctx,st=R.st;text=String(text||"");if(text===""||maxW<=0)return null;
+  let size=maxS,w=mw(ctx,text,size,st,bold);
+  if(w>maxW){size=Math.max(minS,Math.floor(maxS*maxW/w*20)/20);w=mw(ctx,text,size,st,bold);}
+  if(w>maxW){let a=Array.from(text);while(a.length>1&&mw(ctx,a.join("")+"…",size,st,bold)>maxW)a.pop();text=a.join("")+"…";w=mw(ctx,text,size,st,bold);}
+  if(plate){const px=size*0.9,py=size*0.55;ctx.fillStyle=R.P.plate;ctx.fillRect(cx-w/2-px,cy-size/2-py,w+px*2,size+py*2);
+    ctx.strokeStyle=R.P.plateFg;ctx.lineWidth=0.25;ctx.strokeRect(cx-w/2-px,cy-size/2-py,w+px*2,size+py*2);color=R.P.plateFg;
+    R.boxes.push({kind:kind+"_plate",face:face,x:cx-w/2-px,y:cy-size/2-py,w:w+px*2,h:size+py*2,deco:true});}
+  setFont(ctx,size,st,bold);ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,cx,cy+size*0.03);
+  const b={kind:kind,face:face,x:cx-w/2,y:cy-size*0.58,w:w,h:size*1.16,size:size,text:text,color:color};R.boxes.push(b);return b;
+}
+/* 題名を2つに分ける位置。いつもは半分。行の頭の「、」や小さい字、行の終わりの「（」、続く「……」、英字や数字の途中になる時だけ、いちばん近い所へずらす */
+const NOHEAD="、。，．・：；:;,.!?！？‼⁉）)」』】］]〉》｝}〕〟’”ー〜～々ゝゞヽヾ…‥—―"+SMALL,NOTAIL="（(「『【［[〈《｛{〔〝‘“";
+function cutAt(a){const n=a.length,mid=Math.ceil(n/2),ok=c=>c>1&&c<n-1&&NOHEAD.indexOf(a[c])<0&&NOTAIL.indexOf(a[c-1])<0&&!(/[0-9A-Za-z０-９Ａ-Ｚａ-ｚ]/.test(a[c-1])&&/[0-9A-Za-z０-９Ａ-Ｚａ-ｚ]/.test(a[c]));
+  if(ok(mid))return mid;let best=mid,len=1e9;for(let c=2;c<n-1;c++){const l=Math.max(c,n-c);if(l<len&&l<=mid+Math.max(2,Math.floor(n/5))&&ok(c)){best=c;len=l;}}return best;}
+/* 横2行まで（題名用）。area のまん中に置く */
+function hBlock(R,kind,face,text,A,maxS,minS,color,scale,dx,dy){
+  const ctx=R.ctx,st=R.st;text=String(text||"");if(text==="")return null;
+  text=text.trim();const one=mw(ctx,text,maxS,st,true);let lines=[text];
+  const hm=/^(.+?)[ \u3000]+(.+)$/.exec(text);
+  if(hm)lines=[hm[1],hm[2]];
+  else if(one>A.w*2){const a=Array.from(text);const cut=cutAt(a);lines=[a.slice(0,cut).join(""),a.slice(cut).join("")];}
+  let size=maxS;lines.forEach(l=>{const w=mw(ctx,l,maxS,st,true);if(w>A.w)size=Math.min(size,Math.max(minS,Math.floor(maxS*A.w/w*20)/20));});
+  size=Math.min(size,A.h/(lines.length*1.3));
+  if(scale&&size>minS)size=Math.max(minS,size*scale);
+  const lh=size*1.3,top=A.y+Math.max(0,A.h-lh*lines.length)/2*(1+(dy||0));let out=null;
+  let wmax=0;lines.forEach(l=>{wmax=Math.max(wmax,Math.min(A.w,mw(ctx,l,size,st,true)));});const sx=Math.max(0,A.w-wmax)/2*(dx||0);
+  lines.forEach((l,i)=>{const b=hLine(R,kind,face,l,A.x+A.w/2+sx,top+lh*(i+0.5),A.w-Math.abs(sx)*2,size,Math.min(size,minS),color,true,false);if(b&&!out)out={top:top,bottom:top+lh*lines.length,size:size};});
+  return out;
+}
+/* 縦書き: area のまん中に maxCols 列まで。返すのは置いた箱 */
+function vBlock(R,kind,face,text,cx,A,maxS,minS,maxCols,color,bold,alignTop,scale,dx,dy){
+  const ctx=R.ctx,st=R.st;text=String(text||"").trim();if(text===""||A.h<=0)return null;
+  let colsA=[Array.from(text)];
+  if(maxCols>=2){const m=/^(.+?)[ \u3000]+(.+)$/.exec(text);
+    if(m)colsA=[Array.from(m[1]),Array.from(m[2])];
+    else{const a=colsA[0],s1=Math.min(maxS,A.h/(a.length*VP));if(a.length>=8&&s1<maxS*0.45){const c=cutAt(a);colsA=[a.slice(0,c),a.slice(c)];}}}
+  const cols=colsA.length;let per=Math.max.apply(null,colsA.map(c=>c.length));
+  let size=Math.min(maxS,A.h/(per*VP),A.w/(cols*HP-(HP-1)));
+  if(scale&&size>minS)size=Math.max(minS,size*scale);
+  if(size<minS){size=Math.min(minS,A.w/(cols*HP-(HP-1)));const cap=Math.max(2,Math.floor(A.h/(size*VP)));
+    colsA=colsA.map(c=>{if(c.length>cap){c=c.slice(0,cap-1);c.push("…");}return c;});per=Math.max.apply(null,colsA.map(c=>c.length));}
+  const bh=per*size*VP,top=alignTop?A.y:A.y+Math.max(0,A.h-bh)/2*(1+(dy||0)),bw=size*(cols*HP-(HP-1));
+  if(dx)cx+=Math.max(0,Math.min(cx-bw/2-A.x,A.x+A.w-(cx+bw/2)))*dx;
+  setFont(ctx,size,st,bold);ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="middle";
+  colsA.forEach((col,c)=>col.forEach((ch,r)=>{const x=cx+bw/2-size/2-c*size*HP;vchar(ctx,ch,x,top+size*VP*(r+0.5),size);}));
+  const b={kind:kind,face:face,x:cx-bw/2,y:top,w:bw,h:bh,size:size,text:colsA.map(c=>c.join("")).join("／"),cols:cols,color:color};R.boxes.push(b);return b;
+}
+
+/* ---------- 地紋 ---------- */
+function drawPattern(R){
+  const ctx=R.ctx,L=R.L,st=R.st,c=R.P.fg,W=L.W,H=L.H;if(st.pattern==="none")return;
+  ctx.save();ctx.lineWidth=0.22;ctx.strokeStyle=rgba(c,R.solid?1:(R.P.rev?0.3:0.26));ctx.fillStyle=rgba(c,R.solid?1:(R.P.rev?0.16:0.12));
+  if(st.pattern==="shippo"){const r=5,d=r*Math.SQRT2;for(let y=0;y<H+d;y+=d)for(let x=0;x<W+d;x+=d){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();}}
+  else if(st.pattern==="ichimatsu"){const s=6;for(let j=0;j*s<H;j++)for(let i=0;i*s<W;i++)if((i+j)%2===0)ctx.fillRect(i*s,j*s,s,s);}
+  else if(st.pattern==="shima"){for(let x=1.5;x<W;x+=3){ctx.fillRect(x,0,0.6,H);}}
+  else if(st.pattern==="mizutama"){const s=5;for(let j=0;j*s<H+s;j++)for(let x=(j%2)*s;x<W+s;x+=s*2){ctx.beginPath();ctx.arc(x,j*s,0.9,0,Math.PI*2);ctx.fill();}}
+  else if(st.pattern==="uroko"){const s=7,h=s*0.866;for(let j=0;j*h<H;j++)for(let x=-(j%2)*s/2;x<W;x+=s){ctx.beginPath();ctx.moveTo(x,j*h+h);ctx.lineTo(x+s/2,j*h);ctx.lineTo(x+s,j*h+h);ctx.closePath();ctx.fill();}}
+  else if(st.pattern==="seigaiha"){const r=6;for(let j=0;j*r/2<H+r;j++)for(let x=(j%2)*r;x<W+r;x+=r*2){const y=j*r/2;
+    ctx.save();if(R.transparent){ctx.globalCompositeOperation="destination-out";ctx.fillStyle="#000";}else ctx.fillStyle=R.P.bg;
+    ctx.beginPath();ctx.arc(x,y,r,Math.PI,Math.PI*2);ctx.closePath();ctx.fill();ctx.restore();
+    [1,0.72,0.44].forEach(k=>{ctx.beginPath();ctx.arc(x,y,r*k,Math.PI,Math.PI*2);ctx.stroke();});}}
+  ctx.restore();
+}
+
+/* ---------- 飾り ---------- */
+function diamond(ctx,x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();ctx.fill();}
+function emblem(ctx,x,y,r,fg,bg){ctx.save();ctx.fillStyle=bg;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle=fg;
+  ctx.lineWidth=r*0.05;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.lineWidth=r*0.022;ctx.beginPath();ctx.arc(x,y,r*0.9,0,Math.PI*2);ctx.stroke();
+  for(let i=0;i<8;i++){const a=Math.PI/4*i;ctx.beginPath();ctx.arc(x+Math.cos(a)*r*0.42,y+Math.sin(a)*r*0.42,r*0.42,0,Math.PI*2);ctx.stroke();}
+  ctx.fillStyle=fg;ctx.beginPath();ctx.arc(x,y,r*0.09,0,Math.PI*2);ctx.fill();ctx.restore();}
+function corner(ctx,x,y,sx,sy,fg){ctx.save();ctx.translate(x,y);ctx.scale(sx,sy);ctx.strokeStyle=fg;ctx.lineWidth=0.6;ctx.beginPath();ctx.moveTo(0,16);ctx.lineTo(0,0);ctx.lineTo(16,0);ctx.stroke();
+  ctx.lineWidth=0.2;ctx.beginPath();ctx.moveTo(1.6,12);ctx.lineTo(1.6,1.6);ctx.lineTo(12,1.6);ctx.stroke();diamond(ctx,3.6,3.6,1,fg);ctx.restore();}
+/* 面ごとの飾りと、字を置く場所を返す */
+function decorate(R,f,isFront){
+  const ctx=R.ctx,st=R.st,P=R.P,fg=P.fg,tate=st.dir==="tate";const cx=f.x+f.w/2;
+  const S={plate:false,labelY:f.y+17,authorY:f.y+f.h-19,labelColor:fg,authorColor:fg,title:{x:f.x+20,y:f.y+26,w:f.w-40,h:f.h-58}};
+  const d=st.design;
+  if(d==="kei"){ctx.strokeStyle=fg;ctx.lineWidth=0.8;ctx.strokeRect(f.x+8,f.y+8,f.w-16,f.h-16);ctx.lineWidth=0.22;ctx.strokeRect(f.x+9.7,f.y+9.7,f.w-19.4,f.h-19.4);
+    S.labelY=f.y+19;S.authorY=f.y+f.h-20;S.title={x:f.x+18,y:f.y+28,w:f.w-36,h:f.h-62};}
+  else if(d==="daisen"){S.plate=true;S.labelY=f.y+15;S.authorY=f.y+f.h-16;
+    const w=tate?Math.max(30,f.w*0.36):f.w*0.74,x=cx-w/2,y=Math.max(f.y+22,tate?f.y+f.h*0.16:f.y+f.h*0.22),h=Math.min(tate?f.h*0.6:Math.max(34,f.h*0.26),f.y+f.h-25-y);
+    if(isFront){ctx.fillStyle=P.plate;ctx.fillRect(x,y,w,h);ctx.strokeStyle=P.plateFg;ctx.lineWidth=0.6;ctx.strokeRect(x,y,w,h);ctx.lineWidth=0.2;ctx.strokeRect(x+1.3,y+1.3,w-2.6,h-2.6);
+      R.boxes.push({kind:"daisen",face:"front",x:x,y:y,w:w,h:h,deco:true});}
+    S.title={x:x+4,y:y+4,w:w-8,h:h-8};S.titleColor=P.plateFg;}
+  else if(d==="obi"){const L=R.L,top=f.y+25,bot=f.y+f.h-21;
+    if(!R.bandsDone){ctx.fillStyle=P.rev?"#ffffff":fg;ctx.fillRect(0,0,L.W,top);ctx.fillRect(0,bot,L.W,L.H-bot);R.bandsDone=true;
+      ctx.fillRect(0,top+1.4,L.W,0.3);ctx.fillRect(0,bot-1.7,L.W,0.3);}
+    S.labelY=f.y+14;S.authorY=f.y+f.h-10.5;S.labelColor=S.authorColor=P.rev?P.ink:P.bg;S.title={x:f.x+16,y:f.y+34,w:f.w-32,h:f.h-66};}
+  else if(d==="mon"){const r=tate?Math.min(10,f.w*0.1):Math.min(20,f.w*0.19,f.h*0.13),ey=tate?f.y+29:Math.max(f.y+f.h*0.3,f.y+18+r);
+    if(isFront){emblem(ctx,cx,ey,r,fg,P.bg);R.boxes.push({kind:"emblem",face:"front",x:cx-r,y:ey-r,w:r*2,h:r*2,deco:true});}
+    else{const rb=9,by=f.y+f.h*0.3;emblem(ctx,cx,by,rb,fg,P.bg);R.boxes.push({kind:"emblem",face:"back",x:cx-rb,y:by-rb,w:rb*2,h:rb*2,deco:true});}
+    ctx.fillStyle=fg;ctx.fillRect(f.x+16,f.y+f.h-27,f.w-32,0.3);
+    S.labelY=f.y+13;S.authorY=f.y+f.h-19;S.title=tate?{x:f.x+18,y:ey+r+6,w:f.w-36,h:f.y+f.h-40-(ey+r+6)}:{x:f.x+14,y:ey+r+6,w:f.w-28,h:f.y+f.h-34-(ey+r+6)};
+}
+  else if(d==="kado"){corner(ctx,f.x+8,f.y+8,1,1,fg);corner(ctx,f.x+f.w-8,f.y+8,-1,1,fg);corner(ctx,f.x+8,f.y+f.h-8,1,-1,fg);corner(ctx,f.x+f.w-8,f.y+f.h-8,-1,-1,fg);
+    S.labelY=f.y+19;S.authorY=f.y+f.h-20;S.title={x:f.x+20,y:f.y+29,w:f.w-40,h:f.h-64};}
+  else if(d==="sen"){const ry=f.y+f.h*0.7;ctx.fillStyle=fg;ctx.fillRect(f.x+16,ry,f.w-32,0.3);diamond(ctx,cx,ry+0.15,1.3,fg);
+    ctx.fillStyle=P.bg;ctx.fillRect(cx-2.6,ry-0.2,1,0.8);ctx.fillRect(cx+1.6,ry-0.2,1,0.8);
+    S.authorY=f.y+f.h*0.7+11;S.labelY=f.y+f.h-14;S.title={x:f.x+16,y:f.y+16,w:f.w-32,h:f.h*0.7-24};}
+  return S;
+}
+
+/* ---------- 描く ---------- */
+function render(st,canvas,opt){
+  opt=opt||{};const L=layout(st);const dpi=opt.dpi||100;const px=pxSize(L,dpi);canvas.width=px.w;canvas.height=px.h;
+  const ctx=canvas.getContext("2d");ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,px.w,px.h);ctx.setTransform(px.w/L.W,0,0,px.h/L.H,0,0);
+  const P=palette(st);const R={ctx:ctx,st:st,L:L,P:P,boxes:[],transparent:!!opt.transparent,solid:!!opt.solidPattern,bandsDone:false,notes:[]};
+  if(!opt.transparent){ctx.fillStyle=P.bg;ctx.fillRect(0,0,L.W,L.H);}
+  drawPattern(R);
+  const fg=P.fg;
+  /* 表1 の絵（地紋の上・飾りと字の下。表1 と、その外がわの塗り足しの中だけ） */
+  const pic=(opt.images||images).pic;
+  if(pic&&pic.width>0&&!opt.patternOnly){const f=L.front,b=L.bleed,left=L.view==="front"||!L.back||f.x<L.back.x,right=L.view==="front"||!L.back||f.x>L.back.x;
+    const w=f.w*st.imgScale/100,h=w*pic.height/pic.width,x=f.x+f.w/2-w/2+st.imgX/100*f.w,y=f.y+f.h/2-h/2+st.imgY/100*f.h;
+    const cx0=f.x-(left?b:0),cx1=f.x+f.w+(right?b:0);
+    ctx.save();ctx.beginPath();ctx.rect(cx0,0,cx1-cx0,L.H);ctx.clip();ctx.drawImage(pic,x,y,w,h);ctx.restore();
+    R.boxes.push({kind:"pic",face:"front",img:true,x:x,y:y,w:w,h:h,clip:[cx0,0,cx1,L.H]});}
+  /* うら表紙 → 背 → おもて表紙 の順（帯は全体に1回） */
+  const faces=[];if(L.back)faces.push(["back",L.back]);faces.push(["front",L.front]);
+  (opt.patternOnly?[]:faces).forEach(([name,f])=>{
+    const isFront=name==="front";const S=decorate(R,f,isFront);
+    const cx=f.x+f.w/2;
+    if(isFront){
+      if(st.label!==""&&!S.noLabel)hLine(R,"label","front",st.label,cx,S.labelY,f.w-36,3.6,2.2,S.labelColor,false,S.plate);
+      hLine(R,"author","front",st.author,cx,S.authorY,f.w-36,5,2.6,S.authorColor,true,S.plate);
+      const A=S.title,col=S.titleColor||fg,m=Math.min(f.w,f.h);
+      if(st.dir==="tate"){
+        const hasSub=st.sub!=="";const subW=hasSub?Math.min(7,A.w*0.2):0;
+        const TA={x:A.x+subW,y:A.y,w:A.w-subW,h:A.h};
+        const tb=vBlock(R,"title","front",st.title,TA.x+TA.w/2,TA,Math.min(m*0.2,26),3.2,2,col,true,false,st.titleScale/100,st.titleX/100,st.titleY/100);
+        if(hasSub&&tb){const ss=Math.min(tb.size*0.42,subW-1.6,4.6);const SA={x:A.x,y:tb.y+tb.size*0.2,w:subW-1.2,h:A.y+A.h-(tb.y+tb.size*0.2)};
+          vBlock(R,"sub","front",st.sub,Math.max(tb.x-ss*0.5-2.2,A.x+ss*0.5),SA,ss,2.2,1,col,false,true);}
+      }else{
+        const hasSub=st.sub!=="";const subH=hasSub?Math.max(4.5,Math.min(9,A.h*0.22)):0;
+        const tb=hBlock(R,"title","front",st.title,{x:A.x,y:A.y,w:A.w,h:A.h-subH},Math.min(m*0.16,20),3.2,col,st.titleScale/100,st.titleX/100,st.titleY/100);
+        if(hasSub&&tb)hLine(R,"sub","front",st.sub,cx,tb.bottom+subH*0.5,A.w,Math.max(2.2,Math.min(tb.size*0.45,4.6,subH*0.6)),2.2,col,false,false);
+      }
+    }else{
+      if(st.back!=="")hLine(R,"back","back",st.back,cx,st.design==="mon"?f.y+f.h*0.3+16:f.y+f.h*0.42,f.w-36,4,2.2,st.design==="obi"?fg:S.labelColor,false,S.plate);
+      if(st.circle!=="")hLine(R,"circle","back",st.circle,cx,S.authorY,f.w-36,4,2.2,S.authorColor,false,S.plate);
+    }
+  });
+  /* 背 */
+  if(L.spine&&L.spine.w>0){const s=L.spine,obi=st.design==="obi";const y0=s.y+(obi?29:11),y1=s.y+s.h-(obi?25:11);
+    if(st.spineText&&s.w>=SPINE_MIN){
+      const hasA=st.author!=="";const ah=hasA?(y1-y0)*0.28:0,gap=hasA?4:0;const ms=Math.min(s.w*0.62,6.5),w=s.w-1.2;
+      if(st.pattern!=="none"&&!opt.transparent){ctx.fillStyle=rgba(P.bg,0.86);ctx.fillRect(s.x+0.3,y0-2,s.w-0.6,y1-y0+4);}
+      vBlock(R,"spine_title","spine",st.title,s.x+s.w/2,{x:s.x+0.6,y:y0,w:w,h:y1-y0-ah-gap},ms,1.9,1,fg,true,true);
+      if(hasA)vBlock(R,"spine_author","spine",st.author,s.x+s.w/2,{x:s.x+0.6,y:y1-ah,w:w,h:ah},ms*0.8,1.7,1,fg,false,false);
+    }else if(st.spineText&&s.w<SPINE_MIN)R.notes.push("背幅が "+SPINE_MIN+"mm より細いので、背に字は入れていません。");
+  }
+  if(opt.guide)drawGuide(ctx,L);
+  return {boxes:R.boxes,layout:L,palette:P,notes:R.notes,px:px};
+}
+function drawGuide(ctx,L){
+  ctx.save();const b=L.bleed;
+  ctx.fillStyle="rgba(228,0,60,0.13)";ctx.fillRect(0,0,L.W,b);ctx.fillRect(0,L.H-b,L.W,b);ctx.fillRect(0,b,b,L.H-2*b);ctx.fillRect(L.W-b,b,b,L.H-2*b);
+  ctx.lineWidth=0.45;ctx.strokeStyle="#00a0e9";ctx.strokeRect(b,b,L.W-2*b,L.H-2*b);
+  const faces=[L.front];if(L.back)faces.push(L.back);
+  ctx.strokeStyle="#2ca02c";ctx.lineWidth=0.35;ctx.setLineDash([0.8,1.2]);faces.forEach(f=>ctx.strokeRect(f.x+SAFE,f.y+SAFE,f.w-2*SAFE,f.h-2*SAFE));
+  if(L.spine){ctx.strokeStyle="#e4007f";ctx.lineWidth=0.45;ctx.setLineDash([2.4,1.6]);[L.spine.x,L.spine.x+L.spine.w].forEach(x=>{ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,L.H);ctx.stroke();});}
+  ctx.setLineDash([]);ctx.font="700 4.2px sans-serif";ctx.textBaseline="top";ctx.textAlign="left";
+  const tag=(t,x,y)=>{const w=ctx.measureText(t).width;ctx.fillStyle="rgba(0,160,233,0.92)";ctx.fillRect(x,y,w+3,6);ctx.fillStyle="#fff";ctx.fillText(t,x+1.5,y+0.9);};
+  tag("表1（おもて）",L.front.x+1.5,L.front.y+1.5);if(L.back)tag("表4（うら）",L.back.x+1.5,L.back.y+1.5);
+  ctx.restore();
+}
+
+/* ---------- ファイルを作る ---------- */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(parts){let c=0xFFFFFFFF;for(const u of parts){for(let i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8);}return (c^0xFFFFFFFF)>>>0;}
+function be32(n){return new Uint8Array([n>>>24&255,n>>>16&255,n>>>8&255,n&255]);}
+function chunk(type,data){const t=new Uint8Array(Array.from(type).map(c=>c.charCodeAt(0)));return [be32(data.length),t,data,be32(crc32([t,data]))];}
+function physChunk(dpi){const ppm=Math.round(dpi/0.0254);const d=new Uint8Array(9);d.set(be32(ppm),0);d.set(be32(ppm),4);d[8]=1;return chunk("pHYs",d);}
+function concat(parts){let n=0;parts.forEach(p=>n+=p.length);const o=new Uint8Array(n);let k=0;parts.forEach(p=>{o.set(p,k);k+=p.length;});return o;}
+/* canvas の PNG に、印刷の解像度（pHYs）を書き足す */
+function addPhys(png,dpi){const ihdrEnd=8+4+4+13+4;return concat([png.subarray(0,ihdrEnd)].concat(physChunk(dpi),[png.subarray(ihdrEnd)]));}
+async function grayPng(canvas,dpi){
+  const w=canvas.width,h=canvas.height,ctx=canvas.getContext("2d");const raw=new Uint8Array((w+1)*h);
+  const band=512;for(let y0=0;y0<h;y0+=band){const bh=Math.min(band,h-y0);const d=ctx.getImageData(0,y0,w,bh).data;
+    for(let y=0;y<bh;y++){let o=(y0+y)*(w+1);raw[o++]=0;let i=y*w*4;for(let x=0;x<w;x++,i+=4){const a=d[i+3]/255;raw[o++]=Math.round((0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])*a+255*(1-a));}}}
+  const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());
+  const ih=new Uint8Array(13);ih.set(be32(w),0);ih.set(be32(h),4);ih[8]=8;ih[9]=0;
+  return concat([new Uint8Array([137,80,78,71,13,10,26,10])].concat(chunk("IHDR",ih),physChunk(dpi),chunk("IDAT",z),chunk("IEND",new Uint8Array(0))));
+}
+/* 白と黒だけの PNG（1ビット）。うすい色は、決まった並びの細かい点（4×4）に置きかえる */
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+0.5)/16*255);
+async function monoPng(canvas,dpi){
+  const w=canvas.width,h=canvas.height,ctx=canvas.getContext("2d");const rb=Math.ceil(w/8);const raw=new Uint8Array((rb+1)*h);
+  const band=512;for(let y0=0;y0<h;y0+=band){const bh=Math.min(band,h-y0);const d=ctx.getImageData(0,y0,w,bh).data;
+    for(let y=0;y<bh;y++){const yy=y0+y,o=yy*(rb+1)+1;let i=y*w*4;for(let x=0;x<w;x++,i+=4){const a=d[i+3]/255;const g=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])*a+255*(1-a);
+      if(g>=BAYER[(yy&3)*4+(x&3)])raw[o+(x>>3)]|=0x80>>(x&7);}}}
+  const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());
+  const ih=new Uint8Array(13);ih.set(be32(w),0);ih.set(be32(h),4);ih[8]=1;ih[9]=0;
+  return concat([new Uint8Array([137,80,78,71,13,10,26,10])].concat(chunk("IHDR",ih),physChunk(dpi),chunk("IDAT",z),chunk("IEND",new Uint8Array(0))));
+}
+function canvasBytes(canvas,type,q){return new Promise(res=>canvas.toBlob(async b=>{res(b?new Uint8Array(await b.arrayBuffer()):null);},type,q));}
+function pdfBytes(jpg,pxw,pxh,L){
+  const pt=v=>(v/25.4*72).toFixed(3);const Wp=pt(L.W),Hp=pt(L.H),b=pt(L.bleed),tw=pt(L.W-L.bleed),th=pt(L.H-L.bleed);
+  const enc=s=>new Uint8Array(Array.from(s).map(c=>c.charCodeAt(0)));const parts=[];const offs=[];let pos=0;
+  const push=u=>{parts.push(u);pos+=u.length;};
+  push(enc("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n"));
+  const obj=(n,body,stream)=>{offs[n]=pos;push(enc(n+" 0 obj\n"+body+"\n"));if(stream){push(enc("stream\n"));push(stream);push(enc("\nendstream\n"));}push(enc("endobj\n"));};
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+Wp+" "+Hp+"] /TrimBox ["+b+" "+b+" "+tw+" "+th+"] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>");
+  obj(4,"<< /Type /XObject /Subtype /Image /Width "+pxw+" /Height "+pxh+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpg.length+" >>",jpg);
+  const cs=enc("q "+Wp+" 0 0 "+Hp+" 0 0 cm /Im0 Do Q");obj(5,"<< /Length "+cs.length+" >>",cs);
+  const xref=pos;let x="xref\n0 6\n0000000000 65535 f \n";for(let i=1;i<=5;i++)x+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+  push(enc(x+"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n"));
+  return concat(parts);
+}
+function fileBase(st,L){const sp=st.view==="spread"?"_se"+String(st.spine).replace(".","p")+"mm":"";return "hyoshi_"+st.fmt+"_"+L.tw+"x"+L.th+"_"+(st.view==="spread"?"mihiraki":"hyo1")+sp+"_nuri"+st.bleed;}
+/* kind: png | guide | clear | pdf */
+async function exportFile(st,kind,extra){
+  const D=DPIS[st.dpi];const cv=document.createElement("canvas");
+  const info=render(st,cv,Object.assign({dpi:D.dpi,guide:kind==="guide",transparent:kind==="clear"},extra||{}));
+  if(cv.width!==info.px.w||cv.height!==info.px.h)return {ok:false,why:"size"};
+  let bytes=null,name=fileBase(st,info.layout),gray=false;
+  if(kind==="pdf"){
+    if(D.gray){const c=cv.getContext("2d");c.save();c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation="saturation";c.fillStyle="#808080";c.fillRect(0,0,cv.width,cv.height);c.restore();gray=true;}
+    const jpg=await canvasBytes(cv,"image/jpeg",0.95);if(!jpg)return {ok:false,why:"jpeg"};
+    bytes=pdfBytes(jpg,cv.width,cv.height,info.layout);name+="_"+D.dpi+"dpi"+(gray?"_gray":"")+".pdf";
+  }else if(D.mono&&kind!=="clear"&&kind!=="guide"&&window.CompressionStream){bytes=await monoPng(cv,D.dpi);gray=true;name+="_600dpi_mono.png";}
+  else if(D.gray&&kind!=="clear"&&kind!=="guide"&&window.CompressionStream){bytes=await grayPng(cv,D.dpi);gray=true;name+="_600dpi_gray.png";}
+  else{const png=await canvasBytes(cv,"image/png");if(!png)return {ok:false,why:"png"};bytes=addPhys(png,D.dpi);
+    name+="_"+D.dpi+"dpi"+(kind==="guide"?"_kakunin":(kind==="clear"?"_toumei":""))+".png";}
+  return {ok:true,bytes:bytes,name:name,w:cv.width,h:cv.height,dpi:D.dpi,gray:gray,mono:!!D.mono&&name.endsWith("_mono.png"),kind:kind,boxes:info.boxes,layout:info.layout};
+}
+
+/* ---------- 画面 ---------- */
+const $=id=>document.getElementById(id);
+let lastInfo=null;
+function say(t){$("msg").textContent=t;}
+/* 見本のまま残っている欄の名前を、入力の所と保存ボタンの上で知らせる */
+const SAMPLE_NAMES={title:"題名",author:"著者名"};
+function sampleLeft(s){const d=defaults();return Object.keys(SAMPLE_NAMES).filter(k=>s[k]===d[k]);}
+function showSample(){const left=sampleLeft(state),on=left.length>0,t="見本の文字が入っています："+left.map(k=>SAMPLE_NAMES[k]).join("・")+"。";
+  $("sampleText").textContent=on?t:"";$("sampleBox").style.display=on?"block":"none";
+  $("sampleNote2").textContent=on?t+"このまま画像や PDF を保存すると、表紙に入ります。「文字」の欄で、書きかえるか消してください。":"";$("sampleNote2").style.display=on?"block":"none";}
+function redraw(){showSample();
+  const cv=$("preview");lastInfo=render(state,cv,{dpi:110,guide:state.guide});saveLocal();
+  lastInfo.tpl=null;
+  if(images.tpl){const T=images.tpl,c=cv.getContext("2d"),L0=lastInfo.layout;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=state.tplAlpha/100;c.drawImage(T,0,0,cv.width,cv.height);c.restore();
+    const ra=T.width/T.height,rb=L0.W/L0.H,match=Math.abs(ra-rb)/rb<0.005,dp=Math.round(T.width/(L0.W/25.4));lastInfo.tpl={match:match,dpi:dp,w:T.width,h:T.height};
+    $("tplInfo").textContent="テンプレートは "+T.width+"×"+T.height+" ピクセル。"+(match?"たて・よこの比は、この表紙と同じです（この大きさなら 約 "+dp+"dpi）。線の場所を見くらべてください。":"たて・よこの比が、この表紙とちがいます（テンプレート "+ra.toFixed(3)+"／この表紙 "+rb.toFixed(3)+"）。判型・背幅・塗り足しの数字か、トンボや余白つきの画像でないかを確かめてください。");}
+  else $("tplInfo").textContent="";
+  cv.classList.toggle("gray",DPIS[state.dpi].gray);
+  const L=lastInfo.layout,D=DPIS[state.dpi],px=pxSize(L,D.dpi);
+  $("dims").textContent="画像の大きさ: よこ "+(Math.round(L.W*10)/10)+"mm × たて "+(Math.round(L.H*10)/10)+"mm（塗り足し "+L.bleed+"mm こみ）／ "+D.dpi+"dpi で "+px.w+"×"+px.h+" ピクセル";
+  const cut=lastInfo.boxes.filter(b=>b.text&&b.text.endsWith("…")).length;
+  $("warn").textContent=lastInfo.notes.concat(cut?["字が長くて入りきらない所があります（「…」になっています）。"]:[]).join(" ");
+}
+function chips(host,items,cur,allowed,onPick){host.textContent="";items.forEach(it=>{const b=document.createElement("button");b.type="button";b.textContent=it.label;b.dataset.v=it.v;
+  if(String(it.v)===String(cur))b.classList.add("on");if(!allowed.includes(it.v)){b.disabled=true;b.title="全部入り版で使えます";}
+  b.addEventListener("click",()=>onPick(it.v));host.appendChild(b);});}
+function buildUI(){
+  $("edition").textContent=CFG.lite?"無料お試し版":"全部入り版";
+  const ch=(id,obj,key,allow,lab)=>chips($(id),Object.keys(obj).map(k=>({v:k,label:lab?lab(obj[k]):obj[k]})),state[key],allow,v=>{state[key]=v;buildUI();redraw();});
+  ch("fmts",FORMATS,"fmt",ALLOW.fmts,o=>o.label);ch("designs",DESIGNS,"design",ALLOW.designs);ch("patterns",PATTERNS,"pattern",ALLOW.patterns);ch("papers",PAPERS,"paper",ALLOW.papers);
+  chips($("binds"),[{v:"right",label:"右とじ（縦書きの本）"},{v:"left",label:"左とじ（横書きの本）"}],state.bind,["right","left"],v=>{state.bind=v;buildUI();redraw();});
+  chips($("views"),[{v:"spread",label:"表紙全体（表1・背・表4 のひとつづき）"},{v:"front",label:"表1だけ"}],state.view,["spread","front"],v=>{state.view=v;buildUI();redraw();});
+  chips($("dirs"),[{v:"tate",label:"たて書き"},{v:"yoko",label:"よこ書き"}],state.dir,["tate","yoko"],v=>{state.dir=v;buildUI();redraw();});
+  const th=$("inks");th.textContent="";Object.keys(INKS).forEach(k=>{const b=document.createElement("button");b.type="button";b.className="sw"+(k===state.ink&&!state.useCustom?" on":"");b.style.background=INKS[k].c;b.title=INKS[k].label;b.setAttribute("aria-label",INKS[k].label);b.dataset.v=k;
+    if(!ALLOW.inks.includes(k)){b.disabled=true;b.style.opacity=0.3;b.title=INKS[k].label+"（全部入り版で使えます）";}
+    b.addEventListener("click",()=>{state.ink=k;state.useCustom=false;buildUI();redraw();});th.appendChild(b);});
+  $("customRow").style.display=ALLOW.custom?"flex":"none";$("useCustom").checked=state.useCustom;$("custom").value=state.custom;
+  $("freeRow").style.display=state.fmt==="free"?"flex":"none";
+  ["freeW","freeH","spine","title","sub","author","label","circle","back","font","dpi","imgScale","imgX","imgY","titleScale","titleX","titleY","tplAlpha"].forEach(k=>{$(k).value=state[k];});$("bleed").value=String(state.bleed);
+  $("spine").disabled=state.view!=="spread";$("spineText").checked=state.spineText;$("spineText").disabled=state.view!=="spread";$("guide").checked=state.guide;
+  Array.from($("dpi").options).forEach(o=>{o.disabled=!ALLOW.dpis.includes(o.value);});
+  $("savePdf").style.display=ALLOW.pdf?"":"none";
+  $("liteNote").textContent=CFG.lite?"無料お試し版は「A6（文庫）・二重罫・インク3色・地紋は七宝だけ・350dpi の PNG」です。ほかの判型、デザイン6つ、地紋6つ、10色と好きな色、600dpi（グレースケール・モノクロ2階調）、PDF は全部入り版で使えます。":"";
+}
+function download(bytes,name,type){const blob=new Blob([bytes],{type:type});const a=document.createElement("a");const url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);}
+async function save(kind){
+  say("画像を作っています…");await new Promise(r=>setTimeout(r,30));let r=null;
+  try{r=await exportFile(state,kind);}catch(e){r={ok:false,why:String(e)};}
+  if(!r||!r.ok){say("保存できませんでした。画像が大きすぎるかもしれません。「350dpi」にするか、パソコンでお試しください。");window.HC.lastSaved={ok:false};window.HC.saveCount++;return null;}
+  download(r.bytes,r.name,kind==="pdf"?"application/pdf":"image/png");
+  window.HC.lastSaved={ok:true,name:r.name,size:r.bytes.length,w:r.w,h:r.h,dpi:r.dpi,gray:r.gray,kind:kind,bytes:r.bytes};window.HC.saveCount++;
+  say("保存しました: "+r.name+"（"+r.w+"×"+r.h+" ピクセル）");return r;
+}
+function wire(){
+  const txt=["title","sub","author","label","circle","back"];
+  txt.forEach(k=>$(k).addEventListener("input",()=>{state[k]=$(k).value;redraw();}));
+  ["freeW","freeH","spine"].forEach(k=>$(k).addEventListener("change",()=>{state=sanitize(Object.assign({},state,{[k]:$(k).value}));$(k).value=state[k];redraw();}));
+  $("spine").addEventListener("input",()=>{const v=Number($("spine").value);if(Number.isFinite(v)&&v>=0&&v<=50){state.spine=Math.round(v*10)/10;redraw();}});
+  $("bleed").addEventListener("change",()=>{state.bleed=Number($("bleed").value)===5?5:3;redraw();});
+  $("font").addEventListener("change",()=>{state.font=$("font").value;redraw();});
+  $("dpi").addEventListener("change",()=>{if(ALLOW.dpis.includes($("dpi").value))state.dpi=$("dpi").value;redraw();});
+  $("spineText").addEventListener("change",()=>{state.spineText=$("spineText").checked;redraw();});
+  $("guide").addEventListener("change",()=>{state.guide=$("guide").checked;redraw();});
+  $("useCustom").addEventListener("change",()=>{state.useCustom=$("useCustom").checked;buildUI();redraw();});
+  $("custom").addEventListener("input",()=>{if(validHex($("custom").value)){state.custom=$("custom").value;state.useCustom=true;$("useCustom").checked=true;redraw();}});
+  $("tplFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{images.tpl=im;redraw();window.HC.imgCount++;};im.onerror=()=>{images.tpl=null;redraw();$("tplInfo").textContent="この画像は読みこめませんでした。PNG か JPEG をお使いください。";window.HC.imgCount++;};im.src=url;});
+  $("tplClear").addEventListener("click",()=>{images.tpl=null;$("tplFile").value="";redraw();window.HC.imgCount++;});
+  ["imgScale","imgX","imgY","titleScale","titleX","titleY","tplAlpha"].forEach(k=>$(k).addEventListener("input",()=>{state[k]=Number($(k).value);redraw();}));
+  $("picFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{setImage(fr.result).then(ok=>{if(ok){redraw();say("");}else say("この画像は読みこめませんでした。PNG か JPEG をお使いください。");window.HC.imgCount++;});};fr.readAsDataURL(f);});
+  $("picClear").addEventListener("click",()=>{clearImage();$("picFile").value="";redraw();window.HC.imgCount++;});
+  $("savePng").addEventListener("click",()=>save("png"));$("savePdf").addEventListener("click",()=>save("pdf"));
+  $("saveGuide").addEventListener("click",()=>save("guide"));$("savePngT").addEventListener("click",()=>save("clear"));
+  $("saveJson").addEventListener("click",()=>{const o=JSON.parse(JSON.stringify(state));o.images={pic:imgData.pic};const t=JSON.stringify(o);download(new TextEncoder().encode(t),"hyoshi_settei.json","application/json");window.HC.lastJson=t;say("入力した内容をファイルに保存しました。");});
+  $("loadJsonBtn").addEventListener("click",()=>$("loadJson").click());
+  $("loadJson").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=async()=>{try{const o=JSON.parse(fr.result);state=sanitize(o);clearImage();$("picFile").value="";if(o&&o.images&&typeof o.images==="object"&&o.images.pic)await setImage(o.images.pic);buildUI();redraw();say("読みこみました。");}catch(err){say("このファイルは読みこめませんでした。");}window.HC.loadCount++;};fr.readAsText(f);e.target.value="";});
+  $("clearSample").addEventListener("click",()=>{const n=sampleLeft(state);n.forEach(k=>{state[k]="";});buildUI();redraw();say("見本の文字を消しました。");if(n.length)$(n[0]).focus();});
+  $("resetAll").addEventListener("click",()=>{state=sanitize(defaults());clearImage();$("picFile").value="";buildUI();redraw();say("はじめの状態にもどしました。");});
+}
+window.HC={CFG:CFG,FORMATS:FORMATS,DESIGNS:DESIGNS,PATTERNS:PATTERNS,INKS:INKS,PAPERS:PAPERS,DPIS:DPIS,ALLOW:ALLOW,SAFE:SAFE,SPINE_MIN:SPINE_MIN,render:render,layout:layout,pxSize:pxSize,palette:palette,contrast:contrast,
+  sanitize:sanitize,defaults:defaults,exportFile:exportFile,getState:()=>JSON.parse(JSON.stringify(state)),setState:o=>{state=sanitize(o);buildUI();redraw();return JSON.parse(JSON.stringify(state));},
+  info:()=>lastInfo,images:images,imgData:imgData,imgCount:0,ready:false,lastSaved:null,lastJson:null,loadCount:0,saveCount:0};
+(async function start(){
+  state=loadLocal()||sanitize(defaults());
+  try{await Promise.all([document.fonts.load('700 20px "Yu Mincho"'),document.fonts.load('700 20px "Yu Gothic"')]);}catch(e){}
+  buildUI();wire();redraw();window.HC.ready=true;
+})();
+})();
+</script>
+<!-- hinagado-count --><script>(function(){try{var n=navigator;if(location.hostname!=='hinagado.github.io'||n.webdriver||n.doNotTrack==='1'||n.globalPrivacyControl)return;var r='';try{if(document.referrer){var h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h;}}catch(e){}fetch('https://script.google.com/macros/s/AKfycbwpjqQ1_9-8B6BsPATjMock46vFV-kEBeAFLwIxgC08nu0j3bL2VAwZVcjbeewVziDgoA/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:"/maker/tool/hyoshi.html",r:r})}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>

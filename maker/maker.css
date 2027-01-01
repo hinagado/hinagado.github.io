@@ -1,0 +1,11 @@
+/* maker/（無料メーカー）。tools/build_maker.py が書き出す */
+.mk-top h1 small{display:block;font-size:16px;color:var(--shu);letter-spacing:.08em;margin-top:6px}
+.mk-free{background:#fff8d6;border:1px solid #e3cf8a;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:16px;line-height:1.7}.mk-free b{display:block;color:var(--ai-deep);font-size:14px}
+.mk-facts{margin:0;border-top:1px solid var(--line)}.mk-facts div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}.mk-facts dt{font-weight:700;color:var(--ai-deep)}.mk-facts dd{margin:0}
+.item-body>section+section{margin-top:36px}
+.mk-sec{padding:12px 0 36px}.mk-sec h2{color:var(--ai-deep);margin:0 0 4px}.mk-sec>p{color:var(--muted);margin:0 0 16px}
+.mk-list,.prose .mk-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.mk-card,.prose .mk-card{margin:0;padding:0}.mk-card a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;height:100%;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px;text-decoration:none;color:var(--ink)}
+.mk-card a:hover,.mk-card a:focus-visible{border-color:var(--ai)}.mk-card img{width:104px;height:104px;object-fit:cover;border-radius:12px;display:block}.mk-card b{display:block;font-size:17px;overflow-wrap:anywhere;letter-spacing:0;color:var(--ai-deep);line-height:1.5}.mk-card small{display:block;font-size:14px;line-height:1.6;color:var(--muted);margin-top:4px}
+.mk-links{margin:0;padding:0;list-style:none}.mk-links a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:600px){.mk-list,.prose .mk-list{grid-template-columns:1fr}.mk-facts div{grid-template-columns:1fr;gap:2px}.mk-card a{grid-template-columns:84px minmax(0,1fr)}.mk-card img{width:84px;height:84px}}
