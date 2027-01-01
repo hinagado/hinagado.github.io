@@ -549,3 +549,8 @@ strong{font-weight:700}
 }
 @media print{.sp-bar{display:none}}
 @media (min-width:860px){.ft-in{grid-template-columns:1.5fr 1fr 1fr 1fr}}
+
+/* 現在地（2027-01-01） */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:0 0 14px;font-size:14px;line-height:1.6}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.crumbs b{font-weight:600}
