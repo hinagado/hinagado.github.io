@@ -7,9 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <title>小説を縦書きのEPUBに変換（電子書籍・ルビと目次つき）｜ひなが堂</title>
-<meta name="description" content="小説の原稿を貼るだけで、縦書きの電子書籍のファイル（EPUB3）を作れます。ルビ・傍点・目次・奥付つき。なろう・カクヨム・pixivの書き方に対応。Kindleに出す時の注意も。原稿は送信しません。登録なし・無料。">
+<meta name="description" content="小説の原稿を貼るか、Wordのファイルを選ぶだけで、縦書きの電子書籍のファイル（EPUB3）を作れます。ルビ・傍点・目次・奥付つき。なろう・カクヨム・pixivの書き方に対応。Kindleに出す時の注意も。原稿は送信しません。登録なし・無料。">
 <meta property="og:title" content="小説を縦書きのEPUBに変換（電子書籍・ルビと目次つき）｜ひなが堂">
-<meta property="og:description" content="小説の原稿を貼るだけで、縦書きの電子書籍のファイル（EPUB3）を作れます。ルビ・傍点・目次・奥付つき。なろう・カクヨム・pixivの書き方に対応。Kindleに出す時の注意も。原稿は送信しません。登録なし・無料。">
+<meta property="og:description" content="小説の原稿を貼るか、Wordのファイルを選ぶだけで、縦書きの電子書籍のファイル（EPUB3）を作れます。ルビ・傍点・目次・奥付つき。なろう・カクヨム・pixivの書き方に対応。Kindleに出す時の注意も。原稿は送信しません。登録なし・無料。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://hinagado.github.io/assets/img/og.jpg">
 <meta property="og:site_name" content="ひなが堂">
@@ -190,14 +190,14 @@ textarea.t{display:block;width:100%;font:inherit;font-size:18px;line-height:1.8;
   <div class="wrap">
     <nav class="crumbs" aria-label="現在地"><a href="../index.html">ホーム</a><span>›</span><a href="index.html">計算の道具</a><span>›</span><b>小説を縦書きのEPUBに変換（電子書籍・ルビと目次つき）</b></nav>
     <div class="page-head"><p class="eyebrow">EPUB</p><h1>小説を縦書きのEPUBに変換（電子書籍・ルビと目次つき）</h1>
-      <p class="lead">原稿を貼って、題名を入れて、押すだけ。縦書き・右から左へめくる電子書籍のファイルができます。原稿は、この画面の中だけで使い、保存も送信もしません。</p></div>
+      <p class="lead">原稿を貼るか、Wordのファイルを選んで、題名を入れて押すだけ。縦書き・右から左へめくる電子書籍のファイルができます。原稿は、この画面の中だけで使い、保存も送信もしません。</p></div>
     <div class="tools">
       <section class="tool" aria-labelledby="h-ep1">
         <h2 id="h-ep1">原稿からEPUBを作る</h2>
         <p class="how">空白を除いて20万字まで。なろう・カクヨム・pixivのルビの書き方は、自動で見分けます。</p>
         <label class="f" for="ep-i">小説の原稿</label><textarea class="t" id="ep-i" autocomplete="off" spellcheck="false"></textarea>
         <p class="ep-c" id="ep-c"></p>
-        <label class="f" for="ep-f">または、ファイルを選ぶ（.txt）</label><input type="file" id="ep-f" accept=".txt,text/plain">
+        <label class="f" for="ep-f">または、ファイルを選ぶ（Wordの.docx・.txt）</label><input type="file" id="ep-f" accept=".txt,.docx,.docm,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
         <p class="note" id="ep-n" role="status" hidden></p>
         <div class="btns"><button class="btn" type="button" id="ep-ex">例の文を入れる</button><button class="btn" type="button" id="ep-cl">原稿を空にする</button></div>
         <div class="row">
@@ -235,6 +235,8 @@ textarea.t{display:block;width:100%;font:inherit;font-size:18px;line-height:1.8;
         <tr><td>ページを変える</td><td><code>[newpage]</code></td></tr>
       </tbody></table></div>
       <p>2けたの数字と「!?」は、縦の1字分に組みます。1けたの数字は全角にします。章の題名には、ルビと傍点が付きません。</p>
+      <h2>Wordの原稿を使う時</h2>
+      <p>.docxのファイルを選ぶと、字と、Wordの「ルビ」・「傍点」・「見出し」のスタイル・改ページを取り出して、上の欄に書き方を直して入れます。見出しが章の題名になります。画像・脚注・ヘッダー・ページ番号は入りません。<b>入った文を、上の欄で見てから作ってください。</b></p>
       <h2>できるファイル</h2>
       <p>扉、目次のページ、章ごとの本文、奥付が入った、リフロー型（字の大きさを読む人が変えられる形）のEPUB3です。読書アプリのメニューに出る目次も入ります。この道具で作った見本3つは、EPUBの公式の点検道具「EPUBCheck 5.4.0」で、まちがいと注意が0件でした（2027年1月2日）。本文の中のさし絵・写真と、横書きには使えません。</p>
       <h2>開いて確かめる</h2>
@@ -909,8 +911,50 @@ document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new D
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
+// Word の .docx から、小説の原稿の字（ルビ・傍点・章・改ページの印つき）を取り出す。通信なし・ブラウザの中だけ
+(function(root){'use strict';
+var W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',MC='http://schemas.openxmlformats.org/markup-compatibility/2006',LIM=60e6;
+function toc(u){var v=new DataView(u.buffer,u.byteOffset,u.length),e=-1,i;for(i=u.length-22;i>=0&&i>u.length-66000;i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}if(e<0)throw new Error('zip');
+var n=v.getUint16(e+10,true),p=v.getUint32(e+16,true),o={};for(i=0;i<n;i++){if(v.getUint32(p,true)!==0x02014b50)throw new Error('zip');var nl=v.getUint16(p+28,true),nm=new TextDecoder().decode(u.subarray(p+46,p+46+nl));o[nm]={m:v.getUint16(p+10,true),c:v.getUint32(p+20,true),s:v.getUint32(p+24,true),at:v.getUint32(p+42,true),f:v.getUint16(p+8,true)};p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true)}return o}
+function part(u,x){var v=new DataView(u.buffer,u.byteOffset,u.length);if(x.f&1)throw new Error('zip');if(x.s>LIM)throw new Error('big');var a=x.at+30+v.getUint16(x.at+26,true)+v.getUint16(x.at+28,true),d=u.subarray(a,a+x.c);
+if(x.m===0)return Promise.resolve(new TextDecoder().decode(d));if(x.m!==8)throw new Error('zip');if(typeof DecompressionStream!=='function')throw new Error('old');
+return new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(function(b){if(b.byteLength!==x.s)throw new Error('zip');return new TextDecoder().decode(b)})}
+function xml(s){var d=new DOMParser().parseFromString(s,'application/xml');if(d.getElementsByTagName('parsererror').length)throw new Error('xml');return d}
+function kids(e,n){return Array.from(e.childNodes).filter(function(x){return x.nodeType===1&&x.namespaceURI===W&&x.localName===n})}
+function kid(e,n){return e?kids(e,n)[0]||null:null}
+function val(e){return e?e.getAttributeNS(W,'val')||'':''}
+// 見出しの段落か: 段落の設定 → スタイル（元になるスタイルもたどる）の順に、アウトラインの段を見る。0〜8 が見出し
+function styles(d){var S={};if(d)Array.from(d.getElementsByTagNameNS(W,'style')).forEach(function(s){if(s.getAttributeNS(W,'type')!=='paragraph')return;var p=kid(s,'pPr'),o=kid(p,'outlineLvl');S[s.getAttributeNS(W,'styleId')]={n:val(kid(s,'name')).toLowerCase(),b:val(kid(s,'basedOn')),o:o?+val(o):null}});
+return{lvl:function(id){for(var i=0;id&&S[id]&&i<12;i++){if(S[id].o!==null)return S[id].o;var m=/^heading ([1-9])$/.exec(S[id].n);if(m)return m[1]-1;id=S[id].b}return 9},toc:function(id){return!!(S[id]&&/^toc( |$)/.test(S[id].n))}}}
+function read(u){return Promise.resolve().then(function(){var t=toc(u),k='word/document.xml';if(!t[k])throw new Error('docx');
+return Promise.all([part(u,t[k]),t['word/styles.xml']?part(u,t['word/styles.xml']):null]).then(function(r){return conv(xml(r[0]),r[1]?xml(r[1]):null)})})}
+function conv(d,sd){var S=styles(sd),R={img:0,note:0,list:0,tbl:0,sym:0,toc:0,del:0,oldRuby:0,ruby:0,bou:0,head:0,box:0,hid:0},out=[],cur=[],fld=[],sec=-1;
+function put(k,s){if(!s)return;var l=cur[cur.length-1];if(l&&l[0]===k&&k!=='r')l[1]+=s;else cur.push([k,s])}
+function run(r,k){var p=kid(r,'rPr'),em=val(kid(p,'em')),hid=kid(p,'vanish');if(hid&&!/^(0|false|off)$/.test(val(hid))){if(kids(r,'t').length)R.hid++;return}k=k||(em&&em!=='none'?'b':'t');Array.from(r.childNodes).forEach(function(x){if(x.nodeType!==1)return;if(x.namespaceURI===MC){alt(x,function(y){run({childNodes:[y]},k)});return}if(x.namespaceURI!==W)return;
+switch(x.localName){case't':put(k,x.textContent);break;case'tab':put(k,'　');break;case'noBreakHyphen':put(k,'-');break;case'cr':cur.push(['n']);break;case'br':cur.push([x.getAttributeNS(W,'type')==='page'?'p':'n']);break;
+case'ruby':var b=txt(kid(x,'rubyBase')),y=txt(kid(x,'rt'));if(b&&y){cur.push(['r',b,y]);R.ruby++}else put(k,b);break;
+case'sym':R.sym++;put(k,'〓');break;case'drawing':case'pict':case'object':if(Array.from(x.getElementsByTagNameNS(W,'txbxContent')).some(function(y){return txt(y).trim()}))R.box++;else R.img++;break;case'footnoteReference':case'endnoteReference':R.note++;break;case'instrText':if(fld.length)fld[fld.length-1]+=x.textContent;break;case'fldChar':var ft=x.getAttributeNS(W,'fldCharType');if(ft==='begin')fld.push('');else if(ft==='end'&&fld.length)eq(fld.pop());break}})}
+// 古い形のルビ（EQ フィールド）: EQ … \o\ad(\s\up 9(かんじ),漢字)
+function eq(s){if(!/^\s*EQ\b/i.test(s)||!/\\o/i.test(s))return;var m=/\\o\s*(?:\\a[dlcr])?\s*\(\s*\\s\s*\\up\s*[\d.]+\s*\(([^()]+)\)\s*[,;]\s*([^()]+)\)/i.exec(s);if(m){cur.push(['r',m[2].trim(),m[1].trim()]);R.ruby++}else R.oldRuby++}
+function alt(x,f){var K=/^(wps|wpg|wpc|wpi|wp14|w14|w15|w16\w*|cx\d*|am3d|aink)$/,c=Array.from(x.childNodes).find(function(y){return y.nodeType===1&&(y.localName==='Fallback'||y.localName==='Choice'&&(y.getAttribute('Requires')||'').trim().split(/\s+/).every(function(q){return K.test(q)}))})||null;if(c)Array.from(c.childNodes).forEach(function(y){if(y.nodeType===1)f(y)})}
+function txt(e){return e?Array.from(e.getElementsByTagNameNS(W,'t')).map(function(t){return t.textContent}).join(''):''}
+function inl(e){Array.from(e.childNodes).forEach(function(x){if(x.nodeType!==1)return;if(x.namespaceURI===MC){alt(x,function(y){inl({childNodes:[y]})});return}if(x.namespaceURI!==W)return;var n=x.localName;if(n==='r')run(x);else if(n==='del'||n==='moveFrom')R.del++;else if(/^(ins|moveTo|hyperlink|smartTag|sdt|sdtContent|fldSimple|customXml|dir|bdo)$/.test(n))inl(x)})}
+function para(p){cur=[];var pp=kid(p,'pPr'),id=val(kid(pp,'pStyle')),o=kid(pp,'outlineLvl'),L=o?+val(o):S.lvl(id);if(S.toc(id)){R.toc++;return}if(kid(pp,'numPr'))R.list++;inl(p);
+var pb=kid(pp,'pageBreakBefore'),plain=function(a){return a.map(function(t){return t[0]==='n'||t[0]==='p'?'':t[1]}).join('').trim()};
+if(L<9&&plain(cur)){if(cur.some(function(t){return t[0]==='p'}))out.push('[newpage]');out.push('# '+cur.map(function(t){return t[0]==='n'||t[0]==='p'?'　':t[0]==='r'?'｜'+t[1]+'《'+t[2]+'》':t[1]}).join('').trim());R.head++;sect(pp);return}
+if(pb&&!/^(0|false|off)$/.test(val(pb)))out.push('[newpage]');
+var s='';cur.forEach(function(t){if(t[0]==='n'){out.push(s);s=''}else if(t[0]==='p'){if(s)out.push(s);out.push('[newpage]');s=''}else if(t[0]==='r')s+='｜'+t[1]+'《'+t[2]+'》';else if(t[0]==='b'){if(/^\s*$/.test(t[1]))s+=t[1];else{s+='《《'+t[1]+'》》';R.bou++}}else s+=t[1]});
+if(s||!cur.length||cur[cur.length-1][0]!=='p')out.push(s);sect(pp)}
+// セクションの区切り: 次の部分の始め方は、次の部分の設定に書いてある。見つけた所に印を置き、次の設定が「続けて」なら消す
+function sec1(s){if(sec>=0&&/^(continuous|nextColumn)$/.test(val(kid(s,'type'))))out[sec]=null;sec=-1}
+function sect(pp){var s=kid(pp,'sectPr');if(!s)return;sec1(s);sec=out.length;out.push('[newpage]')}
+function blk(e){Array.from(e.childNodes).forEach(function(x){if(x.nodeType!==1)return;if(x.namespaceURI===MC){alt(x,function(y){blk({childNodes:[y]})});return}if(x.namespaceURI!==W)return;var n=x.localName;if(n==='p')para(x);else if(n==='tbl'){R.tbl++;blk(x)}else if(n==='sectPr')sec1(x);else if(/^(tr|tc|sdt|sdtContent|ins|moveTo|customXml)$/.test(n))blk(x)})}
+var b=d.getElementsByTagNameNS(W,'body')[0];if(!b)throw new Error('docx');blk(b);return{text:out.filter(function(x){return x!==null}).join('\n').replace(/\n+$/,'')+'\n',rep:R}}
+root.NGDocx={read:read,conv:conv}})(window);
+</script>
+<script>
 (function(){'use strict';
-var $=function(i){return document.getElementById(i)},P=window.NGParse,E=window.NGEpub,MAX=200000,cover=null,coverBusy=0,loading=0,url=null,uid={},seq=0;
+var $=function(i){return document.getElementById(i)},P=window.NGParse,E=window.NGEpub,MAX=200000,cover=null,coverBusy=0,loading=0,rd=0,url=null,uid={},seq=0;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function c(n){return n.toLocaleString('ja-JP')}
 function uuid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();var b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;return Array.from(b,function(x,i){return([4,6,8,10].indexOf(i)>=0?'-':'')+('0'+x.toString(16)).slice(-2)}).join('')}
@@ -922,9 +966,12 @@ function warn(x){clear();$('ep-r').appendChild(el('p','warn',x))}
 function changed(){seq++;if($('ep-o').firstChild)clear('中身が変わりました。もう一度「EPUBを作る」を押してください。');cnt()}
 function cnt(){var n=$('ep-i').value.replace(/\s/g,'').length;$('ep-c').textContent=n?'今の原稿：'+c(n)+'字（空白を除く）':''}
 function say(x,bad){var n=$('ep-n');n.hidden=!x;n.textContent=x||'';n.className=bad?'warn':'note'}
-function readText(f){if(!f)return;if(/\.(docx?|pdf|rtf|odt|pages|epub)$/i.test(f.name)||f.size>4e6){say('このファイルは読めません。Word の時は、「名前を付けて保存」で「書式なし（.txt）」を選んだ物か、全部を選んでコピーした文を貼ってください。',1);return}
+function readText(f){if(!f)return;var W=/\.(docx|docm)$/i.test(f.name);if(/\.(doc|dotx?|pdf|rtf|odt|pages|epub)$/i.test(f.name)||f.size>(W?4e7:4e6)){say('このファイルは読めません。Wordで開いて、「名前を付けて保存」で「.docx」か「書式なし（.txt）」にするか、全部を選んでコピーした文を貼ってください。',1);return}
 var cur=$('ep-i');if(cur.value.trim()&&!confirm('いまの原稿を、選んだファイルの文に入れかえますか？'))return;
-changed();loading++;bytes(f).then(function(u){loading--;var t=yomu(u);if(/\u0000/.test(t))throw 0;cur.value=t;say('「'+f.name+'」を読みました。');changed()},function(e){loading--;throw e}).catch(function(){say('文字を読み取れませんでした。文を開いてコピーし、上の欄に貼ってください。',1)})}
+changed();loading++;var was=cur.value,me=++rd;bytes(f).then(function(u){return W?window.NGDocx.read(u):{text:yomu(u)}}).then(function(o){loading--;if(me!==rd)return;if(cur.value!==was){say('読んでいる間に原稿が変わったので、ファイルの文は入れませんでした。入れる時は、もう一度選んでください。',1);return}if(/\u0000/.test(o.text))throw 0;cur.value=o.text;say('「'+f.name+'」を読みました。'+(o.rep?wnote(o.rep):''));changed()},function(e){loading--;throw e}).catch(function(e){if(me!==rd)return;say(W&&e.message==='old'?'お使いのブラウザでは、Wordのファイルを読めません。新しいブラウザで開くか、Wordの文をコピーして貼ってください。':'文字を読み取れませんでした。文を開いてコピーし、上の欄に貼ってください。',1)})}
+// Word から取り出した物の数と、取り出せなかった物の知らせ
+function wnote(r){var a=['章（見出し） '+c(r.head),'ルビ '+c(r.ruby)+'か所','傍点 '+c(r.bou)+'か所'],b=[];if(r.img)b.push('画像 '+c(r.img)+'個');if(r.note)b.push('脚注 '+c(r.note)+'個');if(r.del)b.push('変更の記録で消した字');if(r.toc)b.push('Wordの目次（新しく作ります）');if(r.list)b.push('箇条書きの番号や点（'+c(r.list)+'行）');if(r.sym)b.push('特別な記号 '+c(r.sym)+'個（「〓」にしました）');if(r.oldRuby)b.push('読み取れない古い形のルビ '+c(r.oldRuby)+'か所（Wordで見て、「｜漢字《かんじ》」で書き足してください）');if(r.box)b.push('図やテキストボックスの中の字 '+c(r.box)+'か所');if(r.hid)b.push('隠し文字 '+c(r.hid)+'か所');return a.join('・')+'を取り出しました。'+(b.length?'入っていない物：'+b.join('、')+'。':'')+(r.tbl?'表の中の字は、ふつうの文として並べました。順番を見てください。':'')+(r.head?'':'章の題名は、行の頭に「# 」を付けてください。')}
+
 $('ep-f').addEventListener('change',function(){readText(this.files[0]);this.value=''});
 var I=$('ep-i');I.addEventListener('dragover',function(e){if(e.dataTransfer&&Array.from(e.dataTransfer.types).indexOf('Files')>=0)e.preventDefault()});I.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];if(f){e.preventDefault();readText(f)}});
 $('ep-v').addEventListener('change',function(){var f=this.files[0],me=++coverBusy;cover=null;changed();var s=$('ep-vn');s.textContent='';s.className='sub';if(!f)return;s.textContent='画像を読んでいます…';loading++;var end=function(){loading--};
