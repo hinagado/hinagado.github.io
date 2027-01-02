@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src https://script.google.com https://script.googleusercontent.com">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>小説を縦書きのEPUBに変換（電子書籍・ルビと目次つき）｜ひなが堂</title>
+<meta name="description" content="小説の原稿を貼るだけで、縦書きの電子書籍のファイル（EPUB3）を作れます。ルビ・傍点・目次・奥付つき。なろう・カクヨム・pixivの書き方に対応。Kindleに出す時の注意も。原稿は送信しません。登録なし・無料。">
+<meta property="og:title" content="小説を縦書きのEPUBに変換（電子書籍・ルビと目次つき）｜ひなが堂">
+<meta property="og:description" content="小説の原稿を貼るだけで、縦書きの電子書籍のファイル（EPUB3）を作れます。ルビ・傍点・目次・奥付つき。なろう・カクヨム・pixivの書き方に対応。Kindleに出す時の注意も。原稿は送信しません。登録なし・無料。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hinagado.github.io/assets/img/og.jpg">
+<meta property="og:site_name" content="ひなが堂">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://hinagado.github.io/keisan/epub-tategaki.html">
+<meta property="og:url" content="https://hinagado.github.io/keisan/epub-tategaki.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://hinagado.github.io/"}, {"@type": "ListItem", "position": 2, "name": "計算の道具", "item": "https://hinagado.github.io/keisan/"}, {"@type": "ListItem", "position": 3, "name": "小説を縦書きのEPUBに変換（電子書籍・ルビと目次つき）"}]}</script>
+<meta name="theme-color" content="#24466b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='42' height='42' aria-hidden='true' focusable='false'%3E%3Crect x='12' y='12' width='96' height='96' rx='30' fill='%23fffbf4' stroke='%2324466b' stroke-width='9'/%3E%3Ccircle cx='45' cy='62' r='5.2' fill='%2324466b'/%3E%3Ccircle cx='75' cy='62' r='5.2' fill='%2324466b'/%3E%3Cpath d='M53.5 71 Q60 77 66.5 71' fill='none' stroke='%2324466b' stroke-width='4.2' stroke-linecap='round'/%3E%3Cellipse cx='33.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3Cellipse cx='86.5' cy='73' rx='6.5' ry='4.2' fill='%23d9573a' opacity='.85'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+:root{--ai:#24466b;--ai-deep:#172f4b;--ai-soft:#e4ebf2;--kinari:#f6efe2;--paper:#fffbf4;--shu:#d9573a;--ink:#2b2a28;--muted:#6e675c;--line:#e6dccb;--pale:#fff8d6;--ok:#2f7a4f;--warn:#b5462a;
+  --jp:"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  --round:"BIZ UDPGothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  --en:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kinari);color:var(--ink);font-family:var(--jp);font-size:18px;line-height:1.85;letter-spacing:.02em}
+a{color:var(--ai)}
+h1,h2,h3{font-family:var(--round);font-weight:700;line-height:1.5;color:var(--ai-deep);letter-spacing:.04em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+.grid-bg{background-image:linear-gradient(rgba(36,70,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(36,70,107,.045) 1px,transparent 1px);background-size:28px 28px}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:50}
+/* ヘッダー（HP と同じ形） */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,251,244,.95);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;position:relative}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.logo svg{flex:none}
+.logo b{font-family:var(--round);font-size:23px;color:var(--ai);letter-spacing:.12em;line-height:1.2}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;line-height:1.2}
+.gnav{display:flex;gap:6px}
+.gnav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;padding:8px 14px;border-radius:999px}
+.gnav a:hover,.gnav a[aria-current="page"]{background:var(--ai);color:var(--kinari)}
+.menu-btn{display:none;font:inherit;background:none;border:1.5px solid var(--ai);color:var(--ai);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;white-space:nowrap;font-size:16px}
+@media (max-width:760px){.menu-btn{display:block}.gnav{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 16px 18px;display:none}.gnav.open{display:flex}.gnav a{padding:14px 16px;font-size:17px}}
+@media (max-width:440px){.logo small{display:none}.logo b{font-size:21px}}
+/* 見出し */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;color:var(--muted);padding-top:24px}
+.crumbs b{font-weight:500}
+.page-head{padding:20px 0 24px}
+.page-head h1{font-size:clamp(26px,4.4vw,38px);margin:0;overflow-wrap:anywhere}
+.eyebrow{font-family:var(--en);font-style:italic;color:var(--shu);font-size:15px;letter-spacing:.18em;display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--shu)}
+.lead{color:var(--muted);max-width:720px;margin:12px 0 0}
+/* 道具のカード */
+.tools{display:grid;gap:22px;max-width:860px}
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 26px;min-width:0}
+.tool h2{font-size:22px;margin:0 0 6px;padding-left:12px;border-left:5px solid var(--shu)}
+.tool .how{color:var(--muted);font-size:15.5px;margin:0 0 14px}
+@media (max-width:600px){.tool{padding:20px 16px;border-radius:18px}}
+.f{display:block;font-weight:700;color:var(--ai-deep);margin:12px 0 4px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row>.cell{flex:1 1 230px;min-width:0}
+input.t,select.t{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);min-height:52px}
+select.t{background:var(--pale)}
+input.t:focus,select.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:16.5px;cursor:pointer}
+.chk input{width:24px;height:24px;margin:3px 0 0;flex:none;accent-color:var(--ai)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 0;min-width:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;border:2px solid var(--ai);border-radius:12px;padding:10px 6px;font-weight:700;color:var(--ai);background:#fff;cursor:pointer;line-height:1.3;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seg span small{font-size:13px;font-weight:500}
+.seg input:checked+span{background:var(--ai);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #9cc0e6}
+.btn{appearance:none;font:inherit;font-weight:700;border-radius:999px;border:2px solid var(--ai);background:#fff;color:var(--ai);padding:8px 16px;cursor:pointer;min-height:44px;font-size:16px}
+.btn:hover{background:var(--ai-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.result{background:#fff;border:3px solid var(--ai);border-radius:18px;padding:14px 18px;margin:16px 0 0;min-width:0}
+.result .big{font-family:var(--round);font-size:clamp(24px,6vw,32px);font-weight:700;color:var(--ai-deep);line-height:1.4;margin:0;overflow-wrap:anywhere}
+.result .big small{font-size:.6em;color:var(--muted);font-weight:700}
+.result .sub{margin:6px 0 0;color:var(--ink);font-size:16.5px;overflow-wrap:anywhere}
+.result .err{color:var(--warn);font-weight:700;margin:0}
+.result .warn{color:var(--warn);font-weight:700;margin:8px 0 0;font-size:16px}
+.facts{list-style:none;margin:6px 0 0;padding:0}
+.facts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:1px dashed var(--line);padding:8px 0}
+.facts li:last-child{border-bottom:0}
+.facts li span{color:var(--muted);font-size:16px}
+.facts li b{font-size:19px;color:var(--ai-deep);overflow-wrap:anywhere;text-align:right}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0}
+.privacy{font-size:14.5px;color:var(--ok);font-weight:700;margin:10px 0 0}
+/* 表 */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.table-wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
+table.hy{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+.hy th,.hy td{border-bottom:1px solid #eee5d6;padding:8px 8px;text-align:left;vertical-align:top}
+.hy thead th{position:sticky;top:0;background:var(--ai);color:var(--kinari);font-weight:700;z-index:1;font-size:14.5px}
+.hy td.num{text-align:right;white-space:nowrap}
+.hy tr.now td{background:#fff1b8;font-weight:700}
+.hy tr.kaigen td{background:#eef3f8}
+.hy tr.now.kaigen td{background:#fff1b8}
+.hy .two{display:block;font-size:14px;color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:0 8px;margin:1px 2px 1px 0;border:1.5px solid var(--shu);color:var(--shu);white-space:nowrap}
+.tag.hon{background:var(--shu);color:#fff}
+@media (max-width:420px){table.hy{font-size:14.5px}.hy th,.hy td{padding:7px 5px}}
+/* 説明の枠（HP の .prose に合わせる） */
+.prose{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 30px;margin:28px 0 0;max-width:860px;overflow-wrap:anywhere}
+.prose h2{font-size:21px;margin:30px 0 8px;padding-left:12px;border-left:5px solid var(--shu)}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{color:#47433c}
+.prose ul{padding-left:1.3em}
+.prose .table-wrap{max-height:none;margin:10px 0}
+@media (max-width:600px){.prose{padding:22px 16px;border-radius:18px}}
+.src-list{font-size:14.5px;line-height:1.75;padding-left:1.2em}
+.src-list li{margin:8px 0}
+.rel-cards{display:grid;gap:14px;margin-top:14px}
+.rel-card{background:var(--kinari);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.rel-card h3{margin:0;font-size:18px}
+.rel-card h3 a{text-decoration:none}
+.rel-card h3 a:hover{text-decoration:underline}
+.prose .rel-card p{margin:2px 0 0;font-size:15.5px;color:var(--muted)}
+.more{list-style:none;padding:0;display:grid;gap:8px}
+.more a{font-weight:700}
+details.hol{margin:14px 0 0}
+details.hol summary{cursor:pointer;font-weight:700;color:var(--ai);min-height:44px;display:flex;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1120px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.card .en{font-family:var(--en);font-style:italic;color:var(--shu);font-size:14px;letter-spacing:.14em}
+.card h2{margin:0;font-size:21px}
+.card h2 a{text-decoration:none;color:inherit}
+.card h2 a:hover{text-decoration:underline}
+.card p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
+.card .go{margin-top:10px;font-weight:700}
+main{padding-bottom:80px}
+/* フッター（HP と同じ形） */
+.site-footer{background:var(--ai-deep);color:#d9e0e8;padding:56px 0 28px}
+.site-footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.site-footer .logo b{color:var(--kinari)}
+.site-footer .logo small{color:#aebccb}
+.site-footer p{font-size:14px;line-height:1.9;margin:16px 0 0;color:#c4cfdb}
+.fnav{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 24px;align-content:start}
+.fnav a{color:#e9eef3;text-decoration:none;font-size:15px;padding:6px 0}
+.fnav a:hover{text-decoration:underline}
+.copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px;color:#9fb0c2;font-family:var(--en)}
+@media (max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
+@media print{.site-header,.site-footer,.jump,.btns{display:none}.table-wrap{max-height:none;overflow:visible}}
+.tool .ck{display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:16.5px;line-height:1.6;cursor:pointer}.tool .ck input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--ai)}
+.prose .table-wrap table{width:100%;border-collapse:collapse}.prose .table-wrap th,.prose .table-wrap td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}.prose .table-wrap th{background:var(--ai-soft)}.prose code{font-family:inherit;background:var(--pale);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+#ep-go{min-height:56px;padding:10px 34px;background:var(--ai);border-color:var(--ai);color:#fff;font-size:19px}#ep-go:hover{background:var(--ai-deep)}#ep-go:disabled{opacity:.6}.tool input::placeholder{color:#8a7f6c;opacity:1}
+#ep-i{height:280px}.ep-c{margin:6px 0 0;font-size:15.5px;color:var(--muted);min-height:1.6em}
+input.t[type=text]{width:100%}input[type=file]{display:block;width:100%;max-width:100%;min-height:48px;font:inherit;font-size:16px;padding:10px;border:2px dashed #c9bda6;border-radius:12px;background:#fff}
+.sk-g{margin:22px 0 0;font-size:19px}details.sk{border:1px solid var(--line);border-radius:12px;margin:10px 0 0;background:#fff}details.sk summary{cursor:pointer;min-height:48px;padding:12px 14px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+.sk-b{padding:0 14px 14px}.sk-b ul{margin:0;padding-left:1.3em}.sk-b li{font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+a.ep-dl{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:12px;text-decoration:none;background:var(--ai);border-color:var(--ai);color:#fff}a.ep-dl:hover{background:var(--ai-deep)}
+.ep-v{writing-mode:vertical-rl;height:420px;max-width:100%;overflow-x:auto;overflow-y:hidden;margin:10px 0 0;padding:22px 20px;border:1px solid var(--line);border-radius:12px;background:#fff;font-family:"BIZ UDPMincho","Yu Mincho","Hiragino Mincho ProN",serif;font-size:18px;line-height:1.9;color:#222}
+.ep-v p{margin:0;max-width:none;font-size:inherit;line-height:inherit}.ep-v p.in{text-indent:1em}.ep-v p.ku{min-width:1em}.ep-v h2{font-size:1.25em;margin:0 0 0 1.4em;padding:2em 0 0;border:0;background:none;color:inherit;line-height:1.5}
+.ep-v rt{font-size:.5em}.ep-v em.bou{font-style:normal;-webkit-text-emphasis:filled sesame;text-emphasis:filled sesame}.ep-v .tcy{-webkit-text-combine:horizontal;text-combine-upright:all}
+.prose .jb{margin-top:30px}.jb ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}.jb li{display:flex;min-width:0}
+.jb li>*{flex:1;min-width:0;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;min-height:56px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;line-height:1.45}
+.jb i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ai-soft);color:var(--ai-deep);font-weight:700;font-size:16px}.jb li b{color:var(--ai-deep);font-size:17px;margin-right:8px}.jb small{display:block;font-size:14px;color:var(--muted)}.jb em{font-style:normal;font-size:14px;font-weight:700;display:inline-block;white-space:nowrap}
+.jb a:hover{border-color:var(--ai)}.jb a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}.jb .now>*{border-style:dashed;border-color:var(--ai);background:var(--ai-soft)}.jb .now i{background:#fff}
+.jb .next>*{background:var(--ai);border-color:var(--ai)}.jb .next b,.jb .next small,.jb .next em{color:#fff}.jb .next a:hover{background:var(--ai-deep)}.jb-n{margin:12px 0 0}
+html{scroll-padding-top:100px}.t[aria-invalid]{border-color:var(--warn)}.eyebrow{color:#ac3f25}
+textarea.t{display:block;width:100%;font:inherit;font-size:18px;line-height:1.8;padding:12px 14px;border:2px solid #c9bda6;border-radius:12px;background:var(--pale);color:var(--ink);resize:vertical}textarea.t:focus{outline:3px solid #9cc0e6;border-color:var(--ai)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.more{gap:2px}.more a{display:flex;align-items:center;min-height:44px}.ck{padding:7px 0;margin:6px 0 0}.lk{min-height:44px}.how.t2{margin:8px 0 0}
+.tsugi{margin:18px 0 0;max-width:860px}.tsugi a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 18px;border-radius:999px;background:var(--ai);color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.5}.tsugi a:hover{background:var(--ai-deep)}.tsugi a:focus-visible{outline:3px solid #9cc0e6;outline-offset:2px}
+@media print{.jb,.tsugi{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO — くらしと仕事のひな形屋</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav">メニュー</button>
+    <nav class="gnav" id="gnav" aria-label="サイトのメニュー">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../about.html">このお店</a>
+      <a href="../contact.html">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="grid-bg">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../index.html">ホーム</a><span>›</span><a href="index.html">計算の道具</a><span>›</span><b>小説を縦書きのEPUBに変換（電子書籍・ルビと目次つき）</b></nav>
+    <div class="page-head"><p class="eyebrow">EPUB</p><h1>小説を縦書きのEPUBに変換（電子書籍・ルビと目次つき）</h1>
+      <p class="lead">原稿を貼って、題名を入れて、押すだけ。縦書き・右から左へめくる電子書籍のファイルができます。原稿は、この画面の中だけで使い、保存も送信もしません。</p></div>
+    <div class="tools">
+      <section class="tool" aria-labelledby="h-ep1">
+        <h2 id="h-ep1">原稿からEPUBを作る</h2>
+        <p class="how">空白を除いて20万字まで。なろう・カクヨム・pixivのルビの書き方は、自動で見分けます。</p>
+        <label class="f" for="ep-i">小説の原稿</label><textarea class="t" id="ep-i" autocomplete="off" spellcheck="false"></textarea>
+        <p class="ep-c" id="ep-c"></p>
+        <label class="f" for="ep-f">または、ファイルを選ぶ（.txt）</label><input type="file" id="ep-f" accept=".txt,text/plain">
+        <p class="note" id="ep-n" role="status" hidden></p>
+        <div class="btns"><button class="btn" type="button" id="ep-ex">例の文を入れる</button><button class="btn" type="button" id="ep-cl">原稿を空にする</button></div>
+        <div class="row">
+          <div class="cell"><label class="f" for="ep-t">題名（必ず入れる）</label><input class="t" type="text" id="ep-t" autocomplete="off" maxlength="100"></div>
+          <div class="cell"><label class="f" for="ep-a">著者名（ペンネーム可）</label><input class="t" type="text" id="ep-a" autocomplete="off" maxlength="60"></div>
+        </div>
+        <details class="sk"><summary>奥付を付ける（入れなくても作れます）</summary><div class="sk-b">
+          <p class="note">1つでも入れると、最後に奥付のページが付きます。読む人に見えるので、出してよい事だけを入れてください。</p>
+          <label class="f" for="ep-h">発行日</label><input class="t" type="text" id="ep-h" autocomplete="off" maxlength="60" placeholder="例：2027年1月10日">
+          <label class="f" for="ep-s">サークル名・発行者</label><input class="t" type="text" id="ep-s" autocomplete="off" maxlength="60">
+          <label class="f" for="ep-e">連絡先（SNSのアカウントなど）</label><input class="t" type="text" id="ep-e" autocomplete="off" maxlength="120">
+        </div></details>
+        <details class="sk"><summary>表紙の画像を入れる（ご自身で配る時）</summary><div class="sk-b">
+          <p class="note">Kindleに出す時は、下の「Kindleに出す時」を先に読んでください。</p>
+          <label class="f" for="ep-v">表紙の画像（JPEG・PNG）</label><input type="file" id="ep-v" accept="image/jpeg,image/png">
+          <p class="sub" id="ep-vn" role="status"></p>
+          <div class="btns"><button class="btn" type="button" id="ep-vx">表紙を外す</button></div>
+        </div></details>
+        <details class="sk"><summary>組み方を選ぶ</summary><div class="sk-b">
+          <label class="ck"><input type="checkbox" id="ep-d" checked><span>段落の頭を1字下げる（会話の「」と、もう空きがある行は、そのまま）</span></label>
+          <label class="ck"><input type="checkbox" id="ep-k" checked><span>「...」を「……」に、「--」を「――」にし、「！」「？」の後ろに空きを入れる</span></label>
+          <label class="ck"><input type="checkbox" id="ep-g"><span>1行だけの空きをつめる（ウェブ用に1行ずつ空けた原稿に。2行以上の空きは、場面の区切りとして残します）</span></label>
+        </div></details>
+        <div class="btns"><button class="btn" type="button" id="ep-go">EPUBを作る</button></div>
+        <div class="result" id="ep-r" aria-live="polite"></div>
+        <div id="ep-o"></div>
+      </section>
+    </div>
+    <div class="prose">
+      <h2>原稿の書き方</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="原稿の書き方の表"><table><thead><tr><th>付けたい物</th><th>書き方</th></tr></thead><tbody>
+        <tr><td>章の題名（目次に出ます）</td><td><code># 第一章　題名</code>（行の頭に # と空き）<br><code>[chapter:第一章]</code></td></tr>
+        <tr><td>ルビ</td><td><code>｜漢字《かんじ》</code>・<code>漢字《かんじ》</code><br><code>[[rb:漢字 &gt; かんじ]]</code></td></tr>
+        <tr><td>傍点</td><td><code>《《文字》》</code></td></tr>
+        <tr><td>ページを変える</td><td><code>[newpage]</code></td></tr>
+      </tbody></table></div>
+      <p>2けたの数字と「!?」は、縦の1字分に組みます。1けたの数字は全角にします。章の題名には、ルビと傍点が付きません。</p>
+      <h2>できるファイル</h2>
+      <p>扉、目次のページ、章ごとの本文、奥付が入った、リフロー型（字の大きさを読む人が変えられる形）のEPUB3です。読書アプリのメニューに出る目次も入ります。この道具で作った見本3つは、EPUBの公式の点検道具「EPUBCheck 5.4.0」で、まちがいと注意が0件でした（2027年1月2日）。本文の中のさし絵・写真と、横書きには使えません。</p>
+      <h2>開いて確かめる</h2>
+      <p>iPhoneやMacは「ブック」、Androidは「Google Play ブックス」、パソコンは「Thorium Reader」など、EPUBを開けるアプリで見られます。見え方はアプリで変わります。スマホの実物と、Kindleの登録の画面での見え方は、当店ではまだ確かめていません。<b>配る前や売る前に、全部のページを見てください。</b></p>
+      <p>保存のボタンが動かない時は、SNSのアプリの中の画面ではなく、SafariやChromeで、このページを開き直してください。</p>
+      <h2>Kindleに出す時</h2>
+      <p>Amazonの「KDP」は、EPUBを受け付けています。表紙には、次の2つがあります。</p>
+      <ul><li><b>お店に出す表紙</b>：KDPの登録の画面で上げます。JPEGかTIFFです（PNGは使えません）。</li><li><b>EPUBの中の表紙</b>：このページで入れられる画像です。アプリの本だなに出ます。開いた時に表紙が出るかは、アプリで変わります。</li></ul>
+      <p>公式の案内には「原稿のファイルに表紙の画像を含めないでください」（Wordの原稿の説明）という文と、本の中の表紙の画像の付け方の説明の、両方があります。<b>まず表紙を入れずに作り、登録の画面のプレビューで、表紙と全部のページを確かめてください。</b>審査の結果は、この道具では分かりません。</p>
+      <p class="note">KDPの案内（<a href="https://kdp.amazon.co.jp/ja_JP/help/topic/G200634390" rel="noopener">対応しているファイルの形</a>・<a href="https://kdp.amazon.co.jp/ja_JP/help/topic/G200645680" rel="noopener">原稿の整え方</a>・<a href="https://kdp.amazon.co.jp/ja_JP/help/topic/G6GTK3T3NUHKLEFX" rel="noopener">表紙の画像</a>）は、2027年1月2日に読んで確かめました。このページは、Amazonやほかのお店とは関係ありません。</p>
+      <h2>出す前に</h2>
+      <p>誤字や表記ゆれは、<a href="suikou-check.html">小説の推敲チェック</a>で先に探しておくと、作り直しがへります。紙の本も作る時は、<a href="page-su.html">ページ数の計算</a>から始めてください。</p>
+      <div class="rel-cards">
+        <div class="rel-card"><h3><a href="../items/shosetsu-honbun-lite.html">【無料お試し版】小説同人誌 本文テンプレート（Word）</a></h3><p>同じ小説を、紙の本にもする時に</p></div>
+        <div class="rel-card"><h3><a href="../maker/hyoshi.html">小説の表紙メーカー（無料）</a></h3><p>題名と著者名から、文字と模様の表紙を作る時に</p></div>
+        <div class="rel-card"><h3><a href="../irai/shosetsu-honbun.html">小説の本文の組版を頼む</a></h3><p>紙の本の本文を、代わりに組みます</p></div>
+      </div>
+      <h2>ほかの道具</h2>
+      <ul class="more"><li><a href="suikou-check.html">小説の推敲チェック（表記ゆれ・文末） →</a></li><li><a href="ruby-henkan.html">小説のルビ・傍点の書き方を変換 →</a></li><li><a href="page-su.html">小説の文字数・ページ数の計算 →</a></li><li><a href="index.html">計算の道具の一覧へ →</a></li></ul>
+      <p class="note">まちがいに気づいたら、<a href="../contact.html">お問い合わせ</a>からお知らせください。</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="../index.html"><svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="30" fill="#fffbf4" stroke="#24466b" stroke-width="9"/><circle cx="45" cy="62" r="5.2" fill="#24466b"/><circle cx="75" cy="62" r="5.2" fill="#24466b"/><path d="M53.5 71 Q60 77 66.5 71" fill="none" stroke="#24466b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="33.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/><ellipse cx="86.5" cy="73" rx="6.5" ry="4.2" fill="#d9573a" opacity=".85"/></svg><span><b>ひなが堂</b><small>HINAGADO</small></span></a>
+      <p>くらしと仕事を少しラクにする「ひな形」と、<br>ちょっと楽しいデジタルの小物をつくる小さなお店です。</p>
+    </div>
+    <nav class="fnav" aria-label="サイトの案内">
+      <a href="../index.html">ホーム</a>
+      <a href="../items/index.html">商品</a>
+      <a href="../articles/index.html">読みもの</a>
+      <a href="../keisan/index.html">計算の道具</a>
+      <a href="../kurashi/index.html">くらしのアプリ</a>
+      <a href="../play/index.html">無料ゲーム</a>
+      <a href="../about.html">このお店について</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../studio/index.html">ホームページ制作（制作室）</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+    <div class="copy">© <span data-year>2026</span> HINAGADO</div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),n=document.querySelector('.gnav');
+if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'閉じる':'メニュー';});}
+document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});})();
+</script>
+<script>
+// 小説原稿の流し込みメーカー ／ 原稿の読み取りと手直し
+// 決まり: ルビ・傍点は入れ子なし・改行またぎなし。読めない書き方は1字も消さずに字のまま残し、自動で見つけられる形は行番号つきで知らせる。
+// 手直し（入・切できる）は、ふつうの字の所だけに当てる（ルビの親文字・よみ・傍点には当てない）。
+// URL・メール・英単語の並び・顔文字・絵文字は「変えない所」として手直しから外す。決めきれない物は変えない。
+(function (root) {
+  'use strict';
+  var VS = '[\\uFE00-\\uFE0F\\u{E0100}-\\u{E01EF}]';                 // 異体字の印
+  var HAN1 = '(?:[\\p{Script=Han}ヶヵ〆]' + VS + '?)';                 // 漢字1字（々〆〇は Han に入る。ヶヵを足す）
+  var STOPCH = '。、！？!?「」『』';                                  // ｜から《 までにこれがあれば、ルビの頭の｜とは見ない
+  var KANA = 'ぁ-ゖァ-ヺーヽヾゝゞ';
+  var BARP = '[^｜|《》≪≫（）()\\n' + STOPCH + ']+';
+  var RE = {
+    esc: /[｜|](?=《)/y,                                         // ｜《 … 字としての《 を書くための書き方
+    bou: /《《([^《》\n]+)》》/y,
+    pix: /\[\[rb:[ \t　]*([^\]>\n \t　](?:[^\]>\n]*?[^\]>\n \t　])?)[ \t　]*>[ \t　]*([^\]\n \t　](?:[^\]\n]*?[^\]\n \t　])?)[ \t　]*\]\]/y,
+    jump: /\[\[jumpuri:[ \t　]*([^\]>\n \t　](?:[^\]>\n]*?[^\]>\n \t　])?)[ \t　]*>[ \t　]*([^\]\n \t　][^\]\n]*?)[ \t　]*\]\]/y,
+    bar: new RegExp('[｜|]([^｜|《》\\n' + STOPCH + ']+)《([^《》\\n]+)》', 'yu'),
+    barLoose: /[｜|]([^｜|《》\n]+)《([^《》\n]+)》/y,
+    barP: new RegExp('[｜|](' + BARP + ')[（(]([' + KANA + ']+)[）)]', 'yu'),
+    barW: new RegExp('[｜|](' + BARP + ')≪([^《》≪≫\\n]+)≫', 'yu'),
+    kan: new RegExp('(' + HAN1 + '+)《([^《》\\n]+)》', 'yu'),
+    html: /<ruby(?:\s[^<>\n]*)?>(?:<rb(?:\s[^<>\n]*)?>)?([^<>\n]+?)(?:<\/rb>)?(?:<rp(?:\s[^<>\n]*)?>[^<>\n]*<\/rp>)?<rt(?:\s[^<>\n]*)?>([^<>\n]+)<\/rt>(?:<rp(?:\s[^<>\n]*)?>[^<>\n]*<\/rp>)?<\/ruby>/yi,   // 属性つき（<rb class=…>・<rt …>）も読む
+    bouA: /［＃傍点］([^［］\n]+)［＃傍点終わり］/y,
+    bouB: /［＃「([^」\n]+)」に傍点］/y
+  };
+  var isHanRe = /^[\p{Script=Han}ヶヵ〆]$/u, isVSRe = /^[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]$/u;
+  function isHan(c) { return isHanRe.test(c); }
+  var HANY = /[\p{Script=Han}]/u, KANAY = /[ぁ-ゖァ-ヺー]/;
+  var BAD = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u2028\u2029\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
+  var TCY = /(?<![0-9A-Za-z.,:\/-])[0-9]{2}(?![0-9A-Za-z]|[.,:\/-][0-9])|(?<![!?])(?:!\?|\?!|!!)(?![!?])/g;
+  var TCYZ = /(?<![0-9A-Za-z.,:\/-])[0-9]{2}(?![0-9A-Za-z]|[.,:\/-][0-9])|(?<![!?！？])(?:[!！][?？]|[?？][!！]|[!！]{2})(?![!?！？])|(?<![0-9０-９.,:\/\-．，：／−－])[０-９]{2}(?![0-9０-９]|[．，：／−－.,:\/-][0-9０-９])/g;
+  var NUM2 = /(?<![0-9A-Za-z.,:\/-])[0-9]{2}(?![0-9A-Za-z]|[.,:\/-][0-9])/g;
+  var NUM3 = /(?<![0-9A-Za-z.,:\/-])[0-9]{3,}(?![0-9A-Za-z]|[.,:\/-][0-9])/g;
+  var ONE = /(?<![0-9A-Za-z.,:\/'-]|[A-Za-z] )[0-9](?![0-9A-Za-z']|[.,:\/-][0-9A-Za-z]| [A-Za-z])|(?<![0-9A-Za-z.,:\/'-]|[0-9A-Za-z] )[A-Za-z](?![0-9A-Za-z']|[.,:\/-][0-9A-Za-z]| [A-Za-z0-9])/g;   // 空きをはさんだ向こうが英字（英字なら英数字）の時は変えない
+  var SCSP = '[ \\t　\\u00A0\\u2000-\\u200B\\u202F\\u205F]', SCMK = '[＊*◇◆☆★○●◎※＃§□■△▲▽▼♢♦†‡❖✦✧✿❀✽]';
+  var SCENE = new RegExp('^' + SCSP + '*(?:' + SCMK + '+(?:' + SCSP + '+' + SCMK + '+)*|[-‐−–—―─━=＝_＿]{3,}|[～〜~]{3,})' + SCSP + '*$');
+  var SCTRIM = new RegExp('^' + SCSP + '+|' + SCSP + '+$', 'g');
+  // ！？の後ろに空きを入れない字: 閉じる記号ぜんぶ・句読点・空き・……や――・飾りの記号・始めの丸かっこ
+  var NOSP = '！？!?」』）〕］｝〉》】〙〗〟’”｠»›)\\]}｣"\'\\s　、。，．,.…‥―—─－ー～〜~♡♥♪♫♬☆★・（(';
+  var BANG = new RegExp('(?<![A-Za-z!?！？])([！？!?]+)(?=[^' + NOSP + '])', 'g'), NOSP1 = new RegExp('^[' + NOSP + ']');
+  var OPEN = '「『（〈《【〔［｛〝“‘([｢〘〖«"\'{<　 \t\u00A0';             // この字で始まる行は1字下げをしない
+  // 手直しから外す所: URL・メール・タグや記法らしい <…> [英字:…]・絵文字の組・顔文字らしいかっこ・英単語（2字以上つづく英字）をふくむ半角の並び・記号をはさんだ英字
+  var KAO = '\\^_;*´｀`∀ωДд゜ﾟ°≧≦▽＾￣＿；＊><＞＜=＝σεﾉヮ◕ಠ';
+  var PROT = new RegExp([
+    '(?:https?|ftp):\\/\\/[^\\s　）)」』】〕］\\]｝}〉》>＞"”]+', 'www\\.[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+[^\\s　）)」』】〕］\\]｝}〉》>＞"”]*',
+    '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+',
+    '<\\/?[A-Za-z][^<>\\n]*>', '\\[[A-Za-z]+:[^\\]\\n]*\\]',
+    '[0-9#*]\\uFE0F?\\u20E3', '\\p{RI}\\p{RI}',
+    '\\p{Extended_Pictographic}(?:\\uFE0F|\\p{EMod})?(?:\\u200D\\p{Extended_Pictographic}(?:\\uFE0F|\\p{EMod})?)*',
+    '[^\\n\\p{Script=Han}]\\uFE0F',
+    '[A-Za-z\\\\/*;^_]{0,3}[(（](?=[^()（）\\n]*[' + KAO + '])[^()（）\\n\\p{Script=Han}\\p{Script=Hiragana}]{1,12}[)）][A-Za-z\\\\/*;^_]{0,3}',
+    '(?<w>(?=[!-~ ]*[A-Za-z]{2})[!-~]+(?: [!-~]+)*',
+    '(?=[!-~]*[A-Za-z])[A-Za-z0-9]+(?:[&|+_=~^*\\\\/.:;,@#%!?-]+[A-Za-z0-9]+)+)'      // A&B・A|B|C・A...B … 英数字にはさまれた記号は変えない
+  ].join('|'), 'gu');
+  var ENDOK = /[」』）〕］｝〉》】〙〗〟’”｠»›)\]}｣"'\s　、。，．…‥―—]/;   // 英単語の終わりの ! ? の後ろがこの字（か行の終わり）なら、! ? を手直しの対象にする
+  var INRUBY = /\[[A-Za-z]+[:\]]|\[\[|\]\]|<\/?[A-Za-z][^<>\n]*>|［＃|［chapter/i;
+  var CHLIKE = /^[ \t　]*(?:[【■□◆◇●○★☆〈［]?第[0-9０-９一二三四五六七八九十百千〇零]+[章話部節幕回編][】〉］]?(?:[ \t　「『：:].{0,30})?|プロローグ|エピローグ|序章|終章|幕間|間章|まえがき|あとがき)[ \t　]*$/;
+  // 前後が空の行の時だけ、章の見出しの候補にする形（自動では変えない）: 「一　岬の灯」「１．はじまり」「Chapter 1」「数字だけ」
+  var CHISO = /^[ \t　]*(?:[一二三四五六七八九十百〇]+[ \t　]+\S.{0,30}|[0-9０-９]+[.．、][ \t　]*\S.{0,30}|(?:chapter|episode|part)[ \t　]*[0-9０-９IVXivx]+(?:[ \t　:：.．].{0,30})?|[0-9０-９一二三四五六七八九十百〇]+)[ \t　]*$/i;
+  var HASH1 = /^#[^#\s　\uFE0F\u20E3][^\n]*$/, HASHTAGS = /[ 　]#/;   // 「#名前」だけの行（タグの並びは除く）
+  var MAYBE = new RegExp(HAN1 + '+[（(][' + KANA + ']+[）)]', 'gu');
+  var DEFAULTS = { indent: true, dots: true, dash: true, bangSpace: true, tcy: true, tcyZen: true, one: true, num3: 'keep', scene: true, tighten: false, hiddenNombre: false, limit: 0 };
+  var KINDS = ['dots', 'dash', 'bangSpace', 'tcy', 'one', 'num3', 'pct', 'sceneMark', 'chapterHash'], KEEP = 50, RUBYKEEP = 300;
+  var HEADNUM = /^第[一二三四五六七八九十百千〇零]+[章話部巻節]$/, HEADONE = /^[章話部巻節]$/, HEADWORD = /^(?:第?[一二三四五六七八九十百千〇零]*[章話部巻節]|序章|終章|幕間|間章)$/;
+  var KANP = new RegExp('(' + HAN1 + '+)[（(]([' + KANA + ']+)[）)]', 'yu');
+
+  function isDots(b, r) { return /^[・﹅●﹆．]+$/.test(r) && Array.from(r).length === Array.from(b).length; }
+  function zen(c) { return String.fromCharCode(c.charCodeAt(0) + 0xFEE0); }
+  function clip(s) { return s.length > 40 ? s.slice(0, 40) + '…' : s; }
+
+  // XML に入れられない字を「〓」に替える
+  function clean(s, lineNo, rep, where) {
+    return s.replace(BAD, function (c) {
+      rep.control.push({ line: lineNo, code: 'U+' + ('000' + c.charCodeAt(0).toString(16).toUpperCase()).slice(-4), where: where || '本文' });
+      return '〓';
+    });
+  }
+
+  // 1行を [種類, 字, よみ] の並びに分ける。t=ふつうの字 r=ルビ b=傍点。src は元の書き方（つなぐと元の行にもどる）
+  // たて棒なしのルビで、親文字の範囲が短い見込みの所（手前が数字／手前のかなが、よみの中に入っていて、よみが親文字の2倍より長い）
+  // 例: 1人《ひとり》（親文字は「人」だけ）・四ツ谷《よつや》（「谷」だけ）・食べ物《たべもの》（「物」だけ）
+  function hira(x) { return x.replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }); }
+  function rangeDoubt(buf, base, yomi) {
+    if (Array.from(yomi).length <= Array.from(base).length * 2) return false;
+    if (/[0-9０-９]$/.test(buf)) return true;
+    var tl = /[ぁ-ゖァ-ヺ]+$/.exec(buf);
+    if (!tl || !/[\p{Script=Han}ヶヵ〆][\uFE00-\uFE0F]?$/u.test(buf.slice(0, buf.length - tl[0].length))) return false;
+    return hira(yomi).indexOf(hira(tl[0])) >= 0;
+  }
+  function inline(s) {
+    var out = [], buf = '', i = 0, m, ph = false, notes = [], sus = [], barP = [], esc = 0;
+    function flush() { if (buf) out.push({ k: 't', s: buf, src: buf }); buf = ''; }
+    function rb(b, r, src) { flush(); out.push(isDots(b, r) ? { k: 'b', s: b, src: src } : { k: 'r', s: b, r: r, src: src }); ph = false; }
+    function crossB(x) { return /^[^{]*\}/.test(x) && s.lastIndexOf('{', i) > s.lastIndexOf('}', i); }        // {親|よみ} の「|」から、外の《 までつながる形（手前で開いた { の } をまたぐ）は、ルビの頭にしない
+    function short(x) { return Array.from(x).length <= 20 && !crossB(x); }
+    while (i < s.length) {
+      var c = String.fromCodePoint(s.codePointAt(i));
+      if (c === '｜' || c === '|') {
+        // ｜親（よみ）の形。半角の | は、すぐ前が半角の英数字・記号の時はルビの頭にしない（「選択肢A|B（ビー）」など）
+        RE.barP.lastIndex = i; m = (c === '|' && i > 0 && /[!-~]/.test(s[i - 1])) ? null : RE.barP.exec(s);
+        if (m && short(m[1])) { barP.push(m[0]); rb(m[1], m[2], m[0]); i += m[0].length; continue; }
+        RE.bar.lastIndex = i; m = RE.bar.exec(s);
+        if (m && short(m[1])) { rb(m[1], m[2], m[0]); i += m[0].length; continue; }
+        RE.barW.lastIndex = i; m = RE.barW.exec(s);
+        if (m && short(m[1])) { rb(m[1], m[2], m[0]); i += m[0].length; continue; }
+        RE.esc.lastIndex = i; m = RE.esc.exec(s);
+        if (m) {                                             // ｜《 … ｜を外して《 を字にする。後ろの《は閉じなくてよい
+          if (s[i + 2] === '《') { buf += c; i++; ph = false; continue; }  // ｜《《 は傍点の頭かもしれないので ｜ を字として残す
+          flush(); out.push({ k: 't', s: '《', esc: 1, src: c + '《' }); i += 2; ph = false; esc++; continue;
+        }
+        RE.barLoose.lastIndex = i;
+        if ((m = RE.barLoose.exec(s)) && !crossB(m[1])) notes.push('bar');          // ｜から《 までが長い・句読点をはさむ → ｜は字として残す
+      } else if (c === '《') {
+        RE.bou.lastIndex = i; m = RE.bou.exec(s);
+        if (m) { flush(); out.push({ k: 'b', s: m[1], src: m[0] }); i += m[0].length; ph = false; continue; }
+      } else if (c === '[') {
+        RE.pix.lastIndex = i; m = RE.pix.exec(s);
+        if (m) { rb(m[1], m[2], m[0]); i += m[0].length; continue; }
+        RE.jump.lastIndex = i; m = RE.jump.exec(s);
+        if (m) { flush(); out.push({ k: 't', s: m[1], src: m[0], jump: 1, url: m[2] }); i += m[0].length; ph = false; continue; }
+      } else if (c === '<') {
+        RE.html.lastIndex = i; m = RE.html.exec(s);
+        if (m) { rb(m[1], m[2], m[0]); i += m[0].length; continue; }
+      } else if (c === '［') {
+        RE.bouA.lastIndex = i; m = RE.bouA.exec(s);
+        if (m) { flush(); out.push({ k: 'b', s: m[1], src: m[0] }); i += m[0].length; ph = false; continue; }
+        RE.bouB.lastIndex = i; m = RE.bouB.exec(s);
+        if (m && buf.length >= m[1].length && buf.slice(buf.length - m[1].length) === m[1]) {   // 手前の字に傍点を付ける
+          buf = buf.slice(0, buf.length - m[1].length); flush(); out.push({ k: 'b', s: m[1], src: m[1] + m[0] }); i += m[0].length; ph = false; continue;
+        }
+      } else if (!ph && isHan(c)) {
+        RE.kan.lastIndex = i; m = RE.kan.exec(s);
+        if (m) {
+          // よみに漢字がある・かなが無い／手前が「数字＋章・話・部・巻・節」／行の全体が見出しらしい → ルビにせず、字のまま残して知らせる
+          var pv = buf.slice(-1), whole = !out.length && !trim(buf) && !trim(s.slice(i + m[0].length));
+          if (!isDots(m[1], m[2]) && (HANY.test(m[2]) || !KANAY.test(m[2]) || (HEADONE.test(m[1]) && /[0-9０-９]/.test(pv)) || HEADNUM.test(m[1]) || (whole && HEADWORD.test(m[1])))) {
+            sus.push(m[0]); flush(); out.push({ k: 't', s: m[0], src: m[0], susp: 1 }); i += m[0].length; ph = false; continue;
+          }
+          var chk = rangeDoubt(buf, m[1], m[2]);
+          rb(m[1], m[2], m[0]); if (chk) out[out.length - 1].chk = 1; i += m[0].length; continue;
+        }
+      }
+      buf += c; i += c.length; ph = isHan(c) || (ph && isVSRe.test(c));
+    }
+    flush();
+    out.notes = notes; out.sus = sus; out.barP = barP; out.esc = esc;
+    return out;
+  }
+
+  function barify(line, kind) {
+    return inline(line).map(function (t) {
+      if (kind === 'sus') return (t.susp ? '｜' : '') + t.src;
+      if (t.k !== 't' || t.esc || t.jump || t.susp) return t.src;
+      MAYBE.lastIndex = 0; return t.src.replace(MAYBE, function (x) { return '｜' + x; });
+    }).join('');
+  }
+
+  // 字をくらべる時の形: 全角と半角・「…」と「...」・「―」と「-」のちがいと、空きを無くす（手直しで字が消えていないかの点検に使う）
+  function key(s) { return s.normalize('NFKC').replace(/[―—]/g, '-').replace(/-+/g, '-').replace(/[.・]+/g, '.').replace(/[\s　]/g, ''); }
+  function joined(tokens) { return tokens.map(function (t) { return t.s + (t.r || ''); }).join(''); }
+
+  // 手直しから外す所を、別の切れ（keep）に分ける
+  function protect(tokens) {
+    var out = [];
+    tokens.forEach(function (t, ti) {
+      if (t.k !== 't' || t.esc) { out.push(t); return; }
+      var last = 0, m, nxT = tokens[ti + 1], tailNext = !!nxT && !(nxT.k === 't' && ENDOK.test(nxT.s[0] || ''));   // この切れの後ろに、字（ルビなど）が続くか
+      PROT.lastIndex = 0;
+      while ((m = PROT.exec(t.s))) {
+        if (!m[0]) { PROT.lastIndex++; continue; }
+        var a = m.index, b = m.index + m[0].length, x, y;
+        if (m.groups && m.groups.w != null) {   // 英単語の並び: 頭の ... -- と、終わりの ... -- ! ? は守る所から外す（手直しを当てる）
+          x = /^(?:\.{3,}|-{2,}|[!?]+)+ ?/.exec(m[0]); if (x && x[0].length < m[0].length) a += x[0].length;   // 頭の !? は、手前の日本語につづく物（「人!? OK」）
+          var body = t.s.slice(a, b), cutAny = false;
+          for (;;) {
+            if ((y = /(?:\.{3,}|-{2,})$/.exec(body))) { body = body.slice(0, y.index); cutAny = true; continue; }
+            // 終わりの ! ? は、後ろに字が続かない時だけ外す（Yahoo!ニュース は守る）
+            if ((y = /[!?]+$/.exec(body)) && (cutAny || (b >= t.s.length ? !tailNext : ENDOK.test(t.s[b])))) { body = body.slice(0, y.index); cutAny = true; continue; }
+            break;
+          }
+          if (/[A-Za-z]/.test(body)) b = a + body.length; else { a = m.index; }
+        }
+        if (a > last) out.push({ k: 't', s: t.s.slice(last, a) });
+        out.push({ k: 't', s: t.s.slice(a, b), keep: 1 }); last = b; PROT.lastIndex = Math.max(PROT.lastIndex, b);
+      }
+      if (last === 0) out.push(t); else if (last < t.s.length) out.push({ k: 't', s: t.s.slice(last) });
+    });
+    return out;
+  }
+  function merge(tokens) {   // となり合うふつうの字の切れを1つにもどす（字のまま残した《 》の印 susp は、ここで外れる）
+    var out = [];
+    tokens.forEach(function (t) {
+      var p = out[out.length - 1];
+      if (t.k === 't' && !t.esc && p && p.k === 't' && !p.esc) p.s += t.s; else out.push(t.k === 't' && !t.esc ? { k: 't', s: t.s } : t);
+    });
+    return out;
+  }
+  function plainT(t) { return t.k === 't' && !t.esc && !t.keep; }
+  function note(rep, kind, line, from, to) { rep.fix[kind]++; if (rep.changes[kind].length < KEEP) rep.changes[kind].push({ line: line, from: from, to: to }); }
+
+  // 手直し 1: 記号（... → ……、-- → ――、！？の後ろの空き）
+  function fixMarks(tokens, opt, rep, line) {
+    tokens.forEach(function (t, i) {
+      if (!plainT(t)) return;
+      var s = t.s, nx = tokens[i + 1], pvA = i > 0 && /[A-Za-z]$/.test(tokens[i - 1].s);   // pvA = すぐ前の切れが英字で終わる（Yahoo！ の ！ の後ろには空きを入れない）
+      if (opt.dots) s = s.replace(/\.{3,}|・{3,}|･{3,}/g, function (m) { var to = '……'.repeat(Math.ceil(m.length / 6)); note(rep, 'dots', line, m, to); return to; });
+      if (opt.dash) s = s.replace(/-{2,}/g, function (m) { var to = '――'.repeat(Math.max(1, Math.floor(m.length / 2))); note(rep, 'dash', line, m, to); return to; });
+      if (opt.bangSpace) {
+        s = s.replace(BANG, function (m, g, off) { if (off === 0 && pvA) return m; note(rep, 'bangSpace', line, m, m + '＋空き'); return m + '　'; });
+        if (/[！？!?]$/.test(s) && !/[A-Za-z][！？!?]+$/.test(s) && !(pvA && /^[！？!?]+$/.test(s)) && nx && !nx.keep && !NOSP1.test(nx.s)) { note(rep, 'bangSpace', line, s.slice(-1), s.slice(-1) + '＋空き'); s += '　'; }
+      }
+      t.s = s;
+    });
+    return tokens;
+  }
+  // 手直し 2: 縦中横にする所（k:'y'）を分ける
+  function splitTcy(tokens, rep, line, zenToo) {
+    var out = [], TC = zenToo ? TCYZ : TCY;
+    tokens.forEach(function (t) {
+      if (!plainT(t)) { out.push(t); return; }
+      var last = 0, m; TC.lastIndex = 0;
+      while ((m = TC.exec(t.s))) {
+        if (m.index > last) out.push({ k: 't', s: t.s.slice(last, m.index) });
+        out.push({ k: 'y', s: m[0].normalize('NFKC') }); rep.tcy++; last = m.index + m[0].length;   // 全角の ！？・１２ は、半角の形にして横にならべる
+        if (rep.changes.tcy.length < KEEP) rep.changes.tcy.push({ line: line, from: m[0], to: m[0].normalize('NFKC') + '（縦中横）' });
+      }
+      if (last < t.s.length) out.push({ k: 't', s: t.s.slice(last) });
+    });
+    return out;
+  }
+  // 手直し 3: 全角にする（3けた以上の数字は選んだ時だけ・1字だけの半角英数字・半角の ! ?・数字の後ろの %）
+  // 章の名前（title）では縦中横を使わず、2けたの数字も1字ずつ全角にする（目次に写った時に形が変わらないように）
+  function fixWidth(tokens, opt, rep, line, title) {
+    tokens.forEach(function (t, i) {
+      if (!plainT(t)) return;
+      var s = t.s, pv = tokens[i - 1];
+      if (opt.num3 === 'stack') s = s.replace(NUM3, function (m) { var to = m.replace(/[0-9]/g, zen); note(rep, 'num3', line, m, to); return to; });
+      else { var m3 = s.match(NUM3); if (m3) { rep.num3Keep += m3.length; if (rep.num3KeepLines.indexOf(line) < 0 && rep.num3KeepLines.length < KEEP) rep.num3KeepLines.push(line); } }
+      if (title && opt.tcy) s = s.replace(NUM2, function (m) { var to = m.replace(/[0-9]/g, zen); note(rep, 'one', line, m, to); return to; });
+      if (opt.one) {
+        s = s.replace(ONE, function (m) { note(rep, 'one', line, m, zen(m)); return zen(m); });
+        s = s.replace(/[!?]/g, function (m) { note(rep, 'one', line, m, zen(m)); return zen(m); });
+        s = s.replace(/(?<=[0-9０-９])%/g, function () { note(rep, 'pct', line, '%', '％'); return '％'; });
+        if (s[0] === '%' && pv && pv.k === 'y' && /^[0-9]+$/.test(pv.s)) { note(rep, 'pct', line, '%', '％'); s = '％' + s.slice(1); }
+      }
+      t.s = s;
+    });
+    return tokens;
+  }
+
+  // 読めなかった書き方・記法らしい物を、直し方つきで知らせる（自動で見つけられる形だけ）
+  function leftovers(tokens, lineNo, raw, rep) {
+    var txt = tokens.filter(function (t) { return t.k === 't' && !t.esc && !t.jump && !t.susp; }).map(function (t) { return t.s; }).join('\u0001');
+    tokens.forEach(function (t) { if (t.esc) txt = txt.replace('》', ''); });   // ｜《…》 と書いた時の閉じる側は数えない
+    var text = clip(raw), bar = (tokens.notes || []).indexOf('bar') >= 0;
+    function add(why, how) { rep.unread.push({ line: lineNo, why: why, how: how, text: text }); }
+    if (bar) add('「｜」から《 までが長い（20字を超える）か、句読点・かぎかっこをはさんでいるので、｜を字として残しました。ルビは《 のすぐ手前の漢字に付けています', '｜が字ならこのままで。ルビの頭にしたい時は、親文字のすぐ前に ｜ を置いてください');
+    if (/[《》]/.test(txt)) add('《 》 がルビとして読めない形です（閉じ忘れ・入れ子・中身が空・手前が漢字でない など）', '親文字の頭に ｜ を置いて「｜親文字《よみ》」と書くと読めます。《 を字として使う時は「｜《」と書きます');
+    if (/[≪≫]/.test(txt)) add('≪ ≫（数学の記号）は、ルビの記号として読みません', '《 》（二重山かっこ）に書きかえて、親文字の頭に ｜ を置くと読めます');
+    if (/\[\[rb:/i.test(txt)) add('[[rb: … ]] が読めない形です', '[[rb:親文字 > よみ]] の形に直してください');
+    if (/\[\[(?!rb:)[A-Za-z]+:/i.test(txt)) add('[[…]] の記法（pixiv のリンクなど）が読めない形です', 'その部分を消すか、字に書きかえてください');
+    if (/(?<!\[)\[(?:newpage\]|chapter:)|［chapter[:：]|［＃改ページ］|［＃改丁］/i.test(txt)) add('[newpage]・[chapter:名前] は、その行にそれだけを書いた時に読みます（名前が空の時・行の途中の時は字のまま）', '改ページ・章の記法は、1行にそれだけを書いてください');
+    if (/(?<!\[)\[(?!chapter:)[A-Za-z]+:[^\]\n]*\]/i.test(txt)) add('[pixivimage:…] [jump:…] などの記法は、本に入れられません（挿絵・ページ移動など）', 'その部分を消してください。挿絵は Word で入れます');
+    if (/［＃(?!改ページ］|改丁］)[^］\n]*］/.test(txt)) add('青空文庫の注記 ［＃…］ のうち、読めるのは 改ページ・改丁・傍点 だけです', '注記を消して、字下げなどは Word で直してください');
+    if (/<\/?[A-Za-z][^<>\n]*>/.test(txt)) add('HTML のタグは読めません（読めるのは <ruby>親文字<rt>よみ</rt></ruby> の形だけ）', 'タグを消すか、｜親文字《よみ》 に書きかえてください');
+    var brace = /\{[^{}|｜\n]+[|｜][^{}\n]+\}/g;
+    if (brace.test(txt)) add('{親文字|よみ} の書き方は読めません', '｜親文字《よみ》 に書きかえてください');
+    if (!bar && /[｜|]/.test(txt.replace(brace, ''))) add('たて棒（｜）が、ルビにならずに字として残っています', '字として使うならこのままで。ルビにしたい時は「｜親文字《よみ》」の形にしてください');
+    // ルビ・傍点の中（親文字・よみ）に、記法やタグの形の字が入っている時
+    if (tokens.some(function (t) { return (t.k === 'r' || t.k === 'b') && INRUBY.test(t.s + '\u0001' + (t.r || '')); })) add('ルビ・傍点の親文字かよみの中に、記法やタグの形の字（[…:…]・<…>・［＃…］・[[ ]] など）があります。そのままルビ・傍点の字として入っています', 'その部分を消すか、ルビの外に書いてください');
+    if (/\*\*[^*\n]+\*\*/.test(txt)) add('**太字** の書き方は読めません', '* を消してください。太字は Word で付けます');
+    (tokens.sus || []).forEach(function (x) { rep.maybeNotRubyCount++; if (rep.maybeNotRuby.length < KEEP) rep.maybeNotRuby.push({ line: lineNo, text: x }); });
+    if ((tokens.sus || []).length && rep.susLines[rep.susLines.length - 1] !== lineNo) rep.susLines.push(lineNo);
+    (tokens.barP || []).forEach(function (x) { rep.barParenCount++; if (rep.barParen.length < KEEP) rep.barParen.push({ line: lineNo, text: x }); });
+    if (tokens.esc) { rep.escBarCount += tokens.esc; if (rep.escBar.length < KEEP) rep.escBar.push({ line: lineNo, count: tokens.esc }); }
+    var mr = txt.match(MAYBE);
+    if (mr) mr.forEach(function (x) { rep.maybeRubyCount++; if (rep.maybeRuby.length < KEEP) rep.maybeRuby.push({ line: lineNo, text: x }); });
+    if (mr && rep.parenLines[rep.parenLines.length - 1] !== lineNo) rep.parenLines.push(lineNo);
+  }
+
+  // 記号のゆれの一覧（直さない。数と行だけ）
+  function yure(lines) {
+    var G = [
+      { name: '三点リーダ', kinds: [['……（全角の三点リーダ）', /…+/g], ['・・・（中黒を3つ以上）', /・{3,}/g], ['...（半角の点を3つ以上）', /\.{3,}/g], ['。。。（句点を3つ以上）', /。{3,}/g]] },
+      { name: 'ダッシュ', kinds: [['――（全角のダッシュ U+2015）', /―+/g], ['——（全角のダッシュ U+2014）', /—+/g], ['──（罫線の横棒）', /─+/g], ['ーー（長音を2つ以上）', /ー{2,}/g], ['--（半角のハイフンを2つ以上）', /-{2,}/g]] },
+      { name: '！と？', kinds: [['全角の ！ ？', /[！？]/g], ['半角の ! ?', /[!?]/g]] }
+    ];
+    return G.map(function (g) {
+      var kinds = g.kinds.map(function (k) {
+        var n = 0, at = [];
+        for (var i = 0; i < lines.length; i++) { var m = lines[i].match(k[1]); if (m) { n += m.length; if (at.length < 5) at.push(i + 1); } }
+        return { label: k[0], count: n, lines: at };
+      }).filter(function (k) { return k.count > 0; });
+      return { name: g.name, kinds: kinds, mixed: kinds.length > 1 };
+    });
+  }
+
+  // 半角のまま入った所（縦書きでは横に寝る）を、種類ごとに数える。縦中横にした所（k:'y'）とルビ・傍点は数えない
+  var HKIND = ['num3', 'numMark', 'alnum', 'word', 'url', 'mark', 'kana', 'greek', 'inRuby'];   // inRuby = ルビの親文字・よみ、傍点の中
+  function hanKind(x) {
+    if (/^(?:https?|ftp):\/\/|^www\.|^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\./.test(x)) return 'url';
+    if (/[\uFF61-\uFF9F]/.test(x)) return 'kana';     // 半角カナ（Word で横に寝ると確かめた）
+    if (/[\u0370-\u03FF]/.test(x)) return 'greek';    // ギリシャ文字（同じ）
+    if (/^[0-9]{3,}$/.test(x)) return 'num3';
+    if (/^[0-9]+(?:[.,:\/-][0-9]+)+$/.test(x) || /^-[0-9]+$/.test(x)) return 'numMark';
+    if (/[A-Za-z]/.test(x) && /[0-9]/.test(x)) return 'alnum';
+    if (/[A-Za-z\u00C0-\u024F]/.test(x)) return 'word';
+    if (/[0-9]/.test(x)) return 'numMark';
+    return 'mark';
+  }
+  function hankaku(strs, rep, line, force) {
+    strs.forEach(function (s) {
+      var show = null; if (typeof s !== 'string') { show = s.show; s = s.s; }
+      var m = s.match(/[!-~\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u0370-\u03FF\uFF61-\uFF9F]+/g); if (!m) return;   // 半角の字と、é などの欧文の字・ギリシャ文字・半角カナ
+      if (show) m = [show];   // ルビ・傍点は、1つを1か所と数える
+      m.forEach(function (x) {
+        var k = force || hanKind(x), o = rep.hankaku.kinds[k] || (rep.hankaku.kinds[k] = { count: 0, lines: [], ex: [] });
+        o.count++; rep.hankaku.total++;
+        if (o.lines.indexOf(line) < 0 && o.lines.length < KEEP) o.lines.push(line);
+        if (o.ex.length < 5 && o.ex.indexOf(clip(x)) < 0) o.ex.push(clip(x));
+      });
+    });
+  }
+  function trim(s) { return s.replace(/^[ \t　\u00A0\u200B]+|[ \t　\u00A0\u200B]+$/g, ''); }   // U+00A0（改行しない空き）と U+200B（幅の無い空き）も、行の前後では空きとして見る
+  function isNewpage(t) { return /^\[newpage\]$/i.test(t) || t === '［＃改ページ］' || t === '［＃改丁］'; }
+  // 章の行なら [名前, 書き方] を返す。書き方: 'b'=[chapter:…] 'z'=［chapter:…］ 's'=「# 名前」 'h'=「## 名前」「##名前」。「#名前」（# のすぐ後ろに字）は章にしない（案内だけ）
+  function chapterOf(line) {
+    var t = trim(line), m;
+    if ((m = /^\[chapter:(.*)\]$/i.exec(t))) return trim(m[1]) ? [trim(m[1]), 'b'] : null;
+    if ((m = /^［chapter[:：](.*)］$/i.exec(t))) return trim(m[1]) ? [trim(m[1]), 'z'] : null;
+    if ((m = /^#[ 　]([^#].*|)$/.exec(line))) return trim(m[1]) ? [trim(m[1]), 's'] : null;
+    if ((m = /^#{2,6}[ 　]*([^#\uFE0F\u20E3 　].*)$/.exec(line))) return trim(m[1]) ? [trim(m[1]), 'h'] : null;
+    return null;
+  }
+  function len(s) { return Array.from(s).length; }
+  // お試し版: 先頭から、行（段落）のまとまりのまま入るだけ入れる。本文の段落が1つも入らない時だけ、最初の段落を文の切れ目で切って入れる（文の切れ目が無ければ字の切れ目で切り、そう知らせる）
+  function cutLine(line, room) {
+    var cps = Array.from(line), ok = {}, pos = 0, k, max = Math.min(room, cps.length - 1), END = '。」』！？!?';
+    inline(line).forEach(function (tk) {      // 切ってよい所: ふつうの字の中ならどこでも。ルビ・傍点・リンクなど、読めた記法の中では切らない
+      var n = Array.from(tk.src).length, j;
+      if (tk.k === 't' && !tk.esc && !tk.jump && !tk.susp) for (j = 1; j <= n; j++) ok[pos + j] = 1; else ok[pos + n] = 1;
+      pos += n;
+    });
+    function good(k2) { return ok[k2] && !/[\uFE00-\uFE0F\u3099\u309A\u200D]|[\u{E0100}-\u{E01EF}]/u.test(cps[k2] || ''); }   // 異体字の印・濁点の印の手前では切らない
+    for (k = max; k >= 1; k--) if (END.indexOf(cps[k - 1]) >= 0 && (END + '、').indexOf(cps[k]) < 0 && good(k)) return { s: cps.slice(0, k).join(''), sentence: true };
+    for (k = max; k >= 1; k--) if (good(k)) return { s: cps.slice(0, k).join(''), sentence: false };
+    return { s: max >= 1 ? cps.slice(0, max).join('') : '', sentence: false };   // 頭から room 字より長い記法が1つだけ、という時: 記法の途中でも切る（字として残る）
+  }
+  function trialCut(lines, limit) {
+    var sum = 0, keep = 0, body = false, mid = '', sentence = true, i, c2;
+    for (i = 0; i < lines.length; i++) {
+      var c = len(lines[i]);
+      if (sum + c > limit) { if (!body) { c2 = cutLine(lines[i], limit - sum); mid = c2.s; sentence = c2.sentence; } break; }
+      sum += c; keep = i + 1;
+      if (trim(lines[i]) !== '' && !isNewpage(trim(lines[i])) && !chapterOf(lines[i])) body = true;
+    }
+    return { keep: keep, sum: sum, mid: mid, midChars: len(mid), midSentence: sentence, cut: keep < lines.length };
+  }
+
+  // 頭の見えない印（U+FEFF）を外す。たてタブ・行の区切り・段落の区切り（U+000B・U+2028・U+2029）は改行にする
+  function normalize(text) {
+    var t = String(text), bom = 0, sep = 0;
+    if (t.charCodeAt(0) === 0xFEFF) { t = t.slice(1); bom = 1; }
+    t = t.replace(/\r\n?/g, '\n').replace(/[\u000B\u2028\u2029]/g, function () { sep++; return '\n'; });
+    return { text: t, bom: bom, sep: sep };
+  }
+  function parse(text, opt) {
+    var o = {}; Object.keys(DEFAULTS).forEach(function (k) { o[k] = opt && opt[k] !== undefined ? opt[k] : DEFAULTS[k]; }); opt = o;
+    var rep = { ruby: 0, bou: 0, chapter: 0, tcy: 0, newpage: 0, newpageSkipped: [], para: 0, empty: 0, chars: 0, scene: 0,
+      fix: {}, changes: {}, unread: [], control: [], chapterPlain: [], selfCheck: true, trial: null, yure: [],
+      folded: [], jump: [], maybeRuby: [], maybeRubyCount: 0, maybeNotRuby: [], maybeNotRubyCount: 0, susLines: [], parenLines: [], barParen: [], barParenCount: 0, escBar: [], escBarCount: 0, chapterLike: [], singleBlank: 0, singleBlankLines: [], num3Keep: 0, num3KeepLines: [], bomCut: 0, sepFixed: 0, selfCheckFail: null,
+      hankaku: { total: 0, kinds: {} }, rubyList: [], rubyLong: [], rubyLongCount: 0, rubyChk: [], rubyChkCount: 0, quote: 0, quoteLines: [], invis: 0, invisLines: [] };
+    KINDS.forEach(function (k) { rep.fix[k] = 0; rep.changes[k] = []; });
+    var norm = normalize(text); rep.bomCut = norm.bom; rep.sepFixed = norm.sep;
+    var lines = norm.text.split('\n');
+    if (lines.length && lines[lines.length - 1] === '') lines.pop();
+    var total = lines.length, totalChars = 0, i;
+    for (i = 0; i < lines.length; i++) totalChars += len(lines[i]);
+    if (opt.limit > 0) {
+      var tc = trialCut(lines, opt.limit), full = tc.cut ? lines[tc.keep] : '';
+      rep.trial = { limit: opt.limit, cut: tc.cut, usedLines: tc.keep + (tc.mid ? 1 : 0), usedChars: tc.sum + tc.midChars, totalLines: total, totalChars: totalChars,
+        nextLine: tc.cut ? tc.keep + 1 : 0, nextLineChars: tc.cut ? len(full) : 0, mid: tc.mid ? { line: tc.keep + 1, chars: tc.midChars, total: len(full), sentence: tc.midSentence } : null };
+      lines = lines.slice(0, tc.keep); if (tc.mid) lines.push(tc.mid);
+    }
+    rep.yure = yure(lines);
+    var blocks = [], pendingPb = false, pendingLine = 0, hold = [];   // hold = まだ入れるか決めていない空の行
+    function fold(no, why) { rep.folded.push({ line: no, why: why }); }
+    function failAt(no, s) { rep.selfCheck = false; if (!rep.selfCheckFail) rep.selfCheckFail = { line: no, text: clip(s) }; }   // 点検で食い違った最初の行
+    function dropHold(why) { hold.forEach(function (h) { fold(h, why); }); hold = []; }
+    function keepHold() {
+      if (opt.tighten && hold.length === 1) { fold(hold[0], '1行だけの空の行を詰めた'); hold = []; return; }
+      if (hold.length === 1) { rep.singleBlank++; if (rep.singleBlankLines.length < 12) rep.singleBlankLines.push(hold[0]); }
+      hold.forEach(function (h) { blocks.push({ type: 'para', line: h, tokens: [], indent: false }); rep.empty++; }); hold = [];
+    }
+    function rubyNote(t, no) {   // ルビにした所の一覧（頭から RUBYKEEP 件）。よみが親文字1字あたり5字を超える物は別に控える
+      if (rep.rubyList.length < RUBYKEEP) rep.rubyList.push(t.chk ? { line: no, base: t.s, yomi: t.r, chk: 1 } : { line: no, base: t.s, yomi: t.r });
+      if (t.chk) { rep.rubyChkCount++; if (rep.rubyChk.length < KEEP) rep.rubyChk.push({ line: no, base: t.s, yomi: clip(t.r) }); }
+      if (len(t.r) > len(t.s) * 5) { rep.rubyLongCount++; if (rep.rubyLong.length < KEEP) rep.rubyLong.push({ line: no, base: t.s, yomi: clip(t.r) }); }
+    }
+    function fixTitle(s, no) {   // 章の名前の手直し（縦中横は使わない）
+      var tk = protect([{ k: 't', s: s }]), before = key(joined(tk));
+      tk = fixWidth(fixMarks(tk, opt, rep, no), opt, rep, no, true);
+      if (key(joined(tk)) !== before) failAt(no, s);
+      return joined(tk);
+    }
+    for (var n = 0; n < lines.length; n++) {
+      var no = n + 1, raw = lines[n], line = clean(raw, no, rep), trimmed = trim(line), ch;
+      rep.chars += len(raw);
+      if (trimmed === '') {   // 空の行（空きだけの行もふくむ）
+        if (!blocks.length) fold(no, '原稿の頭の空の行');
+        else if (pendingPb) fold(no, '改ページのすぐ後ろの空の行');
+        else hold.push(no);
+        continue;
+      }
+      if (isNewpage(trimmed)) {
+        dropHold('改ページの手前の空の行');
+        if (pendingPb) rep.newpageSkipped.push({ line: no, why: '改ページが続いたので1回にまとめた' });
+        pendingPb = true; pendingLine = no; continue;
+      }
+      ch = chapterOf(line);
+      if (ch) {
+        var tk = inline(ch[0]), plain = tk.map(function (t) { return t.s; }).join('');
+        if (tk.some(function (t) { return t.k !== 't' || t.jump; })) rep.chapterPlain.push({ line: no, title: plain, why: '章名のルビ・傍点は外した（目次に出すため）' });
+        leftovers(tk, no, raw, rep);
+        tk.forEach(function (t) { if (t.jump) rep.jump.push({ line: no, title: t.s, url: t.url }); });
+        dropHold('章の手前の空の行');
+        if (pendingPb) rep.newpageSkipped.push({ line: pendingLine, why: '章は次のページから始まるので、手前の改ページは使わなかった' });
+        pendingPb = false;
+        if (ch[1] === 'h' && rep.changes.chapterHash.length < KEEP) rep.changes.chapterHash.push({ line: no, from: clip(raw), to: '章の見出し' });
+        if (ch[1] === 'h') rep.fix.chapterHash++;
+        var ct = fixTitle(plain, no); hankaku([ct], rep, no);
+        blocks.push({ type: 'chapter', line: no, title: ct }); rep.chapter++; continue;
+      }
+      if (CHLIKE.test(line)) rep.chapterLike.push({ line: no, text: trimmed });
+      else if (HASH1.test(line) && !HASHTAGS.test(line)) rep.chapterLike.push({ line: no, text: trimmed, hash: 1 });
+      else if (CHISO.test(line) && (n === 0 || trim(lines[n - 1]) === '') && (n === lines.length - 1 || trim(lines[n + 1]) === '')) rep.chapterLike.push({ line: no, text: trimmed, iso: 1 });
+      var tokens = inline(line);
+      // 自分の点検 1: 分けた物を元の書き方でつなぐと、元の行と1字も違わないか
+      if (tokens.map(function (t) { return t.src; }).join('') !== line) failAt(no, raw);
+      leftovers(tokens, no, raw, rep);
+      tokens.forEach(function (t) { if (t.k === 'r') { rep.ruby++; rubyNote(t, no); } if (t.k === 'b') rep.bou++; if (t.jump) rep.jump.push({ line: no, title: t.s, url: t.url }); });
+      var qm = line.match(/[“”]/g);   // “ ” は、横書きの形のまま入る（Word で見た）
+      if (qm) { rep.quote += qm.length; if (rep.quoteLines.length < KEEP) rep.quoteLines.push(no); }
+      var iv = line.match(/[\u00A0\u200B]/g);
+      if (iv) { rep.invis += iv.length; if (rep.invisLines.length < KEEP) rep.invisLines.push(no); }
+      var isScene = opt.scene && tokens.length === 1 && tokens[0].k === 't' && !tokens[0].esc && !tokens[0].jump && SCENE.test(tokens[0].s);
+      var before = key(joined(tokens)), first = tokens[0].s.replace(/^\u200B+/, '')[0] || '';
+      if (isScene) {   // 半角の --- と * * * は、全角の記号（―――・＊　＊　＊）に替えて入れる（半角のままだと横に寝るため）
+        var s0 = tokens[0].s, s1 = s0;
+        var sc = s0.replace(SCTRIM, '');
+        if (/^-{3,}$/.test(sc)) s1 = '―'.repeat(sc.length);
+        else if (/^~{3,}$/.test(sc)) s1 = '～'.repeat(sc.length);
+        else if (/^={3,}$/.test(sc)) s1 = '＝'.repeat(sc.length);
+        else if (/^\*+(?:[^*]+\*+)*$/.test(sc)) s1 = sc.replace(/\*/g, '＊').replace(/[^＊]+/g, '　');
+        if (s1 !== s0) { note(rep, 'sceneMark', no, sc, s1); tokens = [{ k: 't', s: s1 }]; }
+      }
+      if (!isScene) {
+        tokens = fixMarks(protect(tokens), opt, rep, no);
+        if (opt.tcy) tokens = splitTcy(tokens, rep, no, opt.tcyZen);
+        tokens = merge(fixWidth(tokens, opt, rep, no, false));
+      }
+      // 自分の点検 2: 手直しの前と後で、字（全角・半角と空きのちがいを除く）が同じか
+      if (key(joined(tokens)) !== before) failAt(no, raw);
+      hankaku(tokens.filter(function (t) { return t.k === 't'; }).map(function (t) { return t.s; }), rep, no);
+      hankaku(tokens.filter(function (t) { return t.k === 'r' || t.k === 'b'; }).map(function (t) { return { s: t.s + '\u0001' + (t.r || ''), show: t.k === 'r' ? t.s + '《' + t.r + '》' : '《《' + t.s + '》》' }; }), rep, no, 'inRuby');
+      var b = { type: 'para', line: no, tokens: tokens, indent: OPEN.indexOf(first) < 0 };
+      if (opt.indent === false) b.indent = false;
+      if (isScene) { b.scene = true; b.indent = false; rep.scene++; }
+      if (pendingPb) {
+        if (blocks.length) { b.pb = true; rep.newpage++; }
+        else rep.newpageSkipped.push({ line: pendingLine, why: '本文の頭の改ページは使わなかった' });
+        pendingPb = false;
+      }
+      keepHold();
+      rep.para++; blocks.push(b);
+    }
+    dropHold('原稿のおわりの空の行');
+    if (pendingPb) rep.newpageSkipped.push({ line: pendingLine, why: '本文の終わりの改ページは使わなかった' });
+    if (opt.scene) {   // 空の行が2つ以上続く所: 空の行のまま、様式だけ「場面の区切り」にする
+      for (i = 0; i < blocks.length; i++) {
+        var j = i; while (j < blocks.length && blocks[j].type === 'para' && !blocks[j].tokens.length) j++;
+        if (j - i >= 2) { for (var q = i; q < j; q++) blocks[q].scene = true; rep.scene++; }
+        if (j > i) i = j - 1;
+      }
+    }
+    return { blocks: blocks, report: rep, lines: lines.length, opt: opt };
+  }
+
+  // 題名・著者名の手直し: 章の名前と同じ（記号の手直しと、半角の数字・1字だけの英字・! ? を全角に。縦中横は使わない）
+  function fixName(s, opt) {
+    var o = {}; Object.keys(DEFAULTS).forEach(function (k) { o[k] = opt && opt[k] !== undefined ? opt[k] : DEFAULTS[k]; });
+    var rep = { fix: {}, changes: {}, num3Keep: 0, num3KeepLines: [] }; KINDS.forEach(function (k) { rep.fix[k] = 0; rep.changes[k] = []; });
+    var tk = protect([{ k: 't', s: s }]), before = key(joined(tk));
+    tk = fixWidth(fixMarks(tk, o, rep, 0), o, rep, 0, true);
+    var out = joined(tk), list = [];
+    if (key(out) !== before) return { text: s, changes: [], ok: false };
+    KINDS.forEach(function (k) { rep.changes[k].forEach(function (c) { list.push({ from: c.from, to: c.to }); }); });
+    return { text: out, changes: out === s ? [] : list, ok: true };
+  }
+  var api = { fixName: fixName, hanKind: hanKind, HKIND: HKIND, parse: parse, normalize: normalize, inline: inline, barify: barify, clean: clean, key: key, yure: yure, trialCut: trialCut, chapterOf: chapterOf, DEFAULTS: DEFAULTS, KINDS: KINDS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.NGParse = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+// 小説の縦書き EPUB3 を作る部品（node とブラウザの両方で使う）。原稿の読み取りは parse.js（流し込みメーカーと同じ物）
+// build(原稿の読み取り結果, {title, author, circle?, oku?:[[見出し,中身]…], profile?, uuid, date, cover?:{bytes,mime}}) → [{name, data(文字列か Uint8Array)}]
+(function (root) {
+  'use strict';
+  var BADX = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g;
+  function esc(s) { return String(s).replace(BADX, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function nn(n) { return ('00' + n).slice(-3); }
+  function tok(t) {
+    if (t.k === 'r') return '<ruby>' + esc(t.s) + '<rt>' + esc(t.r) + '</rt></ruby>';
+    if (t.k === 'b') return '<em class="bou">' + esc(t.s) + '</em>';
+    if (t.k === 'y') return '<span class="tcy">' + esc(t.s) + '</span>';
+    return esc(t.s);
+  }
+  function plain(t) { return t.s; }
+  // 奥付の字: 英字・URL・メールが無い時だけ、2けたの数字は縦中横、ほかの数字は全角にする（縦書きで横に寝ないように）
+  function okuV(s) {
+    if (/[A-Za-z@\/]/.test(s)) return esc(s);
+    return esc(s).replace(/&[a-z]+;|[0-9]+/g, function (m) { return m[0] === '&' ? m : m.length === 2 ? '<span class="tcy">' + m + '</span>' : m.replace(/[0-9]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0xFEE0); }); });
+  }
+  function page(title, body, cls, type) {
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="ja" lang="ja">\n<head>\n<meta charset="UTF-8"/>\n<title>' + esc(title) +
+      '</title>\n<link rel="stylesheet" type="text/css" href=\x22style.css\x22/>\n<\/head>\n<body class="' + cls + '"' + (type ? ' epub:type="' + type + '"' : '') + '>\n' + body + '\n<\/body>\n<\/html>\n';
+  }
+  var CSS = '@charset "UTF-8";\n' +
+    'html { -epub-writing-mode: vertical-rl; -webkit-writing-mode: vertical-rl; writing-mode: vertical-rl; }\n' +
+    'body { margin: 0; padding: 0; line-height: 1.75; text-align: justify; line-break: normal; -epub-line-break: normal; }\n' +
+    'p { margin: 0; padding: 0; text-indent: 0; }\np.in { text-indent: 1em; }\np.ku { min-width: 1em; }\np.pb { page-break-before: always; break-before: page; }\n' +
+    'h1, h2 { font-weight: bold; text-align: left; text-indent: 0; line-height: 1.5; }\nh1 { font-size: 1.6em; margin: 0 1em 0 0; }\nh2 { font-size: 1.25em; margin: 0 1em 0 2em; padding: 2em 0 0 0; page-break-after: avoid; break-after: avoid; }\n' +
+    'ruby { ruby-align: center; }\nrt { font-size: 0.5em; line-height: 1; }\n' +
+    'em.bou { font-style: normal; -epub-text-emphasis-style: filled sesame; -webkit-text-emphasis-style: filled sesame; text-emphasis-style: filled sesame; }\n' +
+    'span.tcy { -epub-text-combine: horizontal; -webkit-text-combine: horizontal; -ms-text-combine-horizontal: all; text-combine-upright: all; }\n' +
+    '.tobira { margin: 0 3em 0 0; }\n.tobira h1 { padding: 2em 0 0 0; }\n.tobira p { margin: 0 2em 0 0; padding: 8em 0 0 0; }\n' +
+    '.oku dl, .oku p { margin: 0; }\n.oku dt { font-size: 0.85em; margin: 0 1em 0 0; }\n.oku dd { margin: 0; padding: 1em 0 0 0; }\n' +
+    'nav ol { list-style: none; margin: 0; padding: 0; }\nnav li { margin: 0 0.6em 0 0; }\nnav a { color: inherit; text-decoration: none; }\n';
+
+  function build(parsed, m) {
+    if (!m || !m.title) throw new Error('題名がありません');
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(m.uuid || '')) throw new Error('本の番号（UUID）の形がちがいます');
+    // 章ごとに分ける。章の前に字がある時は、名前のない部分として頭に置く
+    var secs = [], cur = null, files = [], nav = [];
+    parsed.blocks.forEach(function (b) {
+      if (b.type === 'chapter') { cur = { title: b.title, ps: [] }; secs.push(cur); return; }
+      if (!cur) { cur = { title: '', ps: [] }; secs.push(cur); }
+      cur.ps.push(b);
+    });
+    if (!secs.some(function (s) { return s.ps.some(function (b) { return b.tokens.length; }); })) throw new Error('本文がありません');
+    function add(name, data, type, id, opt) { opt = opt || {}; files.push({ name: 'OEBPS/' + name, data: data, type: type, id: id, prop: opt.prop, spine: opt.spine }); }
+    add('title.xhtml', page(m.title, '<div class="tobira">\n<h1>' + esc(m.title) + '</h1>\n' + (m.author ? '<p>' + esc(m.author) + '</p>\n' : '') + '</div>', 'tobira-page', 'titlepage'), 'application/xhtml+xml', 'title', { spine: 1 });
+    nav.push(['title.xhtml', '扉']);
+    var navAt = files.length;
+    secs.forEach(function (s, i) {
+      var f = 'text' + nn(i + 1) + '.xhtml', out = s.title ? ['<h2>' + esc(s.title) + '</h2>'] : [];
+      s.ps.forEach(function (b) {
+        if (!b.tokens.length) { out.push('<p class="ku"><br/></p>'); return; }
+        var c = []; if (b.indent) c.push('in'); if (b.pb) c.push('pb');
+        out.push('<p' + (c.length ? ' class="' + c.join(' ') + '"' : '') + '>' + b.tokens.map(tok).join('') + '</p>');
+      });
+      if (!out.length || (s.title && out.length === 1)) out.push('<p class="ku"><br/></p>');
+      add(f, page(s.title || m.title, '<section epub:type="' + (s.title ? 'chapter' : 'bodymatter') + '">\n' + out.join('\n') + '\n</section>', 'honbun', ''), 'application/xhtml+xml', 'text' + nn(i + 1), { spine: 1 });
+      nav.push([f, s.title || '本文']);
+    });
+    var oku = (m.oku || []).filter(function (x) { return x && x[1]; });
+    if (oku.length) {
+      add('okuzuke.xhtml', page('奥付', '<div class="oku">\n<h2>奥付</h2>\n<dl>\n' + oku.map(function (x) { return '<dt>' + esc(x[0]) + '</dt>\n<dd>' + okuV(x[1]) + '</dd>'; }).join('\n') + '\n</dl>\n</div>', 'oku-page', 'colophon'), 'application/xhtml+xml', 'okuzuke', { spine: 1 });
+      nav.push(['okuzuke.xhtml', '奥付']);
+    }
+    var firstText = 'text001.xhtml';
+    var navX = page('目次', '<nav epub:type="toc" id="toc">\n<h2>目次</h2>\n<ol>\n' + nav.slice(1).map(function (x) { return '<li><a href="' + x[0] + '">' + esc(x[1]) + '</a></li>'; }).join('\n') +
+      '\n</ol>\n</nav>\n<nav epub:type="landmarks" hidden="hidden">\n<ol>\n<li><a epub:type="toc" href=\x22nav.xhtml\x22>目次</a></li>\n<li><a epub:type="bodymatter" href="' + firstText + '">本文</a></li>\n</ol>\n</nav>', 'mokuji', '');
+    files.splice(navAt, 0, { name: 'OEBPS/nav.xhtml', data: navX, type: 'application/xhtml+xml', id: 'nav', prop: 'nav', spine: 1 });
+    add('style.css', CSS, 'text/css', 'css');
+    add('toc.ncx', '<?xml version="1.0" encoding="UTF-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="ja">\n<head>\n<meta name="dtb:uid" content="urn:uuid:' + m.uuid + '"/>\n<meta name="dtb:depth" content="1"/>\n<meta name="dtb:totalPageCount" content="0"/>\n<meta name="dtb:maxPageNumber" content="0"/>\n<\/head>\n<docTitle><text>' +
+      esc(m.title) + '</text></docTitle>\n<navMap>\n' + nav.slice(1).map(function (x, i) { return '<navPoint id="np' + (i + 1) + '" playOrder="' + (i + 1) + '"><navLabel><text>' + esc(x[1]) + '</text></navLabel><content src="' + x[0] + '"/></navPoint>'; }).join('\n') + '\n</navMap>\n</ncx>\n', 'application/x-dtbncx+xml', 'ncx');
+    if (m.cover) {
+      var ext = { 'image/jpeg': 'jpg', 'image/png': 'png' }[m.cover.mime]; if (!ext) throw new Error('表紙の画像は JPEG か PNG にしてください');
+      add('cover.' + ext, m.cover.bytes, m.cover.mime, 'cover-image', { prop: 'cover-image' });
+    }
+    var opf = '<?xml version="1.0" encoding="UTF-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="ja" prefix="ebpaj: http://www.ebpaj.jp/">\n<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n<dc:identifier id="bookid">urn:uuid:' + m.uuid + '</dc:identifier>\n<dc:title>' + esc(m.title) +
+      '</dc:title>\n<dc:language>ja</dc:language>\n' + (m.author ? '<dc:creator id="creator01">' + esc(m.author) + '</dc:creator>\n<meta refines="#creator01" property="role" scheme="marc:relators">aut</meta>\n' : '') + (m.circle ? '<dc:publisher>' + esc(m.circle) + '</dc:publisher>\n' : '') +
+      '<meta property="dcterms:modified">' + m.date + '</meta>\n' + (m.cover ? '<meta name="cover" content="cover-image"/>\n' : '') + '<meta name="primary-writing-mode" content="vertical-rl"/>\n</metadata>\n<manifest>\n' +
+      files.map(function (f) { return '<item id="' + f.id + '" href="' + f.name.slice(6) + '" media-type="' + f.type + '"' + (f.prop ? ' properties="' + f.prop + '"' : '') + '/>'; }).join('\n') +
+      '\n</manifest>\n<spine toc="ncx" page-progression-direction="rtl">\n' + files.filter(function (f) { return f.spine; }).map(function (f) { return '<itemref idref="' + f.id + '"/>'; }).join('\n') + '\n</spine>\n</package>\n';
+    opf = opf.replace(' prefix="ebpaj: http://www.ebpaj.jp/"', '');
+    return [{ name: 'mimetype', data: 'application/epub+zip' },
+      { name: 'META-INF/container.xml', data: '<?xml version="1.0" encoding="UTF-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">\n<rootfiles>\n<rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>\n</rootfiles>\n</container>\n' },
+      { name: 'OEBPS/content.opf', data: opf }].concat(files.map(function (f) { return { name: f.name, data: f.data }; }));
+  }
+
+  // zip（圧縮なし。EPUB の決まりで mimetype を先頭・無圧縮・余分な欄なしに置く）
+  var T = null;
+  function crc(u) { if (!T) { T = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; } } var r = 0xFFFFFFFF; for (var i = 0; i < u.length; i++) r = T[(r ^ u[i]) & 255] ^ (r >>> 8); return (r ^ 0xFFFFFFFF) >>> 0; }
+  function zip(files, dt) {   // dt = [年,月,日,時,分]
+    var enc = new TextEncoder(), parts = [], cd = [], off = 0, n = 0;
+    var tm = (dt[3] << 11) | (dt[4] << 5), da = ((dt[0] - 1980) << 9) | (dt[1] << 5) | dt[2];
+    files.forEach(function (f) {
+      var nm = enc.encode(f.name), d = typeof f.data === 'string' ? enc.encode(f.data) : f.data, c = crc(d);
+      var h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, f.name === 'mimetype' ? 0 : 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, tm, true); h.setUint16(12, da, true); h.setUint32(14, c, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, nm.length, true);
+      parts.push(new Uint8Array(h.buffer), nm, d);
+      var e = new DataView(new ArrayBuffer(46)); e.setUint32(0, 0x02014b50, true); e.setUint16(4, 20, true); e.setUint16(6, 20, true); e.setUint16(8, f.name === 'mimetype' ? 0 : 0x0800, true); e.setUint16(12, tm, true); e.setUint16(14, da, true); e.setUint32(16, c, true); e.setUint32(20, d.length, true); e.setUint32(24, d.length, true); e.setUint16(28, nm.length, true); e.setUint32(42, off, true);
+      cd.push(new Uint8Array(e.buffer), nm); off += 30 + nm.length + d.length; n++;
+    });
+    var cl = cd.reduce(function (s, x) { return s + x.length; }, 0), z = new DataView(new ArrayBuffer(22)); z.setUint32(0, 0x06054b50, true); z.setUint16(8, n, true); z.setUint16(10, n, true); z.setUint32(12, cl, true); z.setUint32(16, off, true);
+    var all = parts.concat(cd, [new Uint8Array(z.buffer)]), len = all.reduce(function (s, x) { return s + x.length; }, 0), o = new Uint8Array(len), p = 0; all.forEach(function (x) { o.set(x, p); p += x.length; }); return o;
+  }
+  // 点検: 作った xhtml から字だけを取り出し、読み取った原稿の字と1字ずつ照らす（章・段落の順も）
+  function texts(parsed) { return parsed.blocks.map(function (b) { return b.type === 'chapter' ? b.title : b.tokens.map(function (t) { return plain(t) + (t.k === 'r' ? '《' + t.r + '》' : ''); }).join(''); }).filter(Boolean); }
+  function backs(files) {
+    var out = []; files.filter(function (f) { return /text\d+\.xhtml$/.test(f.name); }).forEach(function (f) {
+      var re = /<(h2|p)(?: [^>]*)?>([\s\S]*?)<\/\1>/g, m; while ((m = re.exec(f.data))) { var s = m[2].replace(/<rt>([^<]*)<\/rt>/g, '《$1》').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); if (s) out.push(s); }
+    }); return out;
+  }
+  function check(parsed, files) { var a = texts(parsed), b = backs(files); for (var i = 0; i < Math.max(a.length, b.length); i++) if (a[i] !== b[i]) return { ok: false, at: i, a: a[i], b: b[i] }; return { ok: true, n: a.length }; }
+  var api = { build: build, zip: zip, check: check, esc: esc, CSS: CSS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.NGEpub = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(function(){'use strict';
+var $=function(i){return document.getElementById(i)},P=window.NGParse,E=window.NGEpub,MAX=200000,cover=null,coverBusy=0,loading=0,url=null,uid={},seq=0;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function c(n){return n.toLocaleString('ja-JP')}
+function uuid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();var b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;return Array.from(b,function(x,i){return([4,6,8,10].indexOf(i)>=0?'-':'')+('0'+x.toString(16)).slice(-2)}).join('')}
+function yomu(u){if(u[0]===0xFF&&u[1]===0xFE)return new TextDecoder('utf-16le').decode(u);if(u[0]===0xFE&&u[1]===0xFF)return new TextDecoder('utf-16be').decode(u);try{return new TextDecoder('utf-8',{fatal:true}).decode(u)}catch(e){return new TextDecoder('shift_jis',{fatal:true}).decode(u)}}
+function bytes(f){return new Promise(function(y,n){var r=new FileReader();r.onload=function(){y(new Uint8Array(r.result))};r.onerror=n;r.readAsArrayBuffer(f)})}
+function clear(m){$('ep-r').textContent='';$('ep-o').textContent='';if(url){URL.revokeObjectURL(url);url=null}if(m)$('ep-r').appendChild(el('p','sub',m))}
+function warn(x){clear();$('ep-r').appendChild(el('p','warn',x))}
+// 作った後に変えたら、古いファイルを保存できないようにする
+function changed(){seq++;if($('ep-o').firstChild)clear('中身が変わりました。もう一度「EPUBを作る」を押してください。');cnt()}
+function cnt(){var n=$('ep-i').value.replace(/\s/g,'').length;$('ep-c').textContent=n?'今の原稿：'+c(n)+'字（空白を除く）':''}
+function say(x,bad){var n=$('ep-n');n.hidden=!x;n.textContent=x||'';n.className=bad?'warn':'note'}
+function readText(f){if(!f)return;if(/\.(docx?|pdf|rtf|odt|pages|epub)$/i.test(f.name)||f.size>4e6){say('このファイルは読めません。Word の時は、「名前を付けて保存」で「書式なし（.txt）」を選んだ物か、全部を選んでコピーした文を貼ってください。',1);return}
+var cur=$('ep-i');if(cur.value.trim()&&!confirm('いまの原稿を、選んだファイルの文に入れかえますか？'))return;
+changed();loading++;bytes(f).then(function(u){loading--;var t=yomu(u);if(/\u0000/.test(t))throw 0;cur.value=t;say('「'+f.name+'」を読みました。');changed()},function(e){loading--;throw e}).catch(function(){say('文字を読み取れませんでした。文を開いてコピーし、上の欄に貼ってください。',1)})}
+$('ep-f').addEventListener('change',function(){readText(this.files[0]);this.value=''});
+var I=$('ep-i');I.addEventListener('dragover',function(e){if(e.dataTransfer&&Array.from(e.dataTransfer.types).indexOf('Files')>=0)e.preventDefault()});I.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];if(f){e.preventDefault();readText(f)}});
+$('ep-v').addEventListener('change',function(){var f=this.files[0],me=++coverBusy;cover=null;changed();var s=$('ep-vn');s.textContent='';s.className='sub';if(!f)return;s.textContent='画像を読んでいます…';loading++;var end=function(){loading--};
+bytes(f).then(function(b){var m=b[0]===0x89&&b[1]===0x50?'image/png':b[0]===0xFF&&b[1]===0xD8?'image/jpeg':'';if(!m)throw new Error('JPEGかPNGの画像を選んでください。');
+return new Promise(function(y,n){var i=new Image();i.onload=function(){y(i)};i.onerror=function(){n(new Error('画像を開けませんでした。'))};var r=new FileReader();r.onload=function(){i.src=r.result};r.readAsDataURL(f)}).then(function(i){if(me!==coverBusy)return;cover={bytes:b,mime:m};var w=i.naturalWidth,h=i.naturalHeight;s.textContent='表紙：'+c(w)+'×'+c(h)+'ピクセル。'+(w>=h?'横長か正方形です。電子書籍の表紙は縦長がふつうです。':h<1000||w<625?'小さめの画像です。Kindleの登録で使う表紙は、縦1000・横625ピクセル以上が条件で、縦2560・横1600ピクセルがすすめられています。':'')})}).catch(function(e){if(me!==coverBusy)return;cover=null;$('ep-v').value='';s.className='warn';s.textContent=e.message||'画像を読めませんでした。'}).then(end,end)});
+$('ep-vx').addEventListener('click',function(){coverBusy++;cover=null;$('ep-v').value='';$('ep-vn').textContent='';changed()});
+var NM={dots:'点の続きを「……」に',dash:'横線の続きを「――」に',bangSpace:'「！」「？」の後ろに空きを入れた',tcy:'2けたの数字と「!?」を、縦の1字分に',one:'1字だけの半角を全角に',num3:'3けた以上の数字を全角に',pct:'％を全角に',sceneMark:'場面の区切り',chapterHash:'章の見出し'};
+function lst(t,a,open){var d=el('details','sk'),s=el('summary','',t);if(open)d.open=true;d.appendChild(s);var b=el('div','sk-b'),u=el('ul');a.slice(0,50).forEach(function(x){u.appendChild(el('li','',x))});b.appendChild(u);if(a.length>50)b.appendChild(el('p','note','ほかに '+c(a.length-50)+'か所あります。'));d.appendChild(b);return d}
+function rows(a){return a.map(function(x){return c(x.line)+'行目：'+x.text})}
+function fname(t){t=t.replace(/[\\\/:*?"<>|\u0000-\u001f]/g,'_').replace(/^[. ]+|[. ]+$/g,'');t=Array.from(t).slice(0,60).join('');return(/^(con|prn|aux|nul|com\d|lpt\d)$/i.test(t)||!t?'_'+t:t)+'.epub'}
+function make(){clear();if(loading){warn('ファイルを読んでいます。少し待ってから、もう一度押してください。');return}var raw=I.value,title=$('ep-t').value.trim(),author=$('ep-a').value.trim(),n=raw.replace(/\s/g,'').length;$('ep-t').removeAttribute('aria-invalid');
+if(!n){warn('小説の原稿を入れてください。');I.focus();return}if(n>MAX){warn('20万字までです（空白を除いて、今は '+c(n)+'字）。本を分けてください。');return}
+if(!title){$('ep-t').setAttribute('aria-invalid','true');warn('題名を入れてください。');$('ep-t').focus();return}
+var mk=$('ep-k').checked,r,f,d=new Date(),z=new Uint8Array(0);
+try{r=P.parse(P.normalize(raw).text,{dots:mk,dash:mk,bangSpace:mk,indent:$('ep-d').checked,tighten:$('ep-g').checked});
+var oku=[['書名',title],['著者',author],['発行日',$('ep-h').value.trim()],['発行',$('ep-s').value.trim()],['連絡先',$('ep-e').value.trim()]],has=oku[2][1]||oku[3][1]||oku[4][1];
+var k=title+'\n'+author;uid[k]=uid[k]||uuid();
+f=E.build(r,{title:title,author:author,circle:$('ep-s').value.trim(),oku:has?oku:[],uuid:uid[k],date:d.toISOString().slice(0,19)+'Z',cover:cover});
+if(!r.report.selfCheck||!E.check(r,f).ok||f.some(function(x){return typeof x.data==='string'&&/\.(xhtml|opf|ncx|xml)$/.test(x.name)&&new DOMParser().parseFromString(x.data,'application/xml').getElementsByTagName('parsererror').length}))throw new Error('ck');z=E.zip(f,[d.getFullYear(),d.getMonth()+1,d.getDate(),d.getHours(),d.getMinutes()])}
+catch(e){warn(e.message==='本文がありません'?'章の題名だけで、本文が見つかりませんでした。':'原稿の字を全部入れられたか確かめられなかったので、ファイルを作るのをやめました。お手数ですが、お問い合わせからお知らせください。');return}
+var R=r.report,b=$('ep-r');b.appendChild(el('p','big','EPUBができました'));b.appendChild(el('p','sub',c(n)+'字・章 '+c(R.chapter)+'・ルビ '+c(R.ruby)+'か所・傍点 '+c(R.bou)+'か所・'+(cover?'表紙の画像入り':'表紙の画像なし')+'。原稿の字が抜けていないことも照らし合わせました。'));
+url=URL.createObjectURL(new Blob([z],{type:'application/epub+zip'}));var a=el('a','btn ep-dl','EPUBを保存する');a.href=url;a.download=fname(title);a.id='ep-dl';b.appendChild(a);
+var o=$('ep-o');
+if(R.unread.length){o.appendChild(el('h3','sk-g','直した方がよい所'));o.appendChild(lst('読み取れず、字のまま入れた印 '+c(R.unread.length)+'か所',R.unread.map(function(x){return c(x.line)+'行目：'+x.text+'　…　'+x.why+'。'+x.how}),1))}
+var ch=(R.chapterLike||[]),q=[];
+if(ch.length)q.push(lst('章の題名かもしれない行 '+c(ch.length)+'か所（章にする時は、行の頭に「# 」を付けます）',rows(ch),!R.chapter));
+if(R.chapterPlain.length)q.push(lst('章の題名のルビ・傍点を外した所 '+c(R.chapterPlain.length)+'か所（目次に出すため）',R.chapterPlain.map(function(x){return c(x.line)+'行目：'+x.title})));
+var hk=[];Object.keys(R.hankaku.kinds).forEach(function(k){(R.hankaku.kinds[k].lines||[]).forEach(function(x){if(hk.indexOf(x)<0)hk.push(x)})});if(hk.length)q.push(lst('半角のまま入れた字がある行（縦書きでは横に寝ます）',hk.sort(function(x,y){return x-y}).map(function(x){return c(x)+'行目'})));
+if(q.length){o.appendChild(el('h3','sk-g','見ておく所'));q.forEach(function(x){o.appendChild(x)})}
+var t=[];Object.keys(NM).forEach(function(k){var n=k==='tcy'?R.tcy:R.fix[k]||0;if(n){var L=R.changes[k].map(function(x){return(x.line?c(x.line)+'行目：':'')+x.from+' → '+x.to});while(L.length<n)L.push('');t.push(lst(NM[k]+' '+c(n)+'か所',L))}});if(R.folded.length)t.push(lst('つめた空の行 '+c(R.folded.length)+'行',R.folded.map(function(x){return c(x.line)+'行目'})));
+if(t.length){o.appendChild(el('h3','sk-g','組む時に変えた所'));t.forEach(function(x){o.appendChild(x)})}
+// 見本: 作ったファイルの最初の章を、そのまま縦書きで見せる（字は E.build の中で、タグとして働かない形にしてある）
+var s=f.filter(function(x){return/text\d+\.xhtml$/.test(x.name)}),x=(s.find(function(x){return/<h2>/.test(x.data)})||s[0]).data,m=/<section[^>]*>\n([\s\S]*)\n<\/section>/.exec(x)[1].split('\n').slice(0,60).join('\n');
+o.appendChild(el('h3','sk-g','見本（はじめの章の頭の部分）'));o.appendChild(el('p','note','右から左へ読みます。横に動かせます。字の大きさや、1画面の行の数は、読む人の端末で変わります。'));var v=el('div','ep-v');v.tabIndex=0;v.setAttribute('role','region');v.setAttribute('aria-label','縦書きの見本');v.innerHTML=m;o.appendChild(v)}
+$('ep-go').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='作っています…';setTimeout(function(){try{make()}finally{b.disabled=false;b.textContent='EPUBを作る'}},30)});
+['ep-i','ep-t','ep-a','ep-h','ep-s','ep-e'].forEach(function(i){$(i).addEventListener('input',changed)});['ep-k','ep-d','ep-g'].forEach(function(i){$(i).addEventListener('change',changed)});
+$('ep-ex').addEventListener('click',function(){if(I.value.trim()&&!confirm('いまの原稿を、例の文に入れかえますか？'))return;I.value=EX;$('ep-t').value='置き傘';$('ep-a').value='ひなが 堂子';say('');changed()});
+$('ep-cl').addEventListener('click',function(){if(I.value.trim()&&!confirm('原稿を空にしますか？'))return;I.value='';say('');changed();I.focus()});
+var EX='# 第一章　終電の前\n\n終電《しゅうでん》の一本前に、わたしは｜置き傘《おきがさ》を持って店を出た。\n柄のところに、《《知らない名前》》が書いてあった。\n「これ、だれの傘？」\n店長は首をかしげて、時計を見た。23時をすこし過ぎていた...\n\n\n# 第二章　返しに行く\n\n次の朝も、雨だった。\n「まだ持ってたの！？　もう10年も前の傘だよ」\nそう言って、その人は笑った。\n';cnt()})();
+</script>
+<!-- hinagado-count --><script>(function(){try{var n=navigator;if(location.hostname!=='hinagado.github.io'||n.webdriver||n.doNotTrack==='1'||n.globalPrivacyControl)return;var r='';try{if(document.referrer){var h=new URL(document.referrer).hostname;if(h!==location.hostname)r=h;}}catch(e){}fetch('https://script.google.com/macros/s/AKfycbwpjqQ1_9-8B6BsPATjMock46vFV-kEBeAFLwIxgC08nu0j3bL2VAwZVcjbeewVziDgoA/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:"/keisan/epub-tategaki.html",r:r})}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>
